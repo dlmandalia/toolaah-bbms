@@ -1,0 +1,9 @@
+*.db
+*.sqlite
+*.xml
+.env
+server.json
+enrollment.json
+whatsapp/
+runtime/
+*.zip
