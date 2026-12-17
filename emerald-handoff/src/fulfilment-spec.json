@@ -1,0 +1,1814 @@
+[
+  {
+    "id": "SCR-10",
+    "title": "Delivery dashboard",
+    "purpose": "Review date-scoped legal-company and logistics delivery portions.",
+    "fields": [
+      {
+        "name": "Business date",
+        "type": "date",
+        "required": true,
+        "default": "2026-11-07",
+        "validation": "Valid Asia/Kolkata business date; past date uses historical snapshot.",
+        "help": "Valid Asia/Kolkata business date; past date uses historical snapshot."
+      },
+      {
+        "name": "Stage",
+        "type": "select",
+        "required": true,
+        "default": "Prepare",
+        "validation": "Prepare / Documents / Awaiting confirmation / Completed.",
+        "help": "Prepare / Documents / Awaiting confirmation / Completed."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Expand party",
+        "trigger": "Tap party header",
+        "result": "Reveal bookings immediately beneath party summary",
+        "validation": "Preserve expansion when opening inline action."
+      },
+      {
+        "label": "Allocate bars",
+        "trigger": "Booking action",
+        "result": "Open SCR-11",
+        "validation": "Selected portion identity retained."
+      },
+      {
+        "label": "Payment review",
+        "trigger": "Booking action",
+        "result": "Open SCR-17",
+        "validation": "Do not derive payment state from party totals."
+      },
+      {
+        "label": "Documents",
+        "trigger": "Booking action",
+        "result": "Open SCR-18",
+        "validation": "One company and logistics per package."
+      },
+      {
+        "label": "Confirm receipt",
+        "trigger": "Booking action",
+        "result": "Open SCR-20",
+        "validation": "Only matched explicit receipt confirms."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "Pending remains pending next day.",
+      "Nominal selected, actual allocated and confirmed received remain separate."
+    ],
+    "variants": [
+      {
+        "name": "Expanded company tree",
+        "steps": [
+          "Open Prepare stage",
+          "Expand PRITAM BULLION",
+          "Inspect G-1024 and S-2106 cards"
+        ],
+        "expected": "Bookings render directly beneath the pale-green company header at every breakpoint; no tablet master-detail split."
+      },
+      {
+        "name": "Historical pending",
+        "steps": [
+          "Select prior business date",
+          "Open awaiting confirmation"
+        ],
+        "expected": "Historical snapshot retained; pending receipt never auto-completes the next day."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Company",
+        "Logistics group",
+        "Booking",
+        "Selected nominal",
+        "Actual",
+        "Receipt status",
+        "Actions"
+      ],
+      "primaryAction": "Expand party",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Illustrative queue and historical controls; no backend historical retrieval."
+  },
+  {
+    "id": "SCR-11",
+    "title": "Delivery allocation/detail",
+    "purpose": "Assign available physical bars to a specific planned delivery scope.",
+    "fields": [
+      {
+        "name": "Bar search",
+        "type": "search",
+        "required": true,
+        "default": "",
+        "validation": "Search exact text bar IDs or brand; retain leading zeros.",
+        "help": "Search exact text bar IDs or brand; retain leading zeros."
+      },
+      {
+        "name": "Selected bars",
+        "type": "checkbox list",
+        "required": true,
+        "default": "000701,000702",
+        "validation": "Only available whole bars; no duplicate active allocation.",
+        "help": "Only available whole bars; no duplicate active allocation."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Reserve selected bars",
+        "trigger": "Primary action",
+        "result": "Reserve draft selected bar scope",
+        "validation": "Conflict returns unavailable stock and refresh choice; preserve other choices."
+      },
+      {
+        "label": "Preview oldest available",
+        "trigger": "Secondary action",
+        "result": "Show FIFO candidate selection",
+        "validation": "Stock age distinct from oldest booking selection."
+      },
+      {
+        "label": "Import incoming stock",
+        "trigger": "Secondary action",
+        "result": "SCR-12",
+        "validation": "Intake and physical receipt remain separate."
+      },
+      {
+        "label": "Preview reservation conflict",
+        "trigger": "Explicit demonstration button",
+        "result": "Remove conflicting 000702 choice, retain other selected bar, show recovery explanation",
+        "validation": "No live reservation mutation; reselect available stock."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "Issued allocations frozen until required cancellation complete.",
+      "Concurrent allocation must be atomic and version checked.",
+      "Example two-peti plan uses two whole bars; production planned units drive validation."
+    ],
+    "variants": [
+      {
+        "name": "Allocation conflict",
+        "steps": [
+          "Select bars 000701 and 000702",
+          "Reserve while bar 000702 is concurrently claimed"
+        ],
+        "expected": "Server rejects unavailable bar, preserves remaining selection and presents refresh/reselect; no partial misleading success."
+      },
+      {
+        "name": "Leading-zero identity",
+        "steps": [
+          "Search 000701",
+          "Select available bar"
+        ],
+        "expected": "Exact text serial retained in selection, document and payload."
+      },
+      {
+        "name": "Issued allocation",
+        "steps": [
+          "Open issued scope",
+          "Attempt change"
+        ],
+        "expected": "Inputs frozen; cancellation rationale points to SCR-19; no silent reservation release."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Select",
+        "Exact bar ID",
+        "Actual kg",
+        "Brand",
+        "Purity",
+        "Availability"
+      ],
+      "primaryAction": "Reserve selected bars",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Reservation conflict is an explicit preview; concurrency exclusion is a production requirement, not exercised against a server."
+  },
+  {
+    "id": "SCR-12",
+    "title": "Stock import review",
+    "purpose": "Validate structured incoming bar rows and preserve original supplier source.",
+    "fields": [
+      {
+        "name": "Supplier legal company",
+        "type": "legal company",
+        "required": true,
+        "default": "SILVER HOUSE",
+        "validation": "Required exact legal identity.",
+        "help": "Required exact legal identity."
+      },
+      {
+        "name": "Logistics",
+        "type": "select",
+        "required": true,
+        "default": "Secure Logistics",
+        "validation": "Existing logistics identity.",
+        "help": "Existing logistics identity."
+      },
+      {
+        "name": "Purchase reference",
+        "type": "reference",
+        "required": true,
+        "default": "P-3001",
+        "validation": "Each mixed-metal row must link matching purchase.",
+        "help": "Each mixed-metal row must link matching purchase."
+      },
+      {
+        "name": "Original source",
+        "type": "file",
+        "required": false,
+        "default": "None",
+        "validation": "Preserve original attachment; file limits follow deployment configuration.",
+        "help": "Preserve original attachment; file limits follow deployment configuration."
+      },
+      {
+        "name": "Structured rows",
+        "type": "textarea",
+        "required": true,
+        "default": "SILVER,000701,29.900,Hindustan Zinc,999,P-3001",
+        "validation": "Validate each metal, text bar ID, positive actual kg, brand, purity, purchase link.",
+        "help": "Validate each metal, text bar ID, positive actual kg, brand, purity, purchase link."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Validate rows",
+        "trigger": "Button",
+        "result": "Show errors on source rows",
+        "validation": "Duplicate active identities flagged; unknown G05 identity convention requires review."
+      },
+      {
+        "label": "Commit reviewed intake",
+        "trigger": "Primary",
+        "result": "One reviewed intake preview",
+        "validation": "Valid rows only; same idempotency key on retry; no repeated commit."
+      },
+      {
+        "label": "Continue to supplier receipt",
+        "trigger": "Button",
+        "result": "SCR-13",
+        "validation": "A supplier document alone never makes stock available."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "Retain invalid source input for correction.",
+      "Mixed metal intake supported with per-line purchase links.",
+      "No document extraction engine or automatic signature recognition."
+    ],
+    "variants": [
+      {
+        "name": "Duplicate source",
+        "steps": [
+          "Paste duplicate active serial",
+          "Validate rows"
+        ],
+        "expected": "Flag affected rows, retain raw source, block commit until corrected; G05 ambiguity visible."
+      },
+      {
+        "name": "Mixed metal intake",
+        "steps": [
+          "Paste gold and silver source lines",
+          "Link each line to matching purchase",
+          "Validate"
+        ],
+        "expected": "Both metals accepted with explicit per-line links; positive actual kg and exact serial required."
+      },
+      {
+        "name": "Retry after commit",
+        "steps": [
+          "Commit valid intake",
+          "Retry same request"
+        ],
+        "expected": "Existing intake result returned using same idempotency key; no duplicate stock."
+      },
+      {
+        "name": "Original file failure",
+        "steps": [
+          "Choose supplier file",
+          "Simulate upload failure"
+        ],
+        "expected": "File never shows attached; retry retains structured rows; source DO alone does not imply availability."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Metal",
+        "Bar ID",
+        "Actual kg",
+        "Purchase link",
+        "Validation"
+      ],
+      "primaryAction": "Validate rows",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Structured rows are parsed and checked locally. Purchase-identity matching, serial conventions and original binary storage remain production integration work."
+  },
+  {
+    "id": "SCR-13",
+    "title": "Supplier request and receipt",
+    "purpose": "Request a nominal portion before supplier files exist, then record only received scope.",
+    "fields": [
+      {
+        "name": "Requested nominal kg",
+        "type": "decimal",
+        "required": true,
+        "default": "30",
+        "validation": "Positive and no more than unrequested original purchase balance.",
+        "help": "Positive and no more than unrequested original purchase balance."
+      },
+      {
+        "name": "Requested date",
+        "type": "date",
+        "required": true,
+        "default": "2026-11-07",
+        "validation": "Asia/Kolkata date.",
+        "help": "Asia/Kolkata date."
+      },
+      {
+        "name": "Request note",
+        "type": "text",
+        "required": false,
+        "default": "",
+        "validation": "Optional context; preserved on failure.",
+        "help": "Optional context; preserved on failure."
+      },
+      {
+        "name": "Supplier DO / packing list",
+        "type": "file",
+        "required": false,
+        "default": "None",
+        "validation": "Optional at request; retain attachment provenance later.",
+        "help": "Optional at request; retain attachment provenance later."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Save supplier request",
+        "trigger": "Primary",
+        "result": "Creates intended incoming portion",
+        "validation": "Request does not confirm receipt."
+      },
+      {
+        "label": "Review bar intake",
+        "trigger": "Button",
+        "result": "SCR-12",
+        "validation": "Missing original file does not prevent request."
+      },
+      {
+        "label": "Record supplier receipt",
+        "trigger": "Button",
+        "result": "SCR-20 supplier direction",
+        "validation": "Cap receipt to request available scope; explicit nominal-only permitted."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "100 kg original purchase / 50 kg requested leaves 50 kg unrequested.",
+      "Supplier incoming documents never use outgoing client DO generation.",
+      "Missing actual details remains actionable warning until reconciliation."
+    ],
+    "variants": [
+      {
+        "name": "Request before documents",
+        "steps": [
+          "Open original 100 kg purchase",
+          "Request 50 kg",
+          "Save without supplier files"
+        ],
+        "expected": "50 kg requested, 50 kg unrequested; confirmed quantity remains zero."
+      },
+      {
+        "name": "Partial receipt",
+        "steps": [
+          "Open 50 kg request",
+          "Record 30 kg receipt"
+        ],
+        "expected": "Request retains 20 kg not yet received; original purchase remains intact."
+      },
+      {
+        "name": "Nominal-only supplier receipt",
+        "steps": [
+          "Request portion",
+          "Select nominal-only path in SCR-20",
+          "Confirm explicit received scope"
+        ],
+        "expected": "Missing physical details warning persists; later reconciliation attaches bars without increasing nominal again."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Original purchase",
+        "Requested",
+        "Received",
+        "Unrequested",
+        "Unreceived"
+      ],
+      "primaryAction": "Save supplier request",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Request preview updates requested/unrequested summary; incoming receipt is a separate demo scope. No supplier document extraction."
+  },
+  {
+    "id": "SCR-14",
+    "title": "Weight difference settlement",
+    "purpose": "Record dealer treatment for actual-versus-nominal silver difference without inferring payment.",
+    "fields": [
+      {
+        "name": "Relationship",
+        "type": "select",
+        "required": true,
+        "default": "CUSTOMER",
+        "validation": "CUSTOMER or SUPPLIER; same legal company registers isolated.",
+        "help": "CUSTOMER or SUPPLIER; same legal company registers isolated."
+      },
+      {
+        "name": "Dealer treatment",
+        "type": "select",
+        "required": true,
+        "default": "NOT_CHOSEN",
+        "validation": "NOT_CHOSEN / CARRY_ALL / PRICE_ALL / PRICE_PART.",
+        "help": "NOT_CHOSEN / CARRY_ALL / PRICE_ALL / PRICE_PART."
+      },
+      {
+        "name": "Price this weight kg",
+        "type": "decimal",
+        "required": false,
+        "default": "0.100",
+        "validation": "Required only for PRICE_PART. Strictly positive and no greater than absolute weight difference; priced plus carried equals magnitude. Hidden and ignored for NOT_CHOSEN/CARRY_ALL; PRICE_ALL derives full magnitude.",
+        "help": "For partial pricing >0 and ≤ difference magnitude.",
+        "requiredWhen": "Dealer treatment = PRICE_PART",
+        "visibleWhen": "Dealer treatment = PRICE_PART"
+      },
+      {
+        "name": "Agreed adjustment rate",
+        "type": "decimal",
+        "required": false,
+        "default": "180000",
+        "validation": "Strictly positive INR/kg only when any kg is priced. Not required or inferred for CARRY_ALL or NOT_CHOSEN.",
+        "help": "Strictly positive when any weight is priced; INR/kg.",
+        "requiredWhen": "Dealer treatment = PRICE_ALL or PRICE_PART and priced kg > 0",
+        "visibleWhen": "Dealer treatment = PRICE_ALL or PRICE_PART"
+      },
+      {
+        "name": "Money handling instruction",
+        "type": "select",
+        "required": false,
+        "default": "Separate accountant instruction",
+        "validation": "Instruction only; never creates receipt or paid status. Conditional on priced kg > 0; no hidden-value validation for NOT_CHOSEN/CARRY_ALL.",
+        "help": "Instruction only; never creates receipt or paid status.",
+        "requiredWhen": "Any priced kg > 0",
+        "visibleWhen": "Dealer treatment = PRICE_ALL or PRICE_PART"
+      },
+      {
+        "name": "Document placement",
+        "type": "select",
+        "required": false,
+        "default": "Separate adjustment line — draft",
+        "validation": "Live tax/rounding/placement requires approved profile G02/G04. Conditional on priced kg > 0; no hidden-value validation for NOT_CHOSEN/CARRY_ALL.",
+        "help": "Live tax/rounding/placement requires approved profile G02/G04.",
+        "requiredWhen": "Any priced kg > 0",
+        "visibleWhen": "Dealer treatment = PRICE_ALL or PRICE_PART"
+      },
+      {
+        "name": "Dealer note",
+        "type": "text",
+        "required": false,
+        "default": "",
+        "validation": "Optional explanatory note.",
+        "help": "Optional explanatory note."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Save treatment preview",
+        "trigger": "Primary",
+        "result": "Show priced/carried and projected balance; no live posting",
+        "validation": "Priced plus carried equals difference magnitude; positive pricing rate required."
+      },
+      {
+        "label": "Review release payment",
+        "trigger": "Button",
+        "result": "SCR-17",
+        "validation": "NOT_CHOSEN may proceed with warning."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "Customer short delivery means we owe customer; supplier short supply means supplier owes us.",
+      "Treatment posts once only after confirmed physical receipt and known actual.",
+      "NOT_CHOSEN warns and creates neither carry nor priced movement.",
+      "Late actual reconciliation or late treatment never repeats nominal completion."
+    ],
+    "variants": [
+      {
+        "name": "Not chosen",
+        "steps": [
+          "Keep NOT_CHOSEN",
+          "Save preview",
+          "Continue payment review"
+        ],
+        "expected": "Visible warning, zero inferred carry/price movement; receipt and DO not blocked solely by this choice."
+      },
+      {
+        "name": "Price part carry rest",
+        "steps": [
+          "Choose PRICE_PART",
+          "Enter 0.100 kg at 180000 INR/kg",
+          "Save"
+        ],
+        "expected": "0.100 kg priced, 0.050 kg carried; preview 18000 INR, profile-dependent taxes unresolved."
+      },
+      {
+        "name": "Opposite relationship",
+        "steps": [
+          "Review customer 60 nominal / 59.850 actual",
+          "Switch SUPPLIER"
+        ],
+        "expected": "Customer: we owe 0.150 kg; supplier: supplier owes us 0.150 kg; no netting between registers."
+      },
+      {
+        "name": "Late treatment",
+        "steps": [
+          "Confirm nominal-only receipt",
+          "Reconcile actual",
+          "Choose carry/price treatment"
+        ],
+        "expected": "Weight posts once after known actual and explicit treatment; nominal confirmation never repeats."
+      },
+      {
+        "name": "Invalid partition",
+        "steps": [
+          "Choose partial pricing",
+          "Enter 0.200 kg against 0.150 difference"
+        ],
+        "expected": "Save blocked with local explanation; inputs retained."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Nominal kg",
+        "Actual kg",
+        "Difference direction",
+        "Priced kg",
+        "Carried kg",
+        "Money preview"
+      ],
+      "primaryAction": "Save treatment preview",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Uses the worked 60.000 nominal / 59.850 actual silver example; profile-dependent tax and live posting remain gated."
+  },
+  {
+    "id": "SCR-15",
+    "title": "Carried weight pricing / history",
+    "purpose": "Price existing carried weight wholly or partly using eligible source allocations.",
+    "fields": [
+      {
+        "name": "Relationship",
+        "type": "select",
+        "required": true,
+        "default": "CUSTOMER",
+        "validation": "Separate legal company/relationship source selection.",
+        "help": "Separate legal company/relationship source selection."
+      },
+      {
+        "name": "Weight to price kg",
+        "type": "decimal",
+        "required": true,
+        "default": "0.100",
+        "validation": ">0 and ≤ eligible source open kg.",
+        "help": ">0 and ≤ eligible source open kg."
+      },
+      {
+        "name": "Agreed rate INR/kg",
+        "type": "decimal",
+        "required": true,
+        "default": "180000",
+        "validation": "Strictly positive.",
+        "help": "Strictly positive."
+      },
+      {
+        "name": "Money handling",
+        "type": "select",
+        "required": true,
+        "default": "Separate accountant instruction",
+        "validation": "Does not post operational money receipt.",
+        "help": "Does not post operational money receipt."
+      },
+      {
+        "name": "Effective date",
+        "type": "date",
+        "required": true,
+        "default": "2026-11-07",
+        "validation": "Retain recorded-at and effective date separately.",
+        "help": "Retain recorded-at and effective date separately."
+      },
+      {
+        "name": "Source / correction note",
+        "type": "text",
+        "required": false,
+        "default": "",
+        "validation": "Opening/correction production requires source and append-only linked history.",
+        "help": "Opening/correction production requires source and append-only linked history."
+      },
+      {
+        "name": "Opening or correction weight kg",
+        "type": "signed decimal",
+        "required": false,
+        "requiredWhen": "Opening/correction preview submitted",
+        "default": "0.300",
+        "validation": "Finite signed kg; positive means party owes us in the selected company/relationship register. Imported customer-credit positive signs require translation. Do not mutate eligible existing source balance from an unsaved preview.",
+        "help": "Append a source-linked event; preserve original posted opening."
+      },
+      {
+        "name": "Opening/correction effective business date",
+        "type": "date",
+        "required": false,
+        "requiredWhen": "Opening/correction preview submitted",
+        "default": "2026-10-28",
+        "validation": "Valid Asia/Kolkata business date. Retain immutable recorded-at timestamp separately. Migration opening requires G08 reconciliation.",
+        "help": "Effective date may differ from the recording date; history shows both."
+      },
+      {
+        "name": "Opening/correction source explanation",
+        "type": "text",
+        "required": false,
+        "requiredWhen": "Opening/correction preview submitted",
+        "default": "",
+        "validation": "Nonblank trimmed explanation required when submitting opening/correction. Correction/reversal must identify original source entry. Ordinary carry pricing does not require this separate form field.",
+        "help": "Append linked correction/reversal rather than overwrite original history."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Preview carry pricing",
+        "trigger": "Primary",
+        "result": "Show consumed source kg and monetary preview",
+        "validation": "Atomically prevent repeated consumption in production."
+      },
+      {
+        "label": "Apply to future physical trade",
+        "trigger": "Disabled control",
+        "result": "Explain G03 policy gate",
+        "validation": "Existing carry pricing remains enabled; future physical application alone blocked."
+      },
+      {
+        "label": "Preview dated opening / correction",
+        "trigger": "Opening/correction primary button",
+        "result": "Append dated source-linked history preview without replacing original",
+        "validation": "Numeric signed kg, effective date and source explanation required; migration G08 remains unresolved."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "Open entries may not cross company or relationship.",
+      "Corrections and reversals preserve original history.",
+      "Directional meaning always in words; raw sign alone insufficient."
+    ],
+    "variants": [
+      {
+        "name": "Existing carry pricing",
+        "steps": [
+          "Select CUSTOMER source W-401 with 0.300 kg",
+          "Price 0.100 kg at agreed rate"
+        ],
+        "expected": "Source allocation consumes 0.100 kg toward zero once; other company and supplier register unaffected."
+      },
+      {
+        "name": "Consumption race",
+        "steps": [
+          "Open same source in two sessions",
+          "Price in first",
+          "Submit stale second form"
+        ],
+        "expected": "Second receives stale/overconsumption conflict, preserves editable draft and reloads open balance."
+      },
+      {
+        "name": "Future physical application",
+        "steps": [
+          "Inspect disabled future-application control"
+        ],
+        "expected": "G03 explains this feature-specific block; existing carry pricing stays available."
+      },
+      {
+        "name": "Opening correction",
+        "steps": [
+          "Open source history",
+          "Record effective-dated correction with source note"
+        ],
+        "expected": "Append linked correction/reversal with effective and recorded dates; original history retained."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Source entry",
+        "Effective date",
+        "Recorded at",
+        "Open kg",
+        "Relationship"
+      ],
+      "primaryAction": "Preview carry pricing",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Session pricing reduces example eligible source; switching relationship opens separate illustrative register. Opening/correction is append-only preview, not live posting."
+  },
+  {
+    "id": "SCR-17",
+    "title": "Release payment review",
+    "purpose": "Review phase-one advisory payment status and optional dealer note without blocking release.",
+    "fields": [
+      {
+        "name": "Recorded assessment",
+        "type": "select",
+        "required": false,
+        "default": "UNKNOWN",
+        "validation": "UNKNOWN / KNOWN_SHORTFALL / PAID are advisory in phase one; missing amount or INR 100000+ does not create system block.",
+        "help": "Keep actual source date and delivery scope visible; never infer paid."
+      },
+      {
+        "name": "Dealer review note",
+        "type": "text",
+        "required": false,
+        "default": "",
+        "validation": "Optional; neither note nor approval required before proceeding.",
+        "help": "An optional note records dealer review; does not change independent manual money."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Save optional dealer review",
+        "trigger": "Optional note button",
+        "result": "Retain session review note and actor/time/scope preview",
+        "validation": "No mandatory reason or approval."
+      },
+      {
+        "label": "Continue to documents",
+        "trigger": "Primary button",
+        "result": "SCR-18 in all assessment states",
+        "validation": "No phase-one payment-status system block; independent document/physical/template requirements still apply."
+      },
+      {
+        "label": "Open manual money entries",
+        "trigger": "Secondary button",
+        "result": "SCR-16",
+        "validation": "Money balances remain independent manual observations."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "Phase-one payment status is advisory, including missing amounts and INR 100000 or greater.",
+      "Optional dealer note never creates automatic money entry or payment evidence.",
+      "Never infer Paid from missing, unrelated or stale data.",
+      "Applicable nonpayment document and physical-readiness requirements remain independent."
+    ],
+    "variants": [
+      {
+        "name": "Unknown advisory",
+        "steps": [
+          "Choose UNKNOWN",
+          "Continue to documents"
+        ],
+        "expected": "Warning visible; continue allowed without approval or acknowledgment."
+      },
+      {
+        "name": "Known shortfall advisory",
+        "steps": [
+          "Choose KNOWN_SHORTFALL",
+          "Leave note empty",
+          "Continue to documents"
+        ],
+        "expected": "Continue allowed; note optional; shortfall remains visible and is not relabelled Paid."
+      },
+      {
+        "name": "High or missing amount",
+        "steps": [
+          "Review missing amount or INR 100000+ balance",
+          "Proceed"
+        ],
+        "expected": "Advisory status only; no system payment release block."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Assessment",
+        "Source/as-of",
+        "Scope",
+        "Reason",
+        "Dealer decision"
+      ],
+      "primaryAction": "Approve release despite shortfall",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Assessment selector and optional note are local previews. No live assessment or money changes. All payment status choices can continue to documents.",
+    "sourceProvenance": "Latest confirmed handoff clarification: phase-one payment advisory supersedes earlier mandatory known-shortfall approval."
+  },
+  {
+    "id": "SCR-18",
+    "title": "Document centre",
+    "purpose": "Inspect per-company/logistics package readiness and versioned document availability.",
+    "fields": [
+      {
+        "name": "External signed bill",
+        "type": "file",
+        "required": false,
+        "default": "None",
+        "validation": "Original external attachment; failed upload never shown as attached.",
+        "help": "Original external attachment; failed upload never shown as attached."
+      },
+      {
+        "name": "Operator signature assessment",
+        "type": "checkbox",
+        "required": false,
+        "default": "false",
+        "validation": "Required to classify original as signed; filename not evidence.",
+        "help": "Required to classify original as signed; filename not evidence."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Prepare DO draft",
+        "trigger": "Button",
+        "result": "Draft snapshot preview",
+        "validation": "Fixed pricing and required allocation needed for actual issue."
+      },
+      {
+        "label": "Prepare pro forma draft",
+        "trigger": "Button",
+        "result": "Draft follows DO",
+        "validation": "No mixed company/logistics; explicit unresolved components."
+      },
+      {
+        "label": "Issue live package",
+        "trigger": "Disabled",
+        "result": "Explain G01/G02/G04 gates",
+        "validation": "Only relevant unresolved profiles block actual issue."
+      },
+      {
+        "label": "Print current draft view",
+        "trigger": "Button",
+        "result": "Browser print",
+        "validation": "Draft label visible."
+      },
+      {
+        "label": "Cancellation review",
+        "trigger": "Button",
+        "result": "SCR-19",
+        "validation": "Issued protected history retained."
+      },
+      {
+        "label": "Record receipt",
+        "trigger": "Button",
+        "result": "SCR-20",
+        "validation": "Missing documents do not invent receipt."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "Package readiness separate from availability of individual stored versions.",
+      "External Tally invoice created outside app; app retains attached signed bill.",
+      "NOT_CHOSEN treatment warning does not independently block DO.",
+      "Bar-specific documents require physical details; unresolved adjustment cannot appear final.",
+      "Prototype attachment filename is session preview only; no real upload or communication."
+    ],
+    "variants": [
+      {
+        "name": "Document draft gates",
+        "steps": [
+          "Prepare DO draft",
+          "Prepare pro forma draft",
+          "Inspect issue control"
+        ],
+        "expected": "Draft labels remain visible; G01/G02 relevant formula and G04 template gates explicitly prevent live issue."
+      },
+      {
+        "name": "Missing physical details",
+        "steps": [
+          "Open nominal-only receipt with no bar details",
+          "Attempt bar-specific document"
+        ],
+        "expected": "Missing required bar details blocks actual bar-specific issue; existing authorized versions retrievable."
+      },
+      {
+        "name": "Signed bill readiness",
+        "steps": [
+          "Choose filename",
+          "Do not assess signature"
+        ],
+        "expected": "Package remains incomplete; filename alone does not establish signature."
+      },
+      {
+        "name": "Signed bill reviewed",
+        "steps": [
+          "Attach successful original",
+          "Record operator signed assessment"
+        ],
+        "expected": "Attachment provenance and assessment retained; individual document availability distinct from total package readiness."
+      },
+      {
+        "name": "Unchosen treatment warning",
+        "steps": [
+          "Keep NOT_CHOSEN weight treatment",
+          "Prepare eligible draft"
+        ],
+        "expected": "Warning shown; NOT_CHOSEN alone does not add an issuance prohibition; unresolved amounts cannot be shown final."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Document",
+        "Version",
+        "Readiness",
+        "Actions"
+      ],
+      "primaryAction": "Prepare DO draft",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Attachment captures chosen filename only; no binary upload. Draft preparation visibly changes document state; live issue disabled with explicit gates. Print prints the current draft screen, not generated production PDF."
+  },
+  {
+    "id": "SCR-19",
+    "title": "Document cancellation",
+    "purpose": "Review protected document cancellation, outstanding-only booking cancellation and separate agreed buyback/explicit offset while preserving confirmed history.",
+    "fields": [
+      {
+        "name": "Cancellation reason",
+        "type": "textarea",
+        "required": true,
+        "default": "",
+        "validation": "Required nonblank reason.",
+        "help": "Required nonblank reason."
+      },
+      {
+        "name": "External tax invoice exists",
+        "type": "select",
+        "required": true,
+        "default": "No",
+        "validation": "No / Yes; Yes requires accountant cancellation confirmation.",
+        "help": "No / Yes; Yes requires accountant cancellation confirmation."
+      },
+      {
+        "name": "Replacement reference / plan",
+        "type": "text",
+        "required": false,
+        "default": "",
+        "validation": "Reference retained with cancellation event.",
+        "help": "Reference retained with cancellation event."
+      },
+      {
+        "name": "Accountant confirmed cancellation",
+        "type": "checkbox",
+        "required": false,
+        "default": "false",
+        "validation": "Required when external tax invoice exists.",
+        "help": "Required when external tax invoice exists."
+      },
+      {
+        "name": "Outstanding quantity to cancel kg",
+        "type": "decimal",
+        "required": false,
+        "requiredWhen": "Corresponding cancellation, buyback or explicit-offset action submitted",
+        "default": "5.000",
+        "validation": "Positive and no more than outstanding unconfirmed quantity. Original 7 kg and confirmed 2 kg retained in example.",
+        "help": "Positive and no more than outstanding unconfirmed quantity. Original 7 kg and confirmed 2 kg retained in example."
+      },
+      {
+        "name": "Booking cancellation reason",
+        "type": "text",
+        "required": false,
+        "requiredWhen": "Corresponding cancellation, buyback or explicit-offset action submitted",
+        "default": "",
+        "validation": "Nonblank when previewing cancellation. Pending steps unwind in reverse order. Tally tax cancellation confirmation required before release when invoice exists.",
+        "help": "Nonblank when previewing cancellation. Pending steps unwind in reverse order. Tally tax cancellation confirmation required before release when invoice exists."
+      },
+      {
+        "name": "Offset legal company",
+        "type": "select",
+        "required": false,
+        "requiredWhen": "Corresponding cancellation, buyback or explicit-offset action submitted",
+        "default": "PRITAM BULLION",
+        "validation": "Sale and buyback must have identical legal-company identity.",
+        "help": "Sale and buyback must have identical legal-company identity."
+      },
+      {
+        "name": "Offset metal",
+        "type": "select",
+        "required": false,
+        "requiredWhen": "Corresponding cancellation, buyback or explicit-offset action submitted",
+        "default": "Gold",
+        "validation": "Sale and linked purchase metal must match.",
+        "help": "Sale and linked purchase metal must match."
+      },
+      {
+        "name": "Agreed buyback quantity kg",
+        "type": "decimal",
+        "required": false,
+        "requiredWhen": "Corresponding cancellation, buyback or explicit-offset action submitted",
+        "default": "2.000",
+        "validation": "Positive separate purchase quantity; no negative sale.",
+        "help": "Positive separate purchase quantity; no negative sale."
+      },
+      {
+        "name": "Agreed buyback rate INR/10g",
+        "type": "decimal",
+        "required": false,
+        "requiredWhen": "Corresponding cancellation, buyback or explicit-offset action submitted",
+        "default": "140531",
+        "validation": "Positive independently agreed buyback purchase price; original sale price remains unchanged.",
+        "help": "Positive independently agreed buyback purchase price; original sale price remains unchanged."
+      },
+      {
+        "name": "Matched offset quantity kg",
+        "type": "decimal",
+        "required": false,
+        "requiredWhen": "Corresponding cancellation, buyback or explicit-offset action submitted",
+        "default": "2.000",
+        "validation": "Positive, partial allowed, no more than outstanding sale and linked buyback purchase; editing recalculates outstanding quantities.",
+        "help": "Positive, partial allowed, no more than outstanding sale and linked buyback purchase; editing recalculates outstanding quantities."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Record cancellation preview",
+        "trigger": "Danger button",
+        "result": "Create retained cancellation audit and mark version cancelled",
+        "validation": "No release before required confirmation; confirmed receipt needs correction/reversal instead."
+      },
+      {
+        "label": "Review replacement allocation",
+        "trigger": "Button",
+        "result": "SCR-11",
+        "validation": "Only after applicable cancellation preconditions satisfied in production."
+      },
+      {
+        "label": "Preview outstanding-only cancellation",
+        "trigger": "Booking cancellation button",
+        "result": "Unwind pending steps in reverse; preserve original booking and confirmed history; no automatic money adjustment",
+        "validation": "Positive outstanding scope only; reason; accountant tax cancellation confirmation when invoice exists."
+      },
+      {
+        "label": "Preview separate buyback purchase",
+        "trigger": "Buyback button",
+        "result": "Separate linked purchase P-BB-01 at agreed price",
+        "validation": "Positive quantity/rate; never negative sale."
+      },
+      {
+        "label": "Preview / update explicit linked offset",
+        "trigger": "Offset button",
+        "result": "Matched outstanding scope Closed by offset; recompute both outstanding quantities",
+        "validation": "Explicit dealer link; same company and metal; quantity <= each outstanding scope; partial and editable; no physical/stock/money effects."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "Original PDF retained and visibly CANCELLED.",
+      "Partial issue failure preserves successful versions and supports retry.",
+      "Q2–Q7 supersede prior open cancellation proposals. Unissued selection change/removal need not retain selection edit history; original booking remains.",
+      "Automatically unwind dependent pending steps in reverse order before releasing selections/bars; issued cancelled documents retain history.",
+      "Partly confirmed booking cancellation affects outstanding quantity only; confirmed receipts protected.",
+      "Separate agreed buyback purchase and explicit linked offset are distinct from cancellation.",
+      "Offset same legal company and metal only; partial and editable; preserve both prices; no physical delivery, stock or automatic money movement."
+    ],
+    "variants": [
+      {
+        "name": "External tax invoice cancellation",
+        "steps": [
+          "Choose tax invoice exists Yes",
+          "Provide reason",
+          "Attempt cancel without accountant confirmation"
+        ],
+        "expected": "Cancellation/release blocked with exact missing confirmation; original issued version stays protected."
+      },
+      {
+        "name": "Valid cancellation",
+        "steps": [
+          "Enter reason",
+          "Provide accountant confirmation if applicable",
+          "Record cancellation"
+        ],
+        "expected": "Original retained and marked CANCELLED; audit reference created; allocation release eligible only after required confirmations."
+      },
+      {
+        "name": "Confirmed receipt correction",
+        "steps": [
+          "Open receipt-confirmed scope",
+          "Attempt pre-receipt cancellation"
+        ],
+        "expected": "Use audited reversal/correction path; do not unreserve or delete confirmed receipt effects."
+      },
+      {
+        "name": "Partial issue failure",
+        "steps": [
+          "One document succeeds and another fails",
+          "Retry failed job"
+        ],
+        "expected": "Retain successful immutable version; retry failed scope without duplicating issue."
+      },
+      {
+        "name": "Partly confirmed booking cancellation",
+        "steps": [
+          "Original 7 kg, confirmed 2 kg, outstanding 5 kg",
+          "Cancel outstanding scope"
+        ],
+        "expected": "Only outstanding cancellation unwinds; original and confirmed 2 kg history retained; no financial adjustment."
+      },
+      {
+        "name": "Tax invoice cancellation pending",
+        "steps": [
+          "Invoice exists",
+          "Accountant confirmation missing",
+          "Attempt outstanding cancellation"
+        ],
+        "expected": "Pending cancellation; bars reserved until confirmation; no premature release."
+      },
+      {
+        "name": "Partial explicit offset",
+        "steps": [
+          "Prepare separate agreed 2 kg buyback",
+          "Link same-company Gold sale",
+          "Offset 1 kg"
+        ],
+        "expected": "Both original trade prices preserved; matched 1 kg Closed by offset; remaining sale/purchase recomputed; no stock or money movement."
+      },
+      {
+        "name": "Edit offset",
+        "steps": [
+          "Save 2 kg offset",
+          "Change matched quantity to 1 kg",
+          "Update"
+        ],
+        "expected": "Outstanding quantities recomputed from updated offset, not decremented again; confirmed history unchanged."
+      },
+      {
+        "name": "Incompatible offset",
+        "steps": [
+          "Choose another company or metal",
+          "Attempt offset"
+        ],
+        "expected": "Reject explicit offset with compatibility reason; retain both trades/prices unchanged."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Issued version",
+        "Affected bars",
+        "Tax invoice",
+        "Cancellation audit"
+      ],
+      "primaryAction": "Record cancellation preview",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Cancellation is an issued-record preview; it refuses a receipt-confirmed scope and retains cancellation reference. No real external tax cancellation. Cancellation, separate purchase and editable offset are session previews only; backend orchestration and invariants require implementation.",
+    "sourceProvenance": "software-factory/00-SOURCE-AND-DECISIONS.md, Confirmed handoff Q&A Q2–Q7 supersede earlier G09 proposals; latest clarification requires same company/metal, permits partial editable offset and preserves linked trade prices."
+  },
+  {
+    "id": "SCR-20",
+    "title": "Receipt confirmation",
+    "purpose": "Confirm a precise nominal booking/delivery scope from explicit structured acknowledgment.",
+    "fields": [
+      {
+        "name": "Receipt direction",
+        "type": "select",
+        "required": true,
+        "default": "Client confirmation",
+        "validation": "Client confirmation or Supplier receipt.",
+        "help": "Client confirmation or Supplier receipt."
+      },
+      {
+        "name": "Booking / delivery reference",
+        "type": "reference",
+        "required": true,
+        "default": "S-2106 / D-1107-01",
+        "validation": "Required unambiguous matched portion.",
+        "help": "Required unambiguous matched portion."
+      },
+      {
+        "name": "Received nominal kg",
+        "type": "decimal",
+        "required": true,
+        "default": "30",
+        "validation": "Positive and ≤ selected unreceived nominal scope.",
+        "help": "Positive and ≤ selected unreceived nominal scope."
+      },
+      {
+        "name": "Receipt date",
+        "type": "date",
+        "required": true,
+        "default": "2026-11-07",
+        "validation": "Asia/Kolkata business date.",
+        "help": "Asia/Kolkata business date."
+      },
+      {
+        "name": "Confirmation source reference",
+        "type": "text",
+        "required": false,
+        "default": "",
+        "validation": "Required explicit source reference; no proof upload requirement.",
+        "help": "Required explicit source reference; no proof upload requirement."
+      },
+      {
+        "name": "Nominal-only path",
+        "type": "checkbox",
+        "required": false,
+        "default": "false",
+        "validation": "Explicit path when bar details incomplete; actual remains unknown.",
+        "help": "Explicit path when bar details incomplete; actual remains unknown."
+      },
+      {
+        "name": "Known received bars",
+        "type": "checkbox list",
+        "required": true,
+        "default": "000701,000702",
+        "validation": "Whole bar selection; nominal quantity matches selected planned units.",
+        "help": "Whole bar selection; nominal quantity matches selected planned units."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Confirm matched receipt",
+        "trigger": "Primary",
+        "result": "Confirm nominal once and preserve source reference",
+        "validation": "Duplicate returns existing result; ambiguous receipt needs review; transactional mutation."
+      },
+      {
+        "label": "Reconcile known physical bars",
+        "trigger": "Secondary after nominal-only receipt",
+        "result": "Link actual bars to same receipt",
+        "validation": "Never recount delivered nominal; weight treatment posts once."
+      },
+      {
+        "label": "Choose / review weight treatment",
+        "trigger": "Button",
+        "result": "SCR-14",
+        "validation": "Known actual and explicit treatment required before weight posting."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Render layout-matched skeleton; preserve heading and navigation."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Show contextual guidance and permitted create/import action; never display false zero money."
+      },
+      {
+        "name": "Validation error",
+        "behavior": "Inline linked error; preserve inputs; focus first invalid field; announce status."
+      },
+      {
+        "name": "Network / offline",
+        "behavior": "Visible retry; retain draft; no success before server commit."
+      },
+      {
+        "name": "Stale / conflict",
+        "behavior": "Preserve draft and show server comparison; reload without silent overwrite."
+      },
+      {
+        "name": "Pending mutation",
+        "behavior": "Disable duplicate submit; retain idempotency key on retry."
+      },
+      {
+        "name": "Prototype result",
+        "behavior": "Session-only illustrative feedback; refresh resets; no backend mutation."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599 px: one-column inline party → booking cards; 16 px page gutter; full visible labels, touch targets at least 48 × 48 px; no horizontal page overflow.",
+      "tablet": "600–1199 px: same inline expanded party → booking tree, pale-green summaries and green outlines; 24 px page gutter. Forms use two columns only when each field retains at least 240 px. No separate booking detail pane.",
+      "desktop": "1200 px and above: 32 px page gutter, comparable tables and inline booking rows; desktop buttons at least 44 px high and touch/coarse-pointer controls at least 48 px. Long forms may use two columns."
+    },
+    "rules": [
+      "Date passage cannot complete delivery.",
+      "Known-bar partial receipt selects whole physical bars.",
+      "Nominal-only actual unknown differs from zero.",
+      "Do not guess disputed acknowledgment or subdivide an unagreed bar."
+    ],
+    "variants": [
+      {
+        "name": "Matched receipt",
+        "steps": [
+          "Select exact delivery and whole bars",
+          "Set corresponding nominal quantity",
+          "Enter source reference",
+          "Confirm"
+        ],
+        "expected": "Atomic nominal completion and linked source; duplicate request returns existing outcome."
+      },
+      {
+        "name": "Nominal-only receipt",
+        "steps": [
+          "Select nominal-only",
+          "Enter received nominal and source",
+          "Confirm"
+        ],
+        "expected": "Nominal confirmed, actual remains unknown rather than zero; physical warning retained."
+      },
+      {
+        "name": "Late reconciliation",
+        "steps": [
+          "After nominal-only confirmation",
+          "Attach exact matching bars",
+          "Reconcile"
+        ],
+        "expected": "Actual links attached to same receipt; delivered nominal unchanged; weight treatment posts once only when selected."
+      },
+      {
+        "name": "Ambiguous acknowledgment",
+        "steps": [
+          "Source cannot identify exact delivery/subset",
+          "Attempt confirmation"
+        ],
+        "expected": "Needs review; no guessed scope, automatic completion or bar subdivision."
+      },
+      {
+        "name": "Partial known-bar receipt",
+        "steps": [
+          "Select one whole 30 kg planned bar",
+          "Enter 30 nominal kg",
+          "Confirm"
+        ],
+        "expected": "Only selected whole bar scope confirmed; other bar stays pending; actual and nominal explicitly distinct."
+      }
+    ],
+    "geometry": {
+      "layout": "Full-width content panel within shared shell. Phone/tablet inline party → booking expansion; supporting forms stay in reading order. Desktop tables become labelled cards on phone.",
+      "spacing": {
+        "sectionGap": "24 px desktop / 20 px tablet / 16 px phone",
+        "panelPadding": "24 px desktop / 20 px tablet / 16 px phone",
+        "fieldGap": "16 px",
+        "actionGap": "8 px minimum",
+        "touchTarget": "48 × 48 px for phone/tablet/coarse pointer; desktop buttons 44 px minimum height with 8 px action gaps",
+        "labelToInput": "6 px",
+        "inputToHelp": "6 px",
+        "bookingInset": "16 px desktop/tablet / 12 px phone",
+        "summaryPadding": "16 px",
+        "border": "1 px semantic outline; 2 px visible focus ring with 2 px offset"
+      },
+      "columns": [
+        "Booking/portion",
+        "Received nominal",
+        "Actual/unknown",
+        "Source reference"
+      ],
+      "primaryAction": "Confirm matched receipt",
+      "readingOrder": "Page heading → context notice → scope/metrics → inputs/review → validation → primary action → onward navigation. Actions wrap rather than truncate.",
+      "formColumns": "One at 320–599 px. Two at 600–1199 px only when each input has at least 240 px; otherwise one. Desktop at least 1200 px may use two. KPI cards collapse to one on phone.",
+      "numericAlignment": "Right aligned tabular numerals in tables; explicit kg and INR/rate basis; labels and identities left aligned.",
+      "expansion": "Company header has aria-expanded; booking rows/cards immediately below header. Pale green company background, green outline and parchment booking surface shared across devices."
+    },
+    "prototypeLimits": "Confirmation and reconciliation are local; examples use whole 30 kg planned units. Server atomicity, idempotency and message interpretation are production integration requirements."
+  }
+]

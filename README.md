@@ -1,15 +1,26 @@
-# Toolaah - BBMS
+# Toolaah BBMS project hub
 
-**Phase 1 · Sales Booking** receives messages in a dedicated WhatsApp group, applies the Rust booking rules, and calls one selected AI platform when a message needs interpretation. PostgreSQL stores the verified sale. The Google Sheet mirrors it, and the bot sends its named confirmation back through whatsmeow. Delivery is a later phase.
+This private repository is the shared home for project issues, business rules, architecture, product verification, and the source that supports multiple editions.
 
-## Install
+[Open issues](https://github.com/dlmandalia/toolaah-bbms/issues) · [New issue](https://github.com/dlmandalia/toolaah-bbms/issues/new)
 
-1. [Download the Windows x64 release](https://github.com/dlmandalia/toolaah-bbms/releases/tag/phase-1-sales-v1.0.0). Use the named installer ZIP in Assets. The release also provides its SHA-256 checksum.
-2. [Install Orca, OpenBot or Rakazo](PLATFORMS.md). All three have Linux deployment options. This BBMS release uses Windows x64 with WSL 2 Ubuntu and Docker.
-3. [Install and configure BBMS](START-HERE.md). Set up your authorized Google Sheet and sales party aliases.
-4. [Link the dedicated WhatsApp number](WHATSAPP.md) and run a booking and MCX-fixing test in the private acceptance group.
-5. If Codex is already on the server, [paste the installation prompt](CODEX-INSTALL-PROMPT.md) into Codex from the extracted folder.
+## Product source and releases
 
-[Platform remote access and ports](PLATFORMS.md#ports-for-this-release) · [Verification and remaining acceptance checks](VERIFICATION.md)
+| Edition | Production source and installations | Communications Settings development |
+| --- | --- | --- |
+| Toolah Okra | [Source](https://github.com/dlmandalia/Toolah-Okra) · [Releases](https://github.com/dlmandalia/Toolah-Okra/releases) | [Branch](https://github.com/dlmandalia/Toolah-Okra/tree/communications-settings) |
+| Toolah OpenBot | [Source](https://github.com/dlmandalia/Toolah-OpenBot) · [Releases](https://github.com/dlmandalia/Toolah-OpenBot/releases) | [Branch](https://github.com/dlmandalia/Toolah-OpenBot/tree/communications-settings) |
+| Toolah Rakazo | [Source](https://github.com/dlmandalia/Toolah-Rakazo) · [Releases](https://github.com/dlmandalia/Toolah-Rakazo/releases) | [Branch](https://github.com/dlmandalia/Toolah-Rakazo/tree/communications-settings) |
 
-The Windows kit contains separate launchers for Orca, OpenBot and Rakazo, plus role briefs for Sales Booking, Modifier, File Processing and the support agents. The ZIP uses a blank ledger and a synthetic party alias for the first smoke test.
+Use the selected edition's installation guide for a deployed server. Its repository owns the packaged source and release history.
+
+## Project knowledge and shared source
+
+- [Booking-to-delivery handoff](docs/Booking-to-delivery.md), [delivery rules](docs/Delivery-rules.md), and [allocation training guide](docs/Allocation-training-guide.md)
+- [Requirements, architecture, pricing rules, implementation plans, and verification](software-factory/START-HERE.md)
+- [Shared booking and delivery source, platform roles, and deployment tooling](openbot-bullion)
+- [Dashboard prototype source](bbdm-prototype), [Emerald handoff](emerald-handoff), and [Emerald reference source](emerald-reference)
+- [Release and trial evidence](docs/verification), including [v0.2.0 acceptance](docs/verification/v0.2.0-acceptance.md) and the [Communications Settings trial](docs/verification/communications-trial.md)
+- [Original Phase 1 installer and guide](PHASE-1-README.md)
+
+The shared source is a workspace snapshot. It uses a synthetic bundled party dictionary. The product repositories hold the current deployable versions. Customer registries, raw chat exports, Sheet and WhatsApp identifiers, credentials, linked-device databases, and local runtime data belong on the host. The knowledge archive contains the requirements, rules, implementation decisions, and verification summaries recorded in the workspace.

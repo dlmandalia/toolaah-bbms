@@ -1,0 +1,33 @@
+{
+  "tokens": {
+    "--emerald": "#063d2c",
+    "--forest": "#002e22",
+    "--paper": "#f7f0e1",
+    "--ivory": "#fffaf0",
+    "--ink": "#101a14",
+    "--gold": "#c8a45e",
+    "--gold-bright": "#f5d078",
+    "--sage": "#e6efcf",
+    "--green-line": "#91ac55",
+    "--platinum": "#c7d3ce",
+    "--line": "#d7d2bf",
+    "--muted": "#3b453b",
+    "--danger": "#dc1919"
+  },
+  "typography": {
+    "titles": "Georgia, Times New Roman, serif; system fallback, not bundled",
+    "body": "Inter 400/600/700, self-hosted WOFF2; final cascade is authoritative",
+    "numbers": "tabular-nums"
+  },
+  "icons": {
+    "library": "@phosphor-icons/react ^2.1.10",
+    "weight": "regular",
+    "mappingSource": "{home:House,overview:House,calendar:CalendarBlank,today:CalendarBlank,stack:Stack,ledger:Stack,gold:Stack,silver:Stack,truck:Truck,delivery:Truck,trend:TrendUp,rate:TrendUp,rupee:CurrencyInr,money:CurrencyInr,scale:Scales,plus:Plus,search:MagnifyingGlass,chevron:CaretDown,down:CaretDown,right:CaretRight,edit:PencilSimple,trash:Trash,delete:Trash,check:Check,success:CheckCircle,warning:WarningCircle,info:Info,close:X,back:ArrowLeft,next:ArrowRight,refresh:ArrowClockwise,download:DownloadSimple,file:FileText,users:Users,stock:Package,clock:Clock,lock:LockKey,key:Key,logout:SignOut,receipt:Receipt,filter:Funnel,menu:List,more:DotsThree,eye:Eye,upload:UploadSimple,email:Envelope,pending:Hourglass,supplier:Buildings,in:ArrowDown,out:ArrowUp}"
+  },
+  "breakpoints": [
+    599,
+    1099,
+    1600
+  ],
+  "authority": "Actual source CSS; later declarations and cascade prevail"
+}

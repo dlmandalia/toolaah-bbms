@@ -1,0 +1,66 @@
+{
+  "purpose": "Example only: developer implements validation and secret loading; contains no real credentials.",
+  "hosting": {
+    "targetOs": "Windows Server 2019",
+    "domain": null,
+    "httpsRequired": true,
+    "installRoot": "C:/BBDM",
+    "businessTimeZone": "Asia/Kolkata"
+  },
+  "accounts": {
+    "publicSignup": false,
+    "adminCreatesDealers": true,
+    "dealerAccess": "equal ordinary business operations",
+    "passwordRecovery": "protected local admin reset utility; no email"
+  },
+  "apiKeys": {
+    "defaultBusinessAccess": "all ordinary business operations",
+    "expiry": "dealer-selectable date or no expiry",
+    "securityAdministration": "admin session only"
+  },
+  "money": {
+    "balanceEntry": "manual per counterparty legal company",
+    "customerAllowanceScope": "nickname",
+    "defaultCustomerAllowanceInr": "100000",
+    "missingCompanyBalanceForNicknameTotal": "0",
+    "nicknameAggregation": "signed net sum",
+    "paymentStatusBlocksProcessing": false
+  },
+  "weight": {
+    "newShortageTreatment": [
+      "PRICE_ALL",
+      "CARRY_ALL"
+    ],
+    "extraWeightUsesAvailableCreditAutomatically": true,
+    "creditScope": "same counterparty legal company and relationship",
+    "missingAdjustmentRate": "warning; allow processing",
+    "adjustmentTax": "external Tally/accountant"
+  },
+  "rounding": {
+    "finalMoneyUnit": "INR1",
+    "nearestTie": "toward zero",
+    "showRoundOff": true,
+    "intermediate": "full Decimal precision"
+  },
+  "documents": {
+    "multipleIssuingCompanies": true,
+    "sequenceScope": "issuing company + document type + April-March financial year",
+    "doFormat": "DO/{financialYear}/{sequence:04}",
+    "proFormaFormat": "PF/{financialYear}/{sequence:04}",
+    "reuseCancelledNumber": false,
+    "missingSignedBillBlocksProcessing": false
+  },
+  "backup": {
+    "destination": "same VPS only",
+    "retentionDays": 7,
+    "targetRpoMinutes": 15,
+    "targetRtoHours": 4,
+    "scope": "failures retaining backup storage; excludes total VPS/storage loss",
+    "externalCopyConfigured": false
+  },
+  "secrets": {
+    "databaseCredential": "supplied securely at installation, not in this JSON",
+    "adminCredential": "salted adaptive hash in protected server file",
+    "backupEncryptionKey": "generated securely and protected locally"
+  }
+}

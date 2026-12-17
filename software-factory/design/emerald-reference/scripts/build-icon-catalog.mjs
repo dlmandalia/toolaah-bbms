@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import * as P from '@phosphor-icons/react';
+const src=fs.readFileSync('src/ui.jsx','utf8');
+const m=src.match(/const icons=\{(.*?)\};/s)[1];
+const rows=m.split(',').map(p=>p.split(':')).filter(x=>x.length===2).map(([key,name])=>({key:key.trim(),component:name.trim(),svg:renderToStaticMarkup(React.createElement(P[name.trim()],{size:24,weight:'regular','aria-hidden':true}))}));
+fs.writeFileSync('handoff/icon-catalog.json',JSON.stringify(rows,null,2));
+fs.mkdirSync('handoff/icons',{recursive:true});
+for(const row of rows)fs.writeFileSync('handoff/icons/'+row.component+'.svg',row.svg);
+fs.writeFileSync('handoff/icons.html','<!doctype html><html lang="en"><meta charset="utf-8"><title>BBDM icon catalog</title><style>body{font:16px Arial;background:#fffaf0;color:#063d2c;padding:30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}article{border:1px solid #91ac55;padding:15px;border-radius:8px}svg{display:block;margin-bottom:12px}</style><h1>Phosphor regular icon catalog</h1><p>Actual SVG components24px. UI sizes: navigation22–24px; button18px; section25px. Decorative SVGs are aria-hidden. Icon-only controls need an accessible name.</p><div class="grid">'+rows.map(x=>'<article>'+x.svg+'<strong>'+x.key+'</strong><p>'+x.component+'</p></article>').join('')+'</div>');
+console.log(rows.length+' icon aliases exported');

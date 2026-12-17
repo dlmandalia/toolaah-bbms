@@ -1,0 +1,9 @@
+{
+  "checks": "Required files, JSON parse, local schema references, unique API operation IDs, path parameter declarations, SQL referenced-table names, recovered-image count",
+  "limitations": "Not an OpenAPI standard validator, SQL parser/execution, migration test, backend test or security acceptance",
+  "apiOperations": 110,
+  "apiSchemas": 119,
+  "sqlTables": 42,
+  "originalImages": 11,
+  "errors": []
+}

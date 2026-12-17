@@ -1,0 +1,58 @@
+[
+  {
+    "device": "phone",
+    "id": "SCR-01",
+    "documentWidth": 390,
+    "mainText": 248,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-02",
+    "documentWidth": 390,
+    "mainText": 381,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-03",
+    "documentWidth": 390,
+    "mainText": 655,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-04",
+    "documentWidth": 390,
+    "mainText": 1034,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-05",
+    "documentWidth": 390,
+    "mainText": 334,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-06",
+    "documentWidth": 390,
+    "mainText": 347,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-07",
+    "documentWidth": 390,
+    "mainText": 847,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-08",
+    "documentWidth": 390,
+    "mainText": 310,
+    "width": 390
+  }
+]

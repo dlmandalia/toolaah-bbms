@@ -1,0 +1,51 @@
+[
+  {
+    "device": "phone",
+    "id": "SCR-17",
+    "documentWidth": 390,
+    "mainText": 278,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-18",
+    "documentWidth": 390,
+    "mainText": 678,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-19",
+    "documentWidth": 390,
+    "mainText": 1304,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-20",
+    "documentWidth": 390,
+    "mainText": 556,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-21",
+    "documentWidth": 390,
+    "mainText": 620,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-22",
+    "documentWidth": 390,
+    "mainText": 777,
+    "width": 390
+  },
+  {
+    "device": "phone",
+    "id": "SCR-23",
+    "documentWidth": 390,
+    "mainText": 821,
+    "width": 390
+  }
+]

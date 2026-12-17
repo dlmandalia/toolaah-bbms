@@ -1,0 +1,51 @@
+[
+  {
+    "device": "laptop",
+    "id": "SCR-17",
+    "documentWidth": 1440,
+    "mainText": 301,
+    "width": 1440
+  },
+  {
+    "device": "laptop",
+    "id": "SCR-18",
+    "documentWidth": 1440,
+    "mainText": 732,
+    "width": 1440
+  },
+  {
+    "device": "laptop",
+    "id": "SCR-19",
+    "documentWidth": 1425,
+    "mainText": 1333,
+    "width": 1440
+  },
+  {
+    "device": "laptop",
+    "id": "SCR-20",
+    "documentWidth": 1440,
+    "mainText": 577,
+    "width": 1440
+  },
+  {
+    "device": "laptop",
+    "id": "SCR-21",
+    "documentWidth": 1440,
+    "mainText": 629,
+    "width": 1440
+  },
+  {
+    "device": "laptop",
+    "id": "SCR-22",
+    "documentWidth": 1440,
+    "mainText": 794,
+    "width": 1440
+  },
+  {
+    "device": "laptop",
+    "id": "SCR-23",
+    "documentWidth": 1425,
+    "mainText": 830,
+    "width": 1440
+  }
+]

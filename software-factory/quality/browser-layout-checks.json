@@ -1,0 +1,203 @@
+{
+  "revision": "1.2",
+  "checks": [
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Overview",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Today",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Gold Ledger",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Silver Ledger",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Deliveries",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Reference Rate Pending",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Received & Due",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Stock",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Contacts",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Activity history",
+      "width": 320
+    },
+    {
+      "clientWidth": 305,
+      "scrollWidth": 305,
+      "title": "Settings",
+      "width": 320
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Overview",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Today",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Gold Ledger",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Silver Ledger",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Deliveries",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Reference Rate Pending",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Received & Due",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Stock",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Contacts",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Activity history",
+      "width": 768
+    },
+    {
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "title": "Settings",
+      "width": 768
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Overview",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Today",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Gold Ledger",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Silver Ledger",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Deliveries",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "Reference Rate Pending",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Received & Due",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Stock",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Contacts",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Activity history",
+      "width": 1440
+    },
+    {
+      "clientWidth": 1425,
+      "scrollWidth": 1425,
+      "title": "Settings",
+      "width": 1440
+    }
+  ]
+}

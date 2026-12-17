@@ -1,0 +1,32 @@
+[
+  {
+    "font": "Inter, Arial, sans-serif",
+    "height": 1194,
+    "nav": {
+      "bottom": 1194.4000244140625,
+      "height": 72,
+      "left": 0,
+      "right": 834.4000244140625,
+      "top": 1122.4000244140625,
+      "width": 834.4000244140625,
+      "x": 0,
+      "y": 1122.4000244140625
+    },
+    "width": 834
+  },
+  {
+    "font": "Inter, Arial, sans-serif",
+    "height": 1024,
+    "nav": {
+      "bottom": 0,
+      "height": 0,
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "width": 0,
+      "x": 0,
+      "y": 0
+    },
+    "width": 1440
+  }
+]

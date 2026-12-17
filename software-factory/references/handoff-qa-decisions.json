@@ -1,0 +1,245 @@
+{
+  "status": "Business Q&A completed through Q60; reconcile final specification and contracts; exceptional issued/confirmed edit SOP deferred as requested. Deployment domain supplied later.",
+  "decisions": [
+    {
+      "question": 1,
+      "decision": "Complete agreed phase one must work and pass acceptance before delivery; no smaller initial release selected."
+    },
+    {
+      "question": 2,
+      "decision": "Booking cancellation retains history. Unissued delivery selection may be changed/removed without keeping its change history; original commercial booking remains."
+    },
+    {
+      "question": 3,
+      "decision": "Automatically unwind dependent delivery steps in reverse order before releasing selections/bars; issued cancelled documents retain history. Confirmed receipts remain protected."
+    },
+    {
+      "question": 4,
+      "decision": "When Tally tax invoice exists, keep cancellation pending and bars reserved until operator confirms accountant cancelled tax invoice."
+    },
+    {
+      "question": 5,
+      "decision": "Partly delivered booking cancellation affects only outstanding quantity, automatically unwinding its pending steps and preserving original booking and confirmed delivery history."
+    },
+    {
+      "question": 6,
+      "decision": "No automatic cancellation financial adjustment in phase one. An agreed buyback is a separate purchase at its agreed price, not a negative sale. Payments and remaining money balances stay manual."
+    },
+    {
+      "question": 7,
+      "decision": "Dealer explicitly links undelivered sale and buyback purchase and offsets matched outstanding quantities; retain both trades/prices, label Closed by offset. No physical delivery, stock movement or automatic money adjustment."
+    },
+    {
+      "question": 8,
+      "decision": "Partial explicit sale/buyback offsets allowed; matched quantities close and unmatched quantity stays open."
+    },
+    {
+      "question": 9,
+      "decision": "Offsets only within same legal company and metal; different prices retained."
+    },
+    {
+      "question": 10,
+      "decision": "User edits offset entry directly; system updates linked offset and remaining quantities."
+    },
+    {
+      "question": 11,
+      "decision": "Exceptional edits affecting issued documents or confirmed delivery deferred to later SOP; do not reopen Q&A on those edge cases now."
+    },
+    {
+      "question": 12,
+      "decision": "Payment controls advisory only in phase one; dealer can proceed with missing payment or balance above allowance; no separate approval blocking processing."
+    },
+    {
+      "question": 13,
+      "decision": "Allowance is per client nickname across legal companies, not per legal company."
+    },
+    {
+      "question": 14,
+      "decision": "Default customer nickname allowance INR100000, dealer editable per nickname."
+    },
+    {
+      "question": 15,
+      "decision": "Manual balances per legal company; aggregate under nickname for allowance comparison; payments do not automatically update manual balances."
+    },
+    {
+      "question": 16,
+      "decision": "Missing company balance counts as zero in nickname aggregation."
+    },
+    {
+      "question": 17,
+      "decision": "Net signed company balances under same nickname for customer allowance comparison; company records remain separate."
+    },
+    {
+      "question": 18,
+      "decision": "Customer allowance only; supplier payments manual without that allowance warning."
+    },
+    {
+      "question": 19,
+      "decision": "Dealer enters explicit silver adjustment rate; original booking rate unchanged."
+    },
+    {
+      "question": 20,
+      "decision": "Physical use of carried silver credit included in phase one, at delivery settlement only, not in next commercial booking."
+    },
+    {
+      "question": 21,
+      "decision": "No separate selection answer: user clarified shortage may be fully priced or fully carried; excess must be priced after using prior same-company credit. Example old credit1kg, next nominal30kg actual30.5kg leaves credit0.5kg; no money adjustment. Year-end residual may be priced by agreement."
+    },
+    {
+      "question": 22,
+      "decision": "Old credit1kg and next nominal30kg actual31.5kg consumes credit1kg and prices excess0.5kg only."
+    },
+    {
+      "question": 23,
+      "decision": "Carried silver credit belongs to same legal company; no cross-company use under nickname."
+    },
+    {
+      "question": 24,
+      "decision": "Supplier receipts mirror customer rule: shortage either price or carry supplier obligation; subsequent extra receipt clears supplier credit before pricing excess; separate relationship/company accounts."
+    },
+    {
+      "question": 25,
+      "decision": "Shortage treatment all-or-nothing: price entire shortage or carry entire shortage. No part-price/part-carry choice."
+    },
+    {
+      "question": 26,
+      "decision": "Automatically consume available same-company same-relationship carried credit against extra delivery/receipt; show usage and remaining balance."
+    },
+    {
+      "question": 27,
+      "decision": "Dealer chooses priced shortage adjustment on current pro forma or separate later settlement; manual money unchanged."
+    },
+    {
+      "question": 28,
+      "decision": "Same placement choice for mandatory excess-weight pricing after available credit consumed."
+    },
+    {
+      "question": 29,
+      "decision": "Allow processing with Weight pricing pending until adjustment rate entered; visibly unresolved amount."
+    },
+    {
+      "question": 30,
+      "decision": "App records agreed weight adjustment amount only; adjustment tax handled externally by accountant in Tally."
+    },
+    {
+      "question": 31,
+      "decision": "Round final money amounts to nearest whole INR; show round-off separately; retain full calculation precision."
+    },
+    {
+      "question": 32,
+      "decision": "Exact half-rupee ties round toward zero:1000.50->1000,-1000.50->-1000. Other amounts still nearest rupee."
+    },
+    {
+      "question": 33,
+      "decision": "Separate automatic DO and PF sequences per financial year; cancelled numbers never reused. Accepted example DO/2026-27/0001 and PF/2026-27/0001."
+    },
+    {
+      "question": 34,
+      "decision": "Clean standard DO/pro forma templates with editable business details/logo and relevant client/logistics/booking/bar/weight/pricing content."
+    },
+    {
+      "question": 35,
+      "decision": "Duplicate suspicion key supplier + refinery/brand + bar number; flag for dealer review, matching serial from different supplier/refinery not automatically same bar."
+    },
+    {
+      "question": 36,
+      "decision": "Dealer resolves suspected duplicate by using existing bar or explicitly identifying distinct physical bar; record decision; one physical bar cannot be allocated twice."
+    },
+    {
+      "question": 37,
+      "decision": "Start fresh with manually entered opening records; spreadsheets historical reference only; historical migration excluded from phase one."
+    },
+    {
+      "question": 38,
+      "decision": "Dated manual opening silver balances per legal company, separately CUSTOMER/SUPPLIER, with who owes whom and optional note."
+    },
+    {
+      "question": 39,
+      "decision": "Password login selected. Q40 subsequently introduces administrator password-reset account and must reconcile prior single-user scope."
+    },
+    {
+      "question": 40,
+      "decision": "Administrator username/password resets user passwords; administrator password changeable inside system and via a server-held file. No recovery email setup. Exact secure credential storage/reset design not yet agreed; do not interpret as approved plaintext storage."
+    },
+    {
+      "question": 41,
+      "decision": "All API keys have all business operations by default; password/key/security administration stays behind operator login."
+    },
+    {
+      "question": 42,
+      "decision": "Dealer chooses API key expiry date or no expiry; immediate revocation supported."
+    },
+    {
+      "question": 43,
+      "decision": "Deploy on user-owned dedicated Windows Server2019 VPS; do not assume Linux/managed hosting."
+    },
+    {
+      "question": 44,
+      "decision": "Automated database and document backups with target RPO15minutes/RTO4hours and demonstrated recovery before handover; costs disclosed."
+    },
+    {
+      "question": 45,
+      "decision": "Signed tax bill pending is advisory; allow processing and attach later."
+    },
+    {
+      "question": 46,
+      "decision": "Include Spot and Reference Rate plus premium/discount for both sales and purchases; supplied purchase formula example applies correspondingly to sales. Confirm missing units/worked examples; never invent formula inputs."
+    },
+    {
+      "question": 47,
+      "decision": "Settings business details/logo changes apply only to newly issued documents; issued historical snapshots retain original details."
+    },
+    {
+      "question": 48,
+      "decision": "Administrator creates multiple dealer accounts and resets passwords. All dealers have same business access; supersedes single dealer/user scope."
+    },
+    {
+      "question": 49,
+      "decision": "Protected admin password hash, not readable password; local reset utility sets new admin password without email; in-app admin password change supported."
+    },
+    {
+      "question": 50,
+      "decision": "Gold and silver spot quotes USD per troy ounce."
+    },
+    {
+      "question": 51,
+      "decision": "Spot premium/discount uses same units as spot quote, added before INR conversion."
+    },
+    {
+      "question": 52,
+      "decision": "Dealer manually enters USD/INR per trade with reusable editable last-entered value; no live feed."
+    },
+    {
+      "question": 53,
+      "decision": "Dealer manually enters duty. Prior workbook evidence defines INR per10g gold/perkg silver; final formula must make units explicit; do not infer fixed duty or percentage."
+    },
+    {
+      "question": 54,
+      "decision": "Start trade GST/TDS configuration from supplied specification, editable applicability/rates with historical issue snapshots. Weight-adjustment tax external to app."
+    },
+    {
+      "question": 55,
+      "decision": "Backups stored only on same Windows VPS. This cannot guarantee RPO/RTO after total VPS/storage loss; narrow recovery claim accordingly. No separate backup destination authorized."
+    },
+    {
+      "question": 56,
+      "decision": "Deploy via domain/subdomain with HTTPS and certificate renewal; actual domain supplied later as deployment configuration, not blocked software requirement."
+    },
+    {
+      "question": 57,
+      "decision": "Keep backups seven days, automatically clean up and show last successful backup status; same VPS only perQ55."
+    },
+    {
+      "question": 58,
+      "decision": "Multiple own issuing legal companies, each own business details and independent DO/PF numbering sequences by financial year."
+    },
+    {
+      "question": 59,
+      "decision": "Allow manually entered opening bookings,stock and balances with chosen effective dates including past dates; preserve entered-at timestamp and actor separately."
+    },
+    {
+      "question": 60,
+      "decision": "Confirmed Q&A rules override contradictory supplied screen behavior; update forms/labels while preserving approved navigation/tree structure and record differences."
+    }
+  ]
+}

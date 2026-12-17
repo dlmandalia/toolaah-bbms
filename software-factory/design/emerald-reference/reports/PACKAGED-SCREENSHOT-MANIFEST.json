@@ -1,0 +1,561 @@
+{
+  "status": "Actual packaged screenshot inventory; file/image validity only, not a new visual audit",
+  "screens": 23,
+  "captures": 69,
+  "historicalChecksumEntriesDiffering": 27,
+  "note": "Historical final-screenshot-manifest.json is retained as evidence; stale hashes do not attest the current image bytes. Use this package inventory and root MANIFEST.json for integrity.",
+  "images": [
+    {
+      "screen": "SCR-01",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-01.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "8298d0044382a29508f51131043f94fabc416a1c8f6c66cd5db157dd385121a7"
+    },
+    {
+      "screen": "SCR-01",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-01.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "6e38146efcac951f27c8e704dac83594a3c23526d490f2a3d8bce27378ae4d71"
+    },
+    {
+      "screen": "SCR-01",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-01.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "3bb4cdf0a2e203b0bd5f9b9d451d252443635d8ec3239542fa1378642dde0e84"
+    },
+    {
+      "screen": "SCR-02",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-02.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "d995cce24f2da786b79049d05fa7366758703f7920e7d15e2a5dbd395025e103"
+    },
+    {
+      "screen": "SCR-02",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-02.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "2f80fd2c6b786be0754d182aa940ac1e0bb78cf5279e77f882286c2f03052613"
+    },
+    {
+      "screen": "SCR-02",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-02.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "e4c3f4e16270e2a3417a02abb60c027c881a741f9d2d57e9dea76e8d4e6251ba"
+    },
+    {
+      "screen": "SCR-03",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-03.png",
+      "width": 390,
+      "height": 1324,
+      "sha256": "c2a373f04d928bb4f53831417443dade896466cbe3aa185bfdb564b1c58bf6c2"
+    },
+    {
+      "screen": "SCR-03",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-03.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "715c710774a25f80bcaebbbec3d91d39a0baf20f7fca7d6dbe207ad784b6c839"
+    },
+    {
+      "screen": "SCR-03",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-03.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "f0e15379d608ea4b9b6cd536a4715c0fb85b5395c9950d609b682b3129604a3b"
+    },
+    {
+      "screen": "SCR-04",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-04.png",
+      "width": 390,
+      "height": 2983,
+      "sha256": "e7c55509c0abbbdc0e541441a8e6e95cda92a2fb783daae5b5ef16eef2ea66cd"
+    },
+    {
+      "screen": "SCR-04",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-04.png",
+      "width": 834,
+      "height": 2454,
+      "sha256": "38af9b09831dbeac2508d835134153783d65493c9612895a1d79c3563777b649"
+    },
+    {
+      "screen": "SCR-04",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-04.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "ae3a37e37bf406f84f4b00b308ec00c8d808c945bcc4b1d4965c25386c834531"
+    },
+    {
+      "screen": "SCR-05",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-05.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "445ab098f10e48a9ae82a4d87dddf58f96f50e4b4c348f46076f84d0ccacc5fd"
+    },
+    {
+      "screen": "SCR-05",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-05.png",
+      "width": 834,
+      "height": 1203,
+      "sha256": "047844071adf05ac1fc723f212d5249ffbc44e14b4c5131965a08801082247e7"
+    },
+    {
+      "screen": "SCR-05",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-05.png",
+      "width": 1424,
+      "height": 1126,
+      "sha256": "a24763bb9e867e5adb06dc391b4030c51c574202c722b55b0c166d8ba5998cc9"
+    },
+    {
+      "screen": "SCR-06",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-06.png",
+      "width": 390,
+      "height": 1416,
+      "sha256": "5eb5d96093ce15b7214e825248f8763788ea174351a261de90faa4ea02892b49"
+    },
+    {
+      "screen": "SCR-06",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-06.png",
+      "width": 834,
+      "height": 2152,
+      "sha256": "f6d80c5a1f778e5854202d82c566aaa06d9d268580a47a482909fa1d53f47969"
+    },
+    {
+      "screen": "SCR-06",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-06.png",
+      "width": 1424,
+      "height": 1563,
+      "sha256": "810da3673e2c8778bd1304efdfc561fb90e3b154538930060dbaf4492f48d730"
+    },
+    {
+      "screen": "SCR-07",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-07.png",
+      "width": 390,
+      "height": 1721,
+      "sha256": "b9b64ea2e5ec6dba7910378e869c0925321083ddae47dbdf1465ea02555f55cb"
+    },
+    {
+      "screen": "SCR-07",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-07.png",
+      "width": 834,
+      "height": 1212,
+      "sha256": "d70bb69fba2a5bb993355022b65379bbb6884c38da155a8f55bda1894b344acc"
+    },
+    {
+      "screen": "SCR-07",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-07.png",
+      "width": 1424,
+      "height": 1202,
+      "sha256": "155f1db31c48596688fc204043b2a301426db845e460394466b2beb445acd275"
+    },
+    {
+      "screen": "SCR-08",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-08.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "d32bdc652ba4154a18beeb83474d3c1b84dc5f08d6536144b4348c3bbd0ec07e"
+    },
+    {
+      "screen": "SCR-08",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-08.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "905c9bc31182046346693a5a5785709dcdca3d14e5faeb9edba14478386c0b86"
+    },
+    {
+      "screen": "SCR-08",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-08.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "21aa1cc679a08ea2673d2e66aac55ee0d410487e5688bfeca86b2c0f204367a6"
+    },
+    {
+      "screen": "SCR-09",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-09.png",
+      "width": 390,
+      "height": 1161,
+      "sha256": "3e0eefbd8304832347f0f5585ccc795b4f0091e8aa8c7477394af9eb7a2155ef"
+    },
+    {
+      "screen": "SCR-09",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-09.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "1c138f349a2fb0b7ffe660a2759998020b710609b9a1f4f82dfb9d5312cf6ea5"
+    },
+    {
+      "screen": "SCR-09",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-09.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "a5a043a5c24dd551fded6a0e1fa30e2dabf6c7e26bad31f97dae0014a7891271"
+    },
+    {
+      "screen": "SCR-10",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-10.png",
+      "width": 390,
+      "height": 1339,
+      "sha256": "baf809fd62107ba0b8086f8094613710688f07ac8ab095057db2436b9b522561"
+    },
+    {
+      "screen": "SCR-10",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-10.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "9e6b3ac88c5e8c435aecb3ef5470a9a90cd30b47ffc1a00db296d3cf098115e9"
+    },
+    {
+      "screen": "SCR-10",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-10.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "5174bd6a11afb0f07065ed6124bd98e45dd9a0b1bd80e9adfca5418eb8916f66"
+    },
+    {
+      "screen": "SCR-11",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-11.png",
+      "width": 390,
+      "height": 1321,
+      "sha256": "b8ef5a1024fcfa40561d6877a3f6388f29a593ac817b5c9666f62435b619f42a"
+    },
+    {
+      "screen": "SCR-11",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-11.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "34c7204c7547a8f2f41de2e88926783e5b6937e6c738436aba2f6c20146154a2"
+    },
+    {
+      "screen": "SCR-11",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-11.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "be54ef3140c8db8f1913c4787d298584902db9509ff231dd9013c1b36a8cea4c"
+    },
+    {
+      "screen": "SCR-12",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-12.png",
+      "width": 390,
+      "height": 1181,
+      "sha256": "f2080911fe2b93a278c84292bb0b9cee3a39534e6f09b0dd5fff4986c04eef40"
+    },
+    {
+      "screen": "SCR-12",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-12.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "54771a1e1d3f2ec05d2dd1e0095896c0d841975351bb9e99347a59aabc680e9d"
+    },
+    {
+      "screen": "SCR-12",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-12.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "ccc2979462c3ca25dc48b2e427e58403f0061c04d15aded478f9962770bb8f09"
+    },
+    {
+      "screen": "SCR-13",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-13.png",
+      "width": 390,
+      "height": 1148,
+      "sha256": "ebbe5f0fd34a698b800ee62990675000e368d0d5d35d290a915e63131798a89f"
+    },
+    {
+      "screen": "SCR-13",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-13.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "43612a773e5693459df765722cda888ff252c03d42442b87e70e247f4f091017"
+    },
+    {
+      "screen": "SCR-13",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-13.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "e30de610adc468329235c09d3c3b08dfafd93866927fc34b3bdb5ae33cf77db2"
+    },
+    {
+      "screen": "SCR-14",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-14.png",
+      "width": 390,
+      "height": 1004,
+      "sha256": "cbc2bf6d9c5ed8b23b89731ce3306ccc3356fc71e7b007e5926e64ac2432c592"
+    },
+    {
+      "screen": "SCR-14",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-14.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "c110096291ee7da50965a9c4693c60c6801b8e55bd61067574f3424c2ac8765d"
+    },
+    {
+      "screen": "SCR-14",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-14.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "773d8b7bc2566f5c5de90e4f335314253ef96cd14a241779cdf1bb15f9a343b0"
+    },
+    {
+      "screen": "SCR-15",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-15.png",
+      "width": 390,
+      "height": 1571,
+      "sha256": "df8452c01e8fe5862ea537bae9b40b89585d3295ccda9001f91cb4393b07234f"
+    },
+    {
+      "screen": "SCR-15",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-15.png",
+      "width": 834,
+      "height": 1197,
+      "sha256": "bba19a74e2e6c603c74769f1b2e9febf46b1654bf2e0a4010caf0447f58e6411"
+    },
+    {
+      "screen": "SCR-15",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-15.png",
+      "width": 1424,
+      "height": 1178,
+      "sha256": "a365a71382e2386ed8b0a06682bff59fc089f6bba678d5215faf06902a284f7f"
+    },
+    {
+      "screen": "SCR-16",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-16.png",
+      "width": 390,
+      "height": 2157,
+      "sha256": "fae914edbaa37b7b74f23314433b8bec96e949b5693872d4ec32d279d2847433"
+    },
+    {
+      "screen": "SCR-16",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-16.png",
+      "width": 834,
+      "height": 1888,
+      "sha256": "36fb083a25d4e807cea58578d7baf0471847108d64ca1be19ec709fd0259d61d"
+    },
+    {
+      "screen": "SCR-16",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-16.png",
+      "width": 1424,
+      "height": 1064,
+      "sha256": "ba0c5099a3afb5540a365d984723c16fd40a879bed6ddb4e5e084e270c4364dd"
+    },
+    {
+      "screen": "SCR-17",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-17.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "844b84cdc480d5e05f4dc7bd82b69641fe0dc6917ad3e6720e9d9902f80a8349"
+    },
+    {
+      "screen": "SCR-17",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-17.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "328a1f5d068f31821ec2130f54be82e9ec001df459c5f56a19aa51bddcfb26b6"
+    },
+    {
+      "screen": "SCR-17",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-17.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "d23f29a4eb92e5d15089aee563419f4061731165202b430fd621c9ef4cf85b02"
+    },
+    {
+      "screen": "SCR-18",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-18.png",
+      "width": 390,
+      "height": 1445,
+      "sha256": "8682fc5186c80d7431a91a043d1ea00909270dd5c5335310ccac1893093c7c74"
+    },
+    {
+      "screen": "SCR-18",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-18.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "5eb3de9c68efc0b31c3811899f4bb08af05d8386aa4ca574b3a2b362cd4ef239"
+    },
+    {
+      "screen": "SCR-18",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-18.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "5ce6be906383b68c42f2e53cecb4e76a113a450fec3bc159dfa4fd10eee8255d"
+    },
+    {
+      "screen": "SCR-19",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-19.png",
+      "width": 390,
+      "height": 2059,
+      "sha256": "7eab67efbd6b13642031bab2bfb4242488fe8da6842fe2677245e6876f7f25ac"
+    },
+    {
+      "screen": "SCR-19",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-19.png",
+      "width": 834,
+      "height": 1538,
+      "sha256": "8489b992363b03e591c3091c9ac8d48fe1aa7d7bf12ab8a69fa1a6df647359e6"
+    },
+    {
+      "screen": "SCR-19",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-19.png",
+      "width": 1424,
+      "height": 1508,
+      "sha256": "444822e0b75ea0e97e242c82e85c30458d4acae585b14956fb6baf1a936f6496"
+    },
+    {
+      "screen": "SCR-20",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-20.png",
+      "width": 390,
+      "height": 1080,
+      "sha256": "07a6f8e4de092daf1e1884bacefda0e00733ca065e5183e74180aae4cb33f46e"
+    },
+    {
+      "screen": "SCR-20",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-20.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "3d49e5eb6fdfdb8499c3a9926b7d14bfb14a5bf97140cdadbc39d944285980bf"
+    },
+    {
+      "screen": "SCR-20",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-20.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "0d02af38ecaa8a7baeb8adb8598cb3f7b5a41e7d2456ee0c687b1f2441b775c8"
+    },
+    {
+      "screen": "SCR-21",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-21.png",
+      "width": 390,
+      "height": 1953,
+      "sha256": "df2f152085c71e4befb08048358fbf914fdded7eb5f74292e93fa6a7edca41ac"
+    },
+    {
+      "screen": "SCR-21",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-21.png",
+      "width": 834,
+      "height": 1433,
+      "sha256": "6414c68604dae9ec7ba154ac595b04413b831ed37dfc9bedff964f0060f9b0fe"
+    },
+    {
+      "screen": "SCR-21",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-21.png",
+      "width": 1424,
+      "height": 1392,
+      "sha256": "6644e1ddf562903018b20d1cc158c8acf667242d7450ad99dbba1bbb330ea9f2"
+    },
+    {
+      "screen": "SCR-22",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-22.png",
+      "width": 390,
+      "height": 1284,
+      "sha256": "abcc73409564e56abb51de9b880adc1fbb44f676858caf783966e6a0be4a0719"
+    },
+    {
+      "screen": "SCR-22",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-22.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "0f297d3663d8e905907628928ded39d698acde72b75df27579a6d38e111fc473"
+    },
+    {
+      "screen": "SCR-22",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-22.png",
+      "width": 1440,
+      "height": 1024,
+      "sha256": "6ed039d1427d24c643f56fc39587d1ad1cb3306fa9f8e4f3f35cacbe05877e74"
+    },
+    {
+      "screen": "SCR-23",
+      "device": "phone",
+      "path": "evidence/final-phone-SCR-23.png",
+      "width": 390,
+      "height": 1226,
+      "sha256": "6ef2f1cf58ff978f2e69d394cc7d4bc83d85c68f883b61661f93085d7c0e83c8"
+    },
+    {
+      "screen": "SCR-23",
+      "device": "ipad",
+      "path": "evidence/final-ipad-SCR-23.png",
+      "width": 834,
+      "height": 1194,
+      "sha256": "ced55e133000dfe9d5defce978d2311778cb888eea611c160c0a2677293c0ac7"
+    },
+    {
+      "screen": "SCR-23",
+      "device": "laptop",
+      "path": "evidence/final-laptop-SCR-23.png",
+      "width": 1424,
+      "height": 1108,
+      "sha256": "044016a89d53624cc99ec8c30c5d60c0eeb58b7fcf6e9c7b0a7f306a9abbf8af"
+    }
+  ]
+}

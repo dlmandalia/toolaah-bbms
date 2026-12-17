@@ -1,0 +1,3613 @@
+{
+  "package": "Bullion Booking and Delivery complete developer handoff",
+  "version": "1.4",
+  "date": "2026-11-07",
+  "entryPoint": "START-HERE.md",
+  "files": [
+    {
+      "path": "00-SOURCE-AND-DECISIONS.md",
+      "bytes": 10105,
+      "sha256": "31d2448e6e2313145be7757e149a4c2ecd093435fdfb8dfa3f808c4f114ca81b"
+    },
+    {
+      "path": "01-BRD.md",
+      "bytes": 34350,
+      "sha256": "43f1d1919d478ac4c26707ae45bbc4a2aab5910d68f21625d51b4f821d0b7e2c"
+    },
+    {
+      "path": "02-PRD.md",
+      "bytes": 44855,
+      "sha256": "e34f7fe6c5c7edbf2b957f646fb743ee140ee111ee9401489691b8e62a7430cc"
+    },
+    {
+      "path": "03-SCREEN-SPECIFICATION.md",
+      "bytes": 11756,
+      "sha256": "a3b198138c20a3c02bdb3a1d8dd3fd092379c28b022350b5d6b2522c2bdda6b2"
+    },
+    {
+      "path": "04-HLD.md",
+      "bytes": 12251,
+      "sha256": "e7c8bcf9139a070f1fcc2061b10eaa3f3248781dbdb8a2d64518c1f560d24c45"
+    },
+    {
+      "path": "05-LLD.md",
+      "bytes": 21710,
+      "sha256": "129a9ba78f70ff0390a8152616c404d66f0545ea45349e14bee406098e9bb66a"
+    },
+    {
+      "path": "06-PRICING-AND-FORMULA-RULES.md",
+      "bytes": 11608,
+      "sha256": "8d7c165ed1c6cc50e4b5888849426c46b35b441c027f83c7c18d40a904e52001"
+    },
+    {
+      "path": "07-ARCHITECTURE-DECISIONS.md",
+      "bytes": 7688,
+      "sha256": "1f0d96f7947db6d5096951a7ff0f3c150a7a0e10669e3e4df9bae635f6cf7a62"
+    },
+    {
+      "path": "08-IMPLEMENTATION-PLAN.md",
+      "bytes": 10112,
+      "sha256": "c1d1efb12173f27880317ebea6400c109c8a477c09e73434fd5d527515b44a6e"
+    },
+    {
+      "path": "09-ACCEPTANCE-AND-TEST-PLAN.md",
+      "bytes": 19479,
+      "sha256": "6aab05ddcef86abe5357215aa2c9a5ce9518a8c1d80fd68d4ac3496e1e474ac8"
+    },
+    {
+      "path": "10-OPEN-DECISIONS-AND-GATES.md",
+      "bytes": 9779,
+      "sha256": "7fa224d3337532c1e9431f45e82e090645764767c2a29cca5780ca1f0f9101b9"
+    },
+    {
+      "path": "11-TRACEABILITY.md",
+      "bytes": 4493,
+      "sha256": "7805d4a7b99e70d4dd1501f4f6a994e03792358911532a280cf31d2a0eae8837"
+    },
+    {
+      "path": "12-FACTORY-START-PROMPT.md",
+      "bytes": 7196,
+      "sha256": "ae99c9b838ab083e1f6135b6f96b6ed29cf7636c870a0bffaa911b2f85d0e629"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 1470,
+      "sha256": "b72da387653221173803837ae56988578e0ccda7372198f1210c28a5a0788afa"
+    },
+    {
+      "path": "COMPLETE-SPECIFICATION.md",
+      "bytes": 205800,
+      "sha256": "65b55eba058c1b4f942c67a375f5b2db8e9ed1c07e5ef5d3ad210ac1dac86fe0"
+    },
+    {
+      "path": "contracts/build_contracts.py",
+      "bytes": 67833,
+      "sha256": "ea4ab70c2e88672df338288829edd8d11c6367c194640490fd0fe5cb40f4edaa"
+    },
+    {
+      "path": "contracts/entity-dictionary.md",
+      "bytes": 31109,
+      "sha256": "01106f7f721a026e0b470fc4b212ce294502538879e46be7fc5f195ded835682"
+    },
+    {
+      "path": "contracts/openapi.json",
+      "bytes": 631933,
+      "sha256": "2f1cddc130b02c72a88873032ddc324965ea222d132ab71fd3a7ae7e5ef99ecc"
+    },
+    {
+      "path": "contracts/schema.sql",
+      "bytes": 28190,
+      "sha256": "c46e67d5f24ed71be74075d9c999d2eff4f1c634d7bc3eb3463cf3dc667379b0"
+    },
+    {
+      "path": "contracts/validate_contracts.py",
+      "bytes": 7109,
+      "sha256": "528ec6d095fb019d98ab7c4d65824ee387fc7299e845f9cde287ef921038f362"
+    },
+    {
+      "path": "deployment/configuration.example.json",
+      "bytes": 2372,
+      "sha256": "dd4705988efed1f3740dc8abf6fe1f5a88a15994eb96b4c97f52c968f5dd85b3"
+    },
+    {
+      "path": "deployment/WINDOWS-SERVER-HANDOFF.md",
+      "bytes": 5362,
+      "sha256": "5fe8df5a06d14e1f77eb53c925a2b9c9339c2a46c8f06fb55eeb465bc8b142a3"
+    },
+    {
+      "path": "design/emerald-reference/.npmrc",
+      "bytes": 23,
+      "sha256": "f7dbda001b627b3a792fb6929303b517f047f03916f2c55227e81216d38a2008"
+    },
+    {
+      "path": "design/emerald-reference/.openai/hosting.json",
+      "bytes": 31,
+      "sha256": "d532abb65cf9ae20634b464d954cb4a08a0de9f3cd3cdf7f9c3ec8948826d947"
+    },
+    {
+      "path": "design/emerald-reference/AGENTS.md",
+      "bytes": 1594,
+      "sha256": "de865c999ca3619022d268eb2d116c711d46aaf02497b4c8a217d6d1370c78c6"
+    },
+    {
+      "path": "design/emerald-reference/BUSINESS-PRECEDENCE.md",
+      "bytes": 1670,
+      "sha256": "d32284d586887cd0ffc28b7f6f8d8e69c6dfabc49c59ddc0b356981b954fe26e"
+    },
+    {
+      "path": "design/emerald-reference/design-qa.md",
+      "bytes": 1608,
+      "sha256": "f52e3aaefa9f33a80b387d30882da1e16b974af812775adc3a577cf5b45752ed"
+    },
+    {
+      "path": "design/emerald-reference/docs/HIGH-FIDELITY-SPEC.md",
+      "bytes": 27470,
+      "sha256": "d07865f9fbbc0aaef60b72b80a8df1a2585cf492e937612827f0e4bab983b707"
+    },
+    {
+      "path": "design/emerald-reference/docs/REFERENCE-CONTRACT.md",
+      "bytes": 3451,
+      "sha256": "bf198556aea232d584b1c4a989a7fb7a9fbe2e36b9a682121a9ec460533290d4"
+    },
+    {
+      "path": "design/emerald-reference/docs/SCREEN-ACTION-MATRIX.md",
+      "bytes": 15807,
+      "sha256": "8b21971a76cde909f9a1fd4515551fbb79478d890ce2c428f13aa4b4e547eeb6"
+    },
+    {
+      "path": "design/emerald-reference/emerald-treasury-unified-sage.png",
+      "bytes": 1865231,
+      "sha256": "c2ad70d779b42b927db7039aba2d975a51c4e6bb8b1e1bdefb4e10233599634b"
+    },
+    {
+      "path": "design/emerald-reference/evidence/C02-C04-ipad.png",
+      "bytes": 74102,
+      "sha256": "958f347ac70cd194edd573ad6b8c5cfcfec2d6d7386ce35d5a5750eb161583c2"
+    },
+    {
+      "path": "design/emerald-reference/evidence/C02-C04-laptop.png",
+      "bytes": 142070,
+      "sha256": "24e5ec32ba58b1831db73e7cf0dbf98b4783c340dc5fc588265ed53c04a7660a"
+    },
+    {
+      "path": "design/emerald-reference/evidence/C02-C04-phone.png",
+      "bytes": 45211,
+      "sha256": "733c088bdb53bfacc7c20e7443d3425bfd44a78749b620cc984aad40a2604292"
+    },
+    {
+      "path": "design/emerald-reference/evidence/C04-ipad-diagnostic.png",
+      "bytes": 71975,
+      "sha256": "16ee4baa87aa07a49e7c3ac96dda450373741c53d411590f1d8f6fca5f181723"
+    },
+    {
+      "path": "design/emerald-reference/evidence/C04-ipad-full.png",
+      "bytes": 90470,
+      "sha256": "49a1e5b3cab9a49461bbb22f7f89b7211608f909c84f031b4bc9cb15875d8239"
+    },
+    {
+      "path": "design/emerald-reference/evidence/company-phone-preview.png",
+      "bytes": 112789,
+      "sha256": "27c701aebe6622fe17289e8aadaac85822aaafe243c97a1360a387c451122403"
+    },
+    {
+      "path": "design/emerald-reference/evidence/contacts-nickname-phone.png",
+      "bytes": 48857,
+      "sha256": "efa309ee1434e6f7ee5dc48ce121c89677e99e6314f6f3f582f35f1ae0ce1547"
+    },
+    {
+      "path": "design/emerald-reference/evidence/contacts-phone-verification.json",
+      "bytes": 265,
+      "sha256": "1c2fdf05cb958a45aa8521d8a2376098785a51743425155bd361f79938fb7298"
+    },
+    {
+      "path": "design/emerald-reference/evidence/delivery-preview.png",
+      "bytes": 152687,
+      "sha256": "5b953ae9452d8c7047a924f210d9cde7d9047cefbc79a6d8d1c8da6cc8bd531d"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-comparison-ipad.png",
+      "bytes": 1087763,
+      "sha256": "30921cb9ecc6746220c652b51c314d1b7a07155c6bec1f03f88a296d07cc21c7"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-comparison-laptop.png",
+      "bytes": 840171,
+      "sha256": "4720e5c1dba9a3d710c27d393797b868ea2df995d4a30b6074d7f89907646f95"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-comparison-phone.png",
+      "bytes": 1539124,
+      "sha256": "e98a579ca173d9a35ec945c9bf5332e090c7957ddd6af6bab5b1f5266c4bb708"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-01.png",
+      "bytes": 40417,
+      "sha256": "6e38146efcac951f27c8e704dac83594a3c23526d490f2a3d8bce27378ae4d71"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-02.png",
+      "bytes": 49677,
+      "sha256": "2f80fd2c6b786be0754d182aa940ac1e0bb78cf5279e77f882286c2f03052613"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-03.png",
+      "bytes": 110169,
+      "sha256": "715c710774a25f80bcaebbbec3d91d39a0baf20f7fca7d6dbe207ad784b6c839"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-04.png",
+      "bytes": 179578,
+      "sha256": "38af9b09831dbeac2508d835134153783d65493c9612895a1d79c3563777b649"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-05.png",
+      "bytes": 115693,
+      "sha256": "047844071adf05ac1fc723f212d5249ffbc44e14b4c5131965a08801082247e7"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-06.png",
+      "bytes": 198925,
+      "sha256": "f6d80c5a1f778e5854202d82c566aaa06d9d268580a47a482909fa1d53f47969"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-07.png",
+      "bytes": 101471,
+      "sha256": "d70bb69fba2a5bb993355022b65379bbb6884c38da155a8f55bda1894b344acc"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-08.png",
+      "bytes": 57406,
+      "sha256": "905c9bc31182046346693a5a5785709dcdca3d14e5faeb9edba14478386c0b86"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-09.png",
+      "bytes": 88162,
+      "sha256": "1c138f349a2fb0b7ffe660a2759998020b710609b9a1f4f82dfb9d5312cf6ea5"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-10.png",
+      "bytes": 102156,
+      "sha256": "9e6b3ac88c5e8c435aecb3ef5470a9a90cd30b47ffc1a00db296d3cf098115e9"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-11.png",
+      "bytes": 91082,
+      "sha256": "34c7204c7547a8f2f41de2e88926783e5b6937e6c738436aba2f6c20146154a2"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-12.png",
+      "bytes": 85643,
+      "sha256": "54771a1e1d3f2ec05d2dd1e0095896c0d841975351bb9e99347a59aabc680e9d"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-13.png",
+      "bytes": 90681,
+      "sha256": "43612a773e5693459df765722cda888ff252c03d42442b87e70e247f4f091017"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-14.png",
+      "bytes": 75781,
+      "sha256": "c110096291ee7da50965a9c4693c60c6801b8e55bd61067574f3424c2ac8765d"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-15.png",
+      "bytes": 108064,
+      "sha256": "bba19a74e2e6c603c74769f1b2e9febf46b1654bf2e0a4010caf0447f58e6411"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-16.png",
+      "bytes": 152862,
+      "sha256": "36fb083a25d4e807cea58578d7baf0471847108d64ca1be19ec709fd0259d61d"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-17.png",
+      "bytes": 56161,
+      "sha256": "328a1f5d068f31821ec2130f54be82e9ec001df459c5f56a19aa51bddcfb26b6"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-18.png",
+      "bytes": 98174,
+      "sha256": "5eb3de9c68efc0b31c3811899f4bb08af05d8386aa4ca574b3a2b362cd4ef239"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-19.png",
+      "bytes": 149770,
+      "sha256": "8489b992363b03e591c3091c9ac8d48fe1aa7d7bf12ab8a69fa1a6df647359e6"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-20.png",
+      "bytes": 86910,
+      "sha256": "3d49e5eb6fdfdb8499c3a9926b7d14bfb14a5bf97140cdadbc39d944285980bf"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-21.png",
+      "bytes": 117468,
+      "sha256": "6414c68604dae9ec7ba154ac595b04413b831ed37dfc9bedff964f0060f9b0fe"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-22.png",
+      "bytes": 94256,
+      "sha256": "0f297d3663d8e905907628928ded39d698acde72b75df27579a6d38e111fc473"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-ipad-SCR-23.png",
+      "bytes": 103965,
+      "sha256": "ced55e133000dfe9d5defce978d2311778cb888eea611c160c0a2677293c0ac7"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-01.png",
+      "bytes": 50963,
+      "sha256": "3bb4cdf0a2e203b0bd5f9b9d451d252443635d8ec3239542fa1378642dde0e84"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-02.png",
+      "bytes": 61333,
+      "sha256": "e4c3f4e16270e2a3417a02abb60c027c881a741f9d2d57e9dea76e8d4e6251ba"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-03.png",
+      "bytes": 125423,
+      "sha256": "f0e15379d608ea4b9b6cd536a4715c0fb85b5395c9950d609b682b3129604a3b"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-04.png",
+      "bytes": 161577,
+      "sha256": "ae3a37e37bf406f84f4b00b308ec00c8d808c945bcc4b1d4965c25386c834531"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-05.png",
+      "bytes": 206422,
+      "sha256": "a24763bb9e867e5adb06dc391b4030c51c574202c722b55b0c166d8ba5998cc9"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-06.png",
+      "bytes": 261442,
+      "sha256": "810da3673e2c8778bd1304efdfc561fb90e3b154538930060dbaf4492f48d730"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-07.png",
+      "bytes": 130027,
+      "sha256": "155f1db31c48596688fc204043b2a301426db845e460394466b2beb445acd275"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-08.png",
+      "bytes": 77529,
+      "sha256": "21aa1cc679a08ea2673d2e66aac55ee0d410487e5688bfeca86b2c0f204367a6"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-09.png",
+      "bytes": 104705,
+      "sha256": "a5a043a5c24dd551fded6a0e1fa30e2dabf6c7e26bad31f97dae0014a7891271"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-10.png",
+      "bytes": 118534,
+      "sha256": "5174bd6a11afb0f07065ed6124bd98e45dd9a0b1bd80e9adfca5418eb8916f66"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-11.png",
+      "bytes": 118366,
+      "sha256": "be54ef3140c8db8f1913c4787d298584902db9509ff231dd9013c1b36a8cea4c"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-12.png",
+      "bytes": 107558,
+      "sha256": "ccc2979462c3ca25dc48b2e427e58403f0061c04d15aded478f9962770bb8f09"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-13.png",
+      "bytes": 116701,
+      "sha256": "e30de610adc468329235c09d3c3b08dfafd93866927fc34b3bdb5ae33cf77db2"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-14.png",
+      "bytes": 98519,
+      "sha256": "773d8b7bc2566f5c5de90e4f335314253ef96cd14a241779cdf1bb15f9a343b0"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-15.png",
+      "bytes": 135325,
+      "sha256": "a365a71382e2386ed8b0a06682bff59fc089f6bba678d5215faf06902a284f7f"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-16.png",
+      "bytes": 175008,
+      "sha256": "ba0c5099a3afb5540a365d984723c16fd40a879bed6ddb4e5e084e270c4364dd"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-17.png",
+      "bytes": 74889,
+      "sha256": "d23f29a4eb92e5d15089aee563419f4061731165202b430fd621c9ef4cf85b02"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-18.png",
+      "bytes": 125970,
+      "sha256": "5ce6be906383b68c42f2e53cecb4e76a113a450fec3bc159dfa4fd10eee8255d"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-19.png",
+      "bytes": 188544,
+      "sha256": "444822e0b75ea0e97e242c82e85c30458d4acae585b14956fb6baf1a936f6496"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-20.png",
+      "bytes": 112585,
+      "sha256": "0d02af38ecaa8a7baeb8adb8598cb3f7b5a41e7d2456ee0c687b1f2441b775c8"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-21.png",
+      "bytes": 152687,
+      "sha256": "6644e1ddf562903018b20d1cc158c8acf667242d7450ad99dbba1bbb330ea9f2"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-22.png",
+      "bytes": 117249,
+      "sha256": "6ed039d1427d24c643f56fc39587d1ad1cb3306fa9f8e4f3f35cacbe05877e74"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-laptop-SCR-23.png",
+      "bytes": 129206,
+      "sha256": "044016a89d53624cc99ec8c30c5d60c0eeb58b7fcf6e9c7b0a7f306a9abbf8af"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-01.png",
+      "bytes": 30762,
+      "sha256": "8298d0044382a29508f51131043f94fabc416a1c8f6c66cd5db157dd385121a7"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-02.png",
+      "bytes": 39205,
+      "sha256": "d995cce24f2da786b79049d05fa7366758703f7920e7d15e2a5dbd395025e103"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-03.png",
+      "bytes": 80771,
+      "sha256": "c2a373f04d928bb4f53831417443dade896466cbe3aa185bfdb564b1c58bf6c2"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-04.png",
+      "bytes": 148316,
+      "sha256": "e7c55509c0abbbdc0e541441a8e6e95cda92a2fb783daae5b5ef16eef2ea66cd"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-05.png",
+      "bytes": 50445,
+      "sha256": "445ab098f10e48a9ae82a4d87dddf58f96f50e4b4c348f46076f84d0ccacc5fd"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-06.png",
+      "bytes": 81535,
+      "sha256": "5eb5d96093ce15b7214e825248f8763788ea174351a261de90faa4ea02892b49"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-07.png",
+      "bytes": 85720,
+      "sha256": "b9b64ea2e5ec6dba7910378e869c0925321083ddae47dbdf1465ea02555f55cb"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-08.png",
+      "bytes": 43392,
+      "sha256": "d32bdc652ba4154a18beeb83474d3c1b84dc5f08d6536144b4348c3bbd0ec07e"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-09.png",
+      "bytes": 65770,
+      "sha256": "3e0eefbd8304832347f0f5585ccc795b4f0091e8aa8c7477394af9eb7a2155ef"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-10.png",
+      "bytes": 78844,
+      "sha256": "baf809fd62107ba0b8086f8094613710688f07ac8ab095057db2436b9b522561"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-11.png",
+      "bytes": 74279,
+      "sha256": "b8ef5a1024fcfa40561d6877a3f6388f29a593ac817b5c9666f62435b619f42a"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-12.png",
+      "bytes": 70891,
+      "sha256": "f2080911fe2b93a278c84292bb0b9cee3a39534e6f09b0dd5fff4986c04eef40"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-13.png",
+      "bytes": 65105,
+      "sha256": "ebbe5f0fd34a698b800ee62990675000e368d0d5d35d290a915e63131798a89f"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-14.png",
+      "bytes": 56243,
+      "sha256": "cbc2bf6d9c5ed8b23b89731ce3306ccc3356fc71e7b007e5926e64ac2432c592"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-15.png",
+      "bytes": 88145,
+      "sha256": "df8452c01e8fe5862ea537bae9b40b89585d3295ccda9001f91cb4393b07234f"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-16.png",
+      "bytes": 131033,
+      "sha256": "fae914edbaa37b7b74f23314433b8bec96e949b5693872d4ec32d279d2847433"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-17.png",
+      "bytes": 39098,
+      "sha256": "844b84cdc480d5e05f4dc7bd82b69641fe0dc6917ad3e6720e9d9902f80a8349"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-18.png",
+      "bytes": 90405,
+      "sha256": "8682fc5186c80d7431a91a043d1ea00909270dd5c5335310ccac1893093c7c74"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-19.png",
+      "bytes": 124143,
+      "sha256": "7eab67efbd6b13642031bab2bfb4242488fe8da6842fe2677245e6876f7f25ac"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-20.png",
+      "bytes": 62331,
+      "sha256": "07a6f8e4de092daf1e1884bacefda0e00733ca065e5183e74180aae4cb33f46e"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-21.png",
+      "bytes": 107614,
+      "sha256": "df2f152085c71e4befb08048358fbf914fdded7eb5f74292e93fa6a7edca41ac"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-22.png",
+      "bytes": 78492,
+      "sha256": "abcc73409564e56abb51de9b880adc1fbb44f676858caf783966e6a0be4a0719"
+    },
+    {
+      "path": "design/emerald-reference/evidence/final-phone-SCR-23.png",
+      "bytes": 79600,
+      "sha256": "6ef2f1cf58ff978f2e69d394cc7d4bc83d85c68f883b61661f93085d7c0e83c8"
+    },
+    {
+      "path": "design/emerald-reference/evidence/interaction-results.json",
+      "bytes": 429,
+      "sha256": "1faf8be34f81c1fabfc56fb9c02287ed2cd46e69c90f066bcc985c68141dbb3a"
+    },
+    {
+      "path": "design/emerald-reference/evidence/ipad-source.png",
+      "bytes": 348504,
+      "sha256": "3fee003ed2c3de24e4b2db5c3f95fe42ed74d44e32514e333b5a1671007836a5"
+    },
+    {
+      "path": "design/emerald-reference/evidence/laptop-source.png",
+      "bytes": 593818,
+      "sha256": "24efccf7c40a96b10a85866504b602fd7c705d7e86d30a002ac078a1b7fc6769"
+    },
+    {
+      "path": "design/emerald-reference/evidence/phone-source.png",
+      "bytes": 210804,
+      "sha256": "7454f15324773c7a3477267cfa2862b85ced67bd36afb8c8aabebabe2ceb5685"
+    },
+    {
+      "path": "design/emerald-reference/evidence/responsive-edge-widths.json",
+      "bytes": 204,
+      "sha256": "87a8fbcd77daffc05dd504c836eeba0e35d78dbb8bb452f4fc8eb9d0f52b0917"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round1-phone.png",
+      "bytes": 42048,
+      "sha256": "8638137632614839c77f28d75fcaae79a951d79713225884367a1d4a28beb746"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-comparison-ipad.png",
+      "bytes": 1250843,
+      "sha256": "77b49a0f0759afa9fdd32cf4ac1a86641665040386e7df6b745fd7d77bb80425"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-comparison-laptop.png",
+      "bytes": 1178797,
+      "sha256": "b97e5dac302f98689419f24461d30396ac84a4bcaada52dfc5a61d0540873330"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-comparison-phone.png",
+      "bytes": 673304,
+      "sha256": "4baa8dda2632b8b34183bac25d4ca0fb759b72dfdcfdcfb904fc37cd0cc1907c"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-ipad.json",
+      "bytes": 212,
+      "sha256": "52db34d29e303ad754237800747c03e65f97b3f5ceb45a1fe5cad4a2b30379e8"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-ipad.png",
+      "bytes": 101489,
+      "sha256": "5750a1b63afd7e9999b6ca77334b3e473e5ab41a2d8ff979ba55578f9a307670"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-laptop.json",
+      "bytes": 196,
+      "sha256": "f458a074fb43b8363f63646363b6fea61db52011de7178baf170c4767be01e40"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-laptop.png",
+      "bytes": 181694,
+      "sha256": "359e99d712ad346576de6fd7d74285a980cef051472181fe2089cb88e91692b8"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-metrics.json",
+      "bytes": 2663,
+      "sha256": "c7022ba01c87ec9524aa0e2a31825f11c17f82d7b8eec33d163eee37f77010e0"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-phone.json",
+      "bytes": 195,
+      "sha256": "858e891bcf52c55835ac691e2d538d82e80d22f2b2ba15cd0601b2ce514412e2"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round2-phone.png",
+      "bytes": 54088,
+      "sha256": "5217ad6da2a2a6f63f04a942baba907848ceb78e60df35c5dd0dbe0aa6c88ebd"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-comparison-ipad.png",
+      "bytes": 1274985,
+      "sha256": "52e0362856eb22769dd98239cf96b302f8b80590d29588760447054d6702651f"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-comparison-laptop.png",
+      "bytes": 1191976,
+      "sha256": "4cfe500b10c8a3d7169a2746c198745a54a4975fb493d1d68999f17e74f30330"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-comparison-phone.png",
+      "bytes": 684798,
+      "sha256": "2c0a7cf459092431377368ef2079df29ffee26b533a56d6f162ac6c6ae2ad626"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-ipad.json",
+      "bytes": 75,
+      "sha256": "822b5b4d61775df7476c7500380108d8eb2172d3dc7f84c077bd7122459532d7"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-ipad.png",
+      "bytes": 83126,
+      "sha256": "a014114d2c5d7fba67dea4968b7f7c705dbe0ef0e8f99b3ba306eef3f0cda17f"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-laptop.json",
+      "bytes": 77,
+      "sha256": "0414bfc53c4ce07292dee26b02783a1d83c8f8a34791996c66274d379bb403a8"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-laptop.png",
+      "bytes": 141140,
+      "sha256": "c33fbef707f7523059f601221b0b0c539f6510b9f6a87f89da621702f206fbd2"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-metrics.json",
+      "bytes": 567,
+      "sha256": "72cba3c14964c3438fcc5483c62a102e8520e397d33bb935b60659bb2c82f267"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-phone-full.png",
+      "bytes": 55691,
+      "sha256": "3113a8c7fad6089de2675f5f7644728c1fefc23fcfb0f48d3446555804b888e2"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round3-phone.png",
+      "bytes": 44758,
+      "sha256": "fa3a12e3467087741cc0fbff3ccd4eb1bc09c4a20a9f49e9e0911e664e1b6eb1"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round4-comparison-ipad.png",
+      "bytes": 1358872,
+      "sha256": "3e5070d442f752e8f92e53d4da76af0ad1d25a6712b41a6adcf7e7078ebe8f90"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round4-comparison-laptop.png",
+      "bytes": 1252396,
+      "sha256": "c1dba261975eaa443a5e01591a52f4385fb9a4a1d63a824928ade9099d6aa10a"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round4-comparison-phone.png",
+      "bytes": 685071,
+      "sha256": "78e632d6f8e1d1ceb4870c49d70dd15e6d2c70442734cad36576ef5a988037d6"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round4-ipad.png",
+      "bytes": 95050,
+      "sha256": "af3929bbda378d7468cd441066d65d6bd3bf3e96a99cb53ec6b29b0ab3ff1415"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round4-laptop.png",
+      "bytes": 152631,
+      "sha256": "1f8ec4d9dac4baab0f7e9f27c833f9082165f32669946fe76c7d944084ecd68a"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round4-metrics.json",
+      "bytes": 804,
+      "sha256": "8a1fd909e760c0a1ab0c1078245aa6a8753dd6d89a22fd35ae1002ef29264cfb"
+    },
+    {
+      "path": "design/emerald-reference/evidence/round4-phone.png",
+      "bytes": 44770,
+      "sha256": "690244def8b04468b6b6a7d839c39ed8eeacafc8d97bc57b8d8abe590b0adc06"
+    },
+    {
+      "path": "design/emerald-reference/evidence/routes-ipad-a.json",
+      "bytes": 924,
+      "sha256": "2a5ce51381e4f3f5e8fb150ec8b3d41b39ddffd4591d72274b491b39d8d90297"
+    },
+    {
+      "path": "design/emerald-reference/evidence/routes-ipad-b.json",
+      "bytes": 923,
+      "sha256": "bbb53639358cd6d7db54f76f1c6cefb720e35d4c8f61496638d7ba95ed06bff0"
+    },
+    {
+      "path": "design/emerald-reference/evidence/routes-ipad-c.json",
+      "bytes": 808,
+      "sha256": "1ca8a3d163d41dde915251c103bc6b52f81051389afd33457fd92b5cdc08372d"
+    },
+    {
+      "path": "design/emerald-reference/evidence/routes-laptop-a.json",
+      "bytes": 957,
+      "sha256": "06d91b51c31c6a0bb389ff87cf3474bbd8e2f697ec90f9cbe518ef536c3773cd"
+    },
+    {
+      "path": "design/emerald-reference/evidence/routes-laptop-b.json",
+      "bytes": 955,
+      "sha256": "a0a7c616a33c8000372d3e4c79b0f1bf99a8b85216d734de04e73fdcb52cf2fe"
+    },
+    {
+      "path": "design/emerald-reference/evidence/routes-laptop-c.json",
+      "bytes": 836,
+      "sha256": "81bb39c9fb8c7b45552eb56d0bf74d46f80cb936f0411f8ce97705d7fa81f6b5"
+    },
+    {
+      "path": "design/emerald-reference/evidence/routes-phone-a.json",
+      "bytes": 931,
+      "sha256": "4788af202ef89d60fc9457c59e8d6a11ce38c7ae1391f06aae2e420ff129ec25"
+    },
+    {
+      "path": "design/emerald-reference/evidence/routes-phone-b.json",
+      "bytes": 931,
+      "sha256": "1e4746ef5fdaa95d4cab05f2e949e0b1d2bfffea12362c30db9e7a67e740d4bb"
+    },
+    {
+      "path": "design/emerald-reference/evidence/routes-phone-c.json",
+      "bytes": 815,
+      "sha256": "ee20f6897347a614b69ca1266e2a67de7cf66b0d835a65b4fd091d80304cd0b8"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-document-fixed.jpg",
+      "bytes": 87614,
+      "sha256": "9bd8e9f7da766c36cb6f47a18e2f2ac3e4dd52ade1ed80a98308e92c04964284"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-document-overflow.jpg",
+      "bytes": 87628,
+      "sha256": "51e02e124b3c36859bd85cb383a0e056ad4ccb219bc53ceabd79abd6a68e288a"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-final-ipad.jpg",
+      "bytes": 115693,
+      "sha256": "047844071adf05ac1fc723f212d5249ffbc44e14b4c5131965a08801082247e7"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-final-laptop.jpg",
+      "bytes": 206422,
+      "sha256": "a24763bb9e867e5adb06dc391b4030c51c574202c722b55b0c166d8ba5998cc9"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-final-phone.jpg",
+      "bytes": 50445,
+      "sha256": "445ab098f10e48a9ae82a4d87dddf58f96f50e4b4c348f46076f84d0ccacc5fd"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-final-runtime.json",
+      "bytes": 908,
+      "sha256": "cb4c9621e8ccd91382b66a73f242b0b9c3a08aaf68a460b366f18fff5df5ba77"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-manual-balance.jpg",
+      "bytes": 137935,
+      "sha256": "b1f5013ca2429c50a6daf76e84b20e632670212bcc88d099202541cffdbefdd5"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-nominal-reconcile.jpg",
+      "bytes": 78267,
+      "sha256": "7073eaaf371a4978492b4877c02cc0d01913724c916f0cddb74991741a227b9e"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-route-smoke.json",
+      "bytes": 240985,
+      "sha256": "5d7df6d9164bb2fc7b3197101a526de8c718fe8d8884b0e5c3715b4faeb9330b"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-01-laptop.jpg",
+      "bytes": 50963,
+      "sha256": "3bb4cdf0a2e203b0bd5f9b9d451d252443635d8ec3239542fa1378642dde0e84"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-02-laptop.jpg",
+      "bytes": 61333,
+      "sha256": "e4c3f4e16270e2a3417a02abb60c027c881a741f9d2d57e9dea76e8d4e6251ba"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-03-laptop.jpg",
+      "bytes": 125423,
+      "sha256": "f0e15379d608ea4b9b6cd536a4715c0fb85b5395c9950d609b682b3129604a3b"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-04-laptop.jpg",
+      "bytes": 161577,
+      "sha256": "ae3a37e37bf406f84f4b00b308ec00c8d808c945bcc4b1d4965c25386c834531"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-05-laptop.jpg",
+      "bytes": 206422,
+      "sha256": "a24763bb9e867e5adb06dc391b4030c51c574202c722b55b0c166d8ba5998cc9"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-06-laptop.jpg",
+      "bytes": 261442,
+      "sha256": "810da3673e2c8778bd1304efdfc561fb90e3b154538930060dbaf4492f48d730"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-07-laptop.jpg",
+      "bytes": 130027,
+      "sha256": "155f1db31c48596688fc204043b2a301426db845e460394466b2beb445acd275"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-08-laptop.jpg",
+      "bytes": 77529,
+      "sha256": "21aa1cc679a08ea2673d2e66aac55ee0d410487e5688bfeca86b2c0f204367a6"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-09-laptop.jpg",
+      "bytes": 104705,
+      "sha256": "a5a043a5c24dd551fded6a0e1fa30e2dabf6c7e26bad31f97dae0014a7891271"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-10-laptop.jpg",
+      "bytes": 118534,
+      "sha256": "5174bd6a11afb0f07065ed6124bd98e45dd9a0b1bd80e9adfca5418eb8916f66"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-11-laptop.jpg",
+      "bytes": 118366,
+      "sha256": "be54ef3140c8db8f1913c4787d298584902db9509ff231dd9013c1b36a8cea4c"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-12-laptop.jpg",
+      "bytes": 107558,
+      "sha256": "ccc2979462c3ca25dc48b2e427e58403f0061c04d15aded478f9962770bb8f09"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-13-laptop.jpg",
+      "bytes": 116701,
+      "sha256": "e30de610adc468329235c09d3c3b08dfafd93866927fc34b3bdb5ae33cf77db2"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-14-laptop.jpg",
+      "bytes": 98519,
+      "sha256": "773d8b7bc2566f5c5de90e4f335314253ef96cd14a241779cdf1bb15f9a343b0"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-15-laptop.jpg",
+      "bytes": 135325,
+      "sha256": "a365a71382e2386ed8b0a06682bff59fc089f6bba678d5215faf06902a284f7f"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-16-laptop.jpg",
+      "bytes": 175008,
+      "sha256": "ba0c5099a3afb5540a365d984723c16fd40a879bed6ddb4e5e084e270c4364dd"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-17-laptop.jpg",
+      "bytes": 74889,
+      "sha256": "d23f29a4eb92e5d15089aee563419f4061731165202b430fd621c9ef4cf85b02"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-18-laptop.jpg",
+      "bytes": 125970,
+      "sha256": "5ce6be906383b68c42f2e53cecb4e76a113a450fec3bc159dfa4fd10eee8255d"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-19-laptop.jpg",
+      "bytes": 188544,
+      "sha256": "444822e0b75ea0e97e242c82e85c30458d4acae585b14956fb6baf1a936f6496"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-20-laptop.jpg",
+      "bytes": 112585,
+      "sha256": "0d02af38ecaa8a7baeb8adb8598cb3f7b5a41e7d2456ee0c687b1f2441b775c8"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-21-laptop.jpg",
+      "bytes": 102926,
+      "sha256": "3affe5ad24f0e0efffbd7ee7e819ced43f15ce2abb0a419a5fa04eb8961f21f4"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-22-laptop.jpg",
+      "bytes": 117249,
+      "sha256": "6ed039d1427d24c643f56fc39587d1ad1cb3306fa9f8e4f3f35cacbe05877e74"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-SCR-23-laptop.jpg",
+      "bytes": 129206,
+      "sha256": "044016a89d53624cc99ec8c30c5d60c0eeb58b7fcf6e9c7b0a7f306a9abbf8af"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-silver-restored.jpg",
+      "bytes": 82602,
+      "sha256": "82e2261626a42c2cafcb9696dafc5607e8cee0b6cf993c3ca726522ea706661c"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-today-filter.jpg",
+      "bytes": 45920,
+      "sha256": "c22fce61df8b708a713f6c100af9e3860f829599877571aab030a1c7a9575f7d"
+    },
+    {
+      "path": "design/emerald-reference/evidence/tester-undo-overlay.jpg",
+      "bytes": 74688,
+      "sha256": "046a8519e9347c18d7ea2043338331580a8937d2f2535431b34b5b086ff908ba"
+    },
+    {
+      "path": "design/emerald-reference/handoff/accepted-reference.png",
+      "bytes": 1865231,
+      "sha256": "c2ad70d779b42b927db7039aba2d975a51c4e6bb8b1e1bdefb4e10233599634b"
+    },
+    {
+      "path": "design/emerald-reference/handoff/BBDM-Emerald-Design-Handoff.pdf",
+      "bytes": 417075,
+      "sha256": "839d4f196f641629669ad479c3696d3e8f00dc96cad337c69d078a0e0562c0ac"
+    },
+    {
+      "path": "design/emerald-reference/handoff/BBDM-Emerald-Responsive-Screen-Atlas.pdf",
+      "bytes": 41291567,
+      "sha256": "381b1c3d4e9d294e0d3cbc31df6ded902c11fcbb742a2ac489d86187fe1c5a96"
+    },
+    {
+      "path": "design/emerald-reference/handoff/CONTACTS-REVISION.md",
+      "bytes": 1986,
+      "sha256": "6136fbce62c1a6a70ea6a477629060e366bfd2be0938ba1187d801746f1ba501"
+    },
+    {
+      "path": "design/emerald-reference/handoff/css-rule-index.json",
+      "bytes": 342087,
+      "sha256": "acf5b0d8afb201ea4a250411109943e84dd87f16f18e88fd99ad0ea90f375eb8"
+    },
+    {
+      "path": "design/emerald-reference/handoff/design-tokens.json",
+      "bytes": 1608,
+      "sha256": "3bd325805a286086c4dcc00ae462f679e83c99a82da2b56473fb4f7067fb7ad1"
+    },
+    {
+      "path": "design/emerald-reference/handoff/field-action-index.csv",
+      "bytes": 53713,
+      "sha256": "0b88fe9bbb0a8c7bafc3534db46d81d145d91b20e5b0c53db4921e6df3225130"
+    },
+    {
+      "path": "design/emerald-reference/handoff/fonts/inter-latin-400-normal.woff2",
+      "bytes": 23664,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    {
+      "path": "design/emerald-reference/handoff/fonts/inter-latin-600-normal.woff2",
+      "bytes": 24452,
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    {
+      "path": "design/emerald-reference/handoff/fonts/inter-latin-700-normal.woff2",
+      "bytes": 24356,
+      "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icon-catalog.json",
+      "bytes": 25219,
+      "sha256": "f81c8ec2e03e187feebe2d79a3bbdfa3ba18bf2c542e94cb281720615d1e45de"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/ArrowClockwise.svg",
+      "bytes": 344,
+      "sha256": "5aa28b1761a4a8cb34384b40d08ae4543783419e1bd5dbfa8731d6ba532346f5"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/ArrowDown.svg",
+      "bytes": 287,
+      "sha256": "0374f6ff6c9d2e4bf1a088d68f35a01cd03e8df2e6041416a5a7af41df9845cf"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/ArrowLeft.svg",
+      "bytes": 296,
+      "sha256": "ec7b740019865e2ab4931a601c4d7822aee086d4b329b39ca0a70250c7667d5a"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/ArrowRight.svg",
+      "bytes": 293,
+      "sha256": "9be070bc942996e22fb916803a13f47093c350e8722d4dc38930e7885aa3f7f0"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/ArrowUp.svg",
+      "bytes": 305,
+      "sha256": "a7916b1b40d440ddfa844ef8dfc8ea293a59a284830ceb0f6e9a5037db915caa"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Buildings.svg",
+      "bytes": 503,
+      "sha256": "26c40aabd2a0c572cd5cba19062bc3a46a92395a58f5c3c9a691ede985ca234f"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/CalendarBlank.svg",
+      "bytes": 375,
+      "sha256": "b7a872a5f979bb1472ff4a77987b011a746222e5e9f7ec21b6cd3a5f3f69c5e0"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/CaretDown.svg",
+      "bytes": 262,
+      "sha256": "faba51960319d6a7e86cb0e0602a536f8f069a6e2961ba56eabb846a93ce413e"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/CaretRight.svg",
+      "bytes": 267,
+      "sha256": "7860de67ac990669191e550f4771e50911633656918164072909c376ce9c2311"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Check.svg",
+      "bytes": 263,
+      "sha256": "ae5d6590938a4ce9f4ce628b3ea2308ca76461ac7bb7a028ca7ba85851b5068c"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/CheckCircle.svg",
+      "bytes": 387,
+      "sha256": "502229264cc720f1c95f9c20638413e1b27f34290852833a558507aec88087c1"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Clock.svg",
+      "bytes": 335,
+      "sha256": "1f01dfee5d92612d96fb94d27fda85c8f16e8cae2ad1cf39f50a3302e9b58ac2"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/CurrencyInr.svg",
+      "bytes": 471,
+      "sha256": "7f1489a4dfe8a33acf7b7f56dcb2bbba1f4e07b71f9527d5f9929cf7c65b7f9c"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/DotsThree.svg",
+      "bytes": 285,
+      "sha256": "9e97e87364d618ac09e2913a34823ff2896f16291e17abd48b1888747000ca19"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/DownloadSimple.svg",
+      "bytes": 365,
+      "sha256": "9a795d1e497441942266f6334d63dece280d342a0299cd3593ca568abce9db91"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Envelope.svg",
+      "bytes": 384,
+      "sha256": "7fbb42ea8f6ee6c3b6df8673c8cda7bc7495cca2573f571ff88d5cabfd9cb8c4"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Eye.svg",
+      "bytes": 749,
+      "sha256": "3570c0635f5a186eb2d6e42d5b248234fa7b2bc380cdddb3a7c5288e0869ef6f"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/FileText.svg",
+      "bytes": 464,
+      "sha256": "ee8c00b72dc71d11bf0e3903a0b35cfcc8f6c67134f124337e3142b3437a701a"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Funnel.svg",
+      "bytes": 433,
+      "sha256": "0ea59fc8c6b22a01f1b7a97e4b6a4c2c69ee2bbc3303cda28909f6a54faeb3e5"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Hourglass.svg",
+      "bytes": 469,
+      "sha256": "5db505963ac1e490d641048eeb833d16a3d6afc7dc36575cfa54e766ff4bc338"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/House.svg",
+      "bytes": 404,
+      "sha256": "6b36fbed73bdf997c884dbcadcb0362aa7f200c93574bcc8136bf50d2f869aae"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Info.svg",
+      "bytes": 396,
+      "sha256": "55be95673b079f6f9075dbd0c85ad05d953f5a8104eedc77afaa361d3d0cbf20"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Key.svg",
+      "bytes": 688,
+      "sha256": "671a8fcfc73dfbc63d1aaecef5c13212a3e48f36d05c25235aa633cb099fb6ad"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/List.svg",
+      "bytes": 301,
+      "sha256": "ccb3ee8d02ca1f49bb4ce3337c2a10f0a0928e9dc16145159a662cf074a9aac0"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/LockKey.svg",
+      "bytes": 441,
+      "sha256": "fa21ddd527841cc2931c06e06cdcc12f1a1939ee505593291c7871b80a2625a2"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/MagnifyingGlass.svg",
+      "bytes": 291,
+      "sha256": "d99065b2c6659587ab548e7ef2ffb491ee08a906a0f101d5cb84f84c57528682"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Package.svg",
+      "bytes": 534,
+      "sha256": "32bca222423c7b160977793b80576825a1992d0982dffe3eb2dc2e22c4dca221"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/PencilSimple.svg",
+      "bytes": 396,
+      "sha256": "2bb22c885ea86a3c6cc378fddd7fc0e6db90088c017c52d69b7c9ccaabab4629"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Plus.svg",
+      "bytes": 260,
+      "sha256": "c79ad13cc4e823a1bf7bd4b78fffa2447d1d34d8825b97c9b9425ab1eb8d41de"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Receipt.svg",
+      "bytes": 585,
+      "sha256": "8e338dabb7f332765a48c4d402d7aa8b8d31f461c3a29bc10d5eecf3d1e2c10b"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Scales.svg",
+      "bytes": 709,
+      "sha256": "edcb8cd202ef55e6b37137f31d825165596a46ef8502c65c5c21084008bbb965"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/SignOut.svg",
+      "bytes": 394,
+      "sha256": "bc76a2f8700b758a1c300adfedc4b1c7d9f7ff475237f8a214589971cee427c5"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Stack.svg",
+      "bytes": 531,
+      "sha256": "f8ef26011dfe02bfc0ee27a0c4175d3fc8f55bf0eda1c6347beb3f86eabdda59"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Trash.svg",
+      "bytes": 439,
+      "sha256": "75e1468fab7f1f4f2ffab763a34c88c9e0a353947eb5e71d465e2d0ffa45a2d0"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/TrendUp.svg",
+      "bytes": 340,
+      "sha256": "f214fb0ff771e19c24c57568022e3350e1e60b550a4d7042247b6d3a6d5acc01"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Truck.svg",
+      "bytes": 596,
+      "sha256": "772bef9066071f8afc6953100bcbca9efb3aa8b248657427402065feae14d7e6"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/UploadSimple.svg",
+      "bytes": 372,
+      "sha256": "072ad7a9cbc6d289b01e986067ded74ba8ac2f33c03620e5daf6fc9277a5ca17"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/Users.svg",
+      "bytes": 554,
+      "sha256": "3b82120020790b3c76b126e87283dd329d189d8619c639625c2ed90a180b55c8"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/WarningCircle.svg",
+      "bytes": 342,
+      "sha256": "0d1c939f83e6019cd8162f7f70f6f089cde3fa2d7b3cf8d5523109517cbbe2bd"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons/X.svg",
+      "bytes": 332,
+      "sha256": "38cf0634ee420d4e7559b45b9ef34ea1704e65891959c99f9b5c73d55c9f1dcd"
+    },
+    {
+      "path": "design/emerald-reference/handoff/icons.html",
+      "bytes": 24298,
+      "sha256": "8310c9838157b6890686842932edfbca04e35efec07a7fba843c4d0e623a95c5"
+    },
+    {
+      "path": "design/emerald-reference/handoff/index.html",
+      "bytes": 804818,
+      "sha256": "30ea6f1726f322c48c5f158fca2a6ce2e6b2dc8fe6113178c1fb867d07dc8e2d"
+    },
+    {
+      "path": "design/emerald-reference/handoff/inter-LICENSE.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "design/emerald-reference/handoff/LATEST-DECISIONS.md",
+      "bytes": 3093,
+      "sha256": "e4b35f8d9711cb81ebfb2de41e699ca7ac4282e064a24f3448457c54f1d9a84a"
+    },
+    {
+      "path": "design/emerald-reference/handoff/MANIFEST.json",
+      "bytes": 1945,
+      "sha256": "561f018dfee947d8c89868a23a2a97731b86928effb8aab00db82f8c9ec16f6b"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-cover-proof.png",
+      "bytes": 143305,
+      "sha256": "57a80675178fab040b97d57d048494f60a7aaa4f4b7a153a6c41e771d9b75675"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-proof-1.png",
+      "bytes": 140588,
+      "sha256": "f0384c5f11667119142ac9e8c0648941b06e2c0611a8bd5819c90e4e25ecd57b"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-proof-21.png",
+      "bytes": 101032,
+      "sha256": "378edd7083e87a86ceeed299a68aeab96fe608a4df2fb0ac83b26ca1c9325a7e"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-proof-3.png",
+      "bytes": 89692,
+      "sha256": "8f954a580278bee024dbb1918ec41c813fe919c5e33a4a8e671e6aaf7b0fd2a5"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-proof-76.png",
+      "bytes": 88815,
+      "sha256": "204bb92e95610a2c71a7b2154a746050156322068f9ebe970d1fde93cde220ea"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-1.jpg",
+      "bytes": 330083,
+      "sha256": "b2dd7a614c111b78be9b2cfca8b62da8bd5df5a7d3ddb29f3dd39eef8e4ba6c8"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-2.jpg",
+      "bytes": 347812,
+      "sha256": "111e6408ffc5f91d863cda35985a82c0e2ccd595201d423e09750b83621863d8"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-3.jpg",
+      "bytes": 343605,
+      "sha256": "ada1d1b039733090f497feb83f9ee8fb51f9a2db7d2fb527a8aee6bda578a81b"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-4.jpg",
+      "bytes": 339576,
+      "sha256": "d108ccac79bf746504792476c6b4ec9046b1e4db1e0e065428339cbf0da60bbc"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-5.jpg",
+      "bytes": 373016,
+      "sha256": "a27c2b582941380e9382ae57e2174e5e6462a4e5eaf3e67c8880fb23ac248634"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-6.jpg",
+      "bytes": 377734,
+      "sha256": "d33f3621248c0aa5374fe5ff25a75fb5553e4faa53ea35ea69a8ce941db2ab10"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-7.jpg",
+      "bytes": 374085,
+      "sha256": "6431fb4183503fd7f883d1a48dc90e1b4c84741c0e668884e53fdaf5a59a1cbe"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-8.jpg",
+      "bytes": 170805,
+      "sha256": "6aca2526ef772fa3bc0612c2f5ffba1d25863b558090f4915dcb6fde53e51ec8"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Responsive-Screen-Atlas-contact-1.jpg",
+      "bytes": 189046,
+      "sha256": "26073ad873553d59b40befc88a7ee55e952053921a59caeab605bf231404ccb6"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/BBDM-Emerald-Responsive-Screen-Atlas-contact-2.jpg",
+      "bytes": 50994,
+      "sha256": "f3aa9da7d720f338bdcaf6b8a5d3c9a2c532640950fd001a9fb6e8c32ff6455b"
+    },
+    {
+      "path": "design/emerald-reference/handoff/pdf-qa/render-report.json",
+      "bytes": 623,
+      "sha256": "244c5c85f3471733ca60a35440b17b276bbb9d2730282dc208555ebfd058a205"
+    },
+    {
+      "path": "design/emerald-reference/handoff/react-LICENSE.txt",
+      "bytes": 1071,
+      "sha256": "6918b72504641180600cbbd4a86b0dfa9dfccf788775694325b71b9a029f6eb4"
+    },
+    {
+      "path": "design/emerald-reference/handoff/screen-contracts.json",
+      "bytes": 710787,
+      "sha256": "0a9030a4a48be860a70bac88485444d689380a0cb6c9e6c129b3ab54771c0665"
+    },
+    {
+      "path": "design/emerald-reference/handoff/screen-qa/phone-contact-1.jpg",
+      "bytes": 202470,
+      "sha256": "bf87fb32d99e176bbd53fcdfe332f3af6303265e8df825062fd72b66c94bd5a6"
+    },
+    {
+      "path": "design/emerald-reference/handoff/screen-qa/phone-contact-17.jpg",
+      "bytes": 186418,
+      "sha256": "12a271fb1c57700de1765b7ddbd9658a0e6b6f5968b490544026f27fa52fd624"
+    },
+    {
+      "path": "design/emerald-reference/handoff/screen-qa/phone-contact-9.jpg",
+      "bytes": 208065,
+      "sha256": "c21b81bb6dc2db9a9961e4921b5c51521f0bb5c5df361b91747cf9e5d838aba1"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/App.jsx",
+      "bytes": 7056,
+      "sha256": "7edfa0d48543ee80ed7243835aa5e92c09b48049c8fa224c29631f8177b4474c"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/contact-phone.js",
+      "bytes": 165,
+      "sha256": "4bf83a1b078071582a9a1dbbf618b442d6c87c78972c3d442786b3358fc502ec"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/contacts.css",
+      "bytes": 2098,
+      "sha256": "26854103e2e6b1536312df44f064c3a9d564bb0c75ac852adf0ae9234d532eb0"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/Contacts.jsx",
+      "bytes": 6164,
+      "sha256": "dadf0355eb4381384a394176ccd0f40631f0c9fa49f4585ebf6a350801f8d6c0"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/FulfilmentScreens.jsx",
+      "bytes": 30806,
+      "sha256": "c38f4300319a56a1f8f37d4b37b23833436c23008fdfc24ac05f01b957ca1b91"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/ledger-data.js",
+      "bytes": 4679,
+      "sha256": "c99ddbecfb11f888f4a71a516d879fbb2134ef2d21a2a52c16a1be845f611d2e"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/ledger.css",
+      "bytes": 13726,
+      "sha256": "62bb62f91467cf6766cac4cf1c0d152671941a6049904d47dfb596e56a6cd396"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/Ledger.jsx",
+      "bytes": 10997,
+      "sha256": "6ca1bd498aa49944d11d06a7e75211e5e3f2362319e7fe20ae2a272d0836f758"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/main.jsx",
+      "bytes": 187,
+      "sha256": "0fa9fe59fe7a71c0ac8bea91d77924251ef2fe579e346e067b8a3c75d6d17261"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/primary.css",
+      "bytes": 11178,
+      "sha256": "fdf4b3984f391dcb9ecb44c81c59194d6777ff306210809c5b9c917f9f55b050"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/PrimaryScreens.jsx",
+      "bytes": 20139,
+      "sha256": "e8e2038272e43d4c6f3a77780b7a470b2c57dabf250bca65898f55948bb6d91c"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/styles.css",
+      "bytes": 20115,
+      "sha256": "eade38f0eb6e002af8c272434496bd53d9bb8467e1a70a8280cc51a4dc1c7212"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/SupportScreens.jsx",
+      "bytes": 11631,
+      "sha256": "4626cce692b659fa01a89d3b0f1c591083bf4859902de68882d425b037872f42"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/TradeForms.jsx",
+      "bytes": 24882,
+      "sha256": "aef239f9e4f9fe3679161f7a5c33ab67fe94e75d9510d5615050b5878e7cb4ab"
+    },
+    {
+      "path": "design/emerald-reference/handoff/source/ui.jsx",
+      "bytes": 5101,
+      "sha256": "43f66f1c1ca7ee7cb45f5e4693f091b238cd38d088c0f2d28d6a89ed0bb1aae9"
+    },
+    {
+      "path": "design/emerald-reference/handoff/START-HERE.md",
+      "bytes": 2173,
+      "sha256": "8186165f80b0958c8178c97365f0e8c9bbe5864a81fbe1897469062522367f6b"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/index.html",
+      "bytes": 1486,
+      "sha256": "159708f36ceddb9983d92b6c3e62810502728cbf6c835015bd3b993e780ae1d5"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-01.svg",
+      "bytes": 3739,
+      "sha256": "2ad8ac218ac22f94f946fcab44e50b19ff04d9e903f1e6504a6de4b4922b5c52"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-02.svg",
+      "bytes": 3775,
+      "sha256": "f2a7dc14452fa249541818abeabe73ba73a7e591a9307fb7f493ad49a7e95638"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-03.svg",
+      "bytes": 3743,
+      "sha256": "11fb3e43262290d32895f8c84865ac1cf28148160c01bce8ce147a948f56ac29"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-04.svg",
+      "bytes": 3731,
+      "sha256": "d58e3e40b6e057d24ab20ddc6faadef00bcbe842374342ec53dac5c1cd35abf6"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-05.svg",
+      "bytes": 4128,
+      "sha256": "7d39e836dd7fce0c5ee49ae8767ef66275a37e46ef99a803d7a80927db6fe7e1"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-06.svg",
+      "bytes": 4136,
+      "sha256": "c65932f7eabeaa8509b1cb5e5be276338e1434b97c896abdb1c9c6a3ef0b632f"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-07.svg",
+      "bytes": 3739,
+      "sha256": "5a140dd4f67da1615a71a61b4535b3fec7679d5077b31edf4e92f33b72693ad6"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-08.svg",
+      "bytes": 3783,
+      "sha256": "7f6377257da4e91ee510c56233f91fd8f2195bf8a1a71d2de93e0a7212df5168"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-09.svg",
+      "bytes": 3799,
+      "sha256": "93538b9581936397379b160ea2f6fa5713ccc4a5dd12b72f9643c521f2a7264b"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-10.svg",
+      "bytes": 3783,
+      "sha256": "29c16b3f7fb853bb26fc09caff2106a4e8a3e80e03d2aaebff41ebffc33842cf"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-11.svg",
+      "bytes": 3767,
+      "sha256": "f3eb3c55c853ebe7a98edb7c78d6042cc8e4b290dabf0b6c55e3d30d43e55984"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-12.svg",
+      "bytes": 3787,
+      "sha256": "0bca27e7e06c708d2199d76594935aa86af3a2a6bffae7f478b95ba45968ca4a"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-13.svg",
+      "bytes": 3823,
+      "sha256": "d67dacabf087264e58768c61affe1ef0ee5c3821af655f16343b2d3e5e434f1e"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-14.svg",
+      "bytes": 3779,
+      "sha256": "d5c49ca49af199779973695ef78d86303670782f75361d6aa7314bd8911e00ab"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-15.svg",
+      "bytes": 3799,
+      "sha256": "66c0854f6afd981ce3b7225903631f100a63a69a3e68e5b9358af1421f6e4da2"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-16.svg",
+      "bytes": 3783,
+      "sha256": "cb5fd5f61f0ba8d59fd922b0f2bff21f731d4c99f1c70cac7ab464cc2e989c8c"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-17.svg",
+      "bytes": 3799,
+      "sha256": "eb7101d696ce4d3073be7679ba6783b2cdc2a4e4dc1895cd07b2142804706b81"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-18.svg",
+      "bytes": 3771,
+      "sha256": "74316b1bc4552f56dce74532ad00eb3a28d1382c16e1b904603b23f069e79f67"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-19.svg",
+      "bytes": 3839,
+      "sha256": "88c407d719cf44c1df96cd30eeda5f578bfeabd92e0dcd330a15187e0b9c98cf"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-20.svg",
+      "bytes": 3791,
+      "sha256": "ec31f7ffa7ab55038689c2816a62a65fed72f1ef8b17fab52bcf7cac29db9d64"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-21.svg",
+      "bytes": 3743,
+      "sha256": "d312c17764e33da3d76d4f66dd027c824036102f93d07d335829ed930c6ff05f"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-22.svg",
+      "bytes": 3775,
+      "sha256": "c33fa58170430b412d9276f5381f8dd358d10ec72b3759fa2ea8627dd881ee67"
+    },
+    {
+      "path": "design/emerald-reference/handoff/wireframes/SCR-23.svg",
+      "bytes": 3743,
+      "sha256": "f2b77ba24a076a5b232eb7181c60c338c10e48def95608ee8421ee4e1100cd62"
+    },
+    {
+      "path": "design/emerald-reference/index.html",
+      "bytes": 320,
+      "sha256": "139b8ef2e42e9e8619bd3d2d43968be51d61a2b4a86e1d6a041a71dc4660f497"
+    },
+    {
+      "path": "design/emerald-reference/package-lock.json",
+      "bytes": 58360,
+      "sha256": "2b6f9e51435386a29936139d4699647e130f4ece634197923fef5071d8eed3d1"
+    },
+    {
+      "path": "design/emerald-reference/package.json",
+      "bytes": 545,
+      "sha256": "396facddff1f6c6f92cc22424df0b8e5bdeb55f053712b4fda7d50cdd25e8f89"
+    },
+    {
+      "path": "design/emerald-reference/public/docs/HIGH-FIDELITY-SPEC.md",
+      "bytes": 27470,
+      "sha256": "d07865f9fbbc0aaef60b72b80a8df1a2585cf492e937612827f0e4bab983b707"
+    },
+    {
+      "path": "design/emerald-reference/public/docs/REFERENCE-CONTRACT.md",
+      "bytes": 3451,
+      "sha256": "bf198556aea232d584b1c4a989a7fb7a9fbe2e36b9a682121a9ec460533290d4"
+    },
+    {
+      "path": "design/emerald-reference/public/docs/SCREEN-ACTION-MATRIX.md",
+      "bytes": 15807,
+      "sha256": "8b21971a76cde909f9a1fd4515551fbb79478d890ce2c428f13aa4b4e547eeb6"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/C02-C04-ipad.png",
+      "bytes": 74102,
+      "sha256": "958f347ac70cd194edd573ad6b8c5cfcfec2d6d7386ce35d5a5750eb161583c2"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/C02-C04-laptop.png",
+      "bytes": 142070,
+      "sha256": "24e5ec32ba58b1831db73e7cf0dbf98b4783c340dc5fc588265ed53c04a7660a"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/C02-C04-phone.png",
+      "bytes": 45211,
+      "sha256": "733c088bdb53bfacc7c20e7443d3425bfd44a78749b620cc984aad40a2604292"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/C04-ipad-diagnostic.png",
+      "bytes": 71975,
+      "sha256": "16ee4baa87aa07a49e7c3ac96dda450373741c53d411590f1d8f6fca5f181723"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/C04-ipad-full.png",
+      "bytes": 90470,
+      "sha256": "49a1e5b3cab9a49461bbb22f7f89b7211608f909c84f031b4bc9cb15875d8239"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/company-phone-preview.png",
+      "bytes": 112789,
+      "sha256": "27c701aebe6622fe17289e8aadaac85822aaafe243c97a1360a387c451122403"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/contacts-nickname-phone.png",
+      "bytes": 48857,
+      "sha256": "efa309ee1434e6f7ee5dc48ce121c89677e99e6314f6f3f582f35f1ae0ce1547"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/contacts-phone-verification.json",
+      "bytes": 265,
+      "sha256": "1c2fdf05cb958a45aa8521d8a2376098785a51743425155bd361f79938fb7298"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/delivery-preview.png",
+      "bytes": 152687,
+      "sha256": "5b953ae9452d8c7047a924f210d9cde7d9047cefbc79a6d8d1c8da6cc8bd531d"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-comparison-ipad.png",
+      "bytes": 1087763,
+      "sha256": "30921cb9ecc6746220c652b51c314d1b7a07155c6bec1f03f88a296d07cc21c7"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-comparison-laptop.png",
+      "bytes": 840171,
+      "sha256": "4720e5c1dba9a3d710c27d393797b868ea2df995d4a30b6074d7f89907646f95"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-comparison-phone.png",
+      "bytes": 1539124,
+      "sha256": "e98a579ca173d9a35ec945c9bf5332e090c7957ddd6af6bab5b1f5266c4bb708"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-01.png",
+      "bytes": 40417,
+      "sha256": "6e38146efcac951f27c8e704dac83594a3c23526d490f2a3d8bce27378ae4d71"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-02.png",
+      "bytes": 49677,
+      "sha256": "2f80fd2c6b786be0754d182aa940ac1e0bb78cf5279e77f882286c2f03052613"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-03.png",
+      "bytes": 110169,
+      "sha256": "715c710774a25f80bcaebbbec3d91d39a0baf20f7fca7d6dbe207ad784b6c839"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-04.png",
+      "bytes": 179578,
+      "sha256": "38af9b09831dbeac2508d835134153783d65493c9612895a1d79c3563777b649"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-05.png",
+      "bytes": 115693,
+      "sha256": "047844071adf05ac1fc723f212d5249ffbc44e14b4c5131965a08801082247e7"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-06.png",
+      "bytes": 198925,
+      "sha256": "f6d80c5a1f778e5854202d82c566aaa06d9d268580a47a482909fa1d53f47969"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-07.png",
+      "bytes": 101471,
+      "sha256": "d70bb69fba2a5bb993355022b65379bbb6884c38da155a8f55bda1894b344acc"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-08.png",
+      "bytes": 57406,
+      "sha256": "905c9bc31182046346693a5a5785709dcdca3d14e5faeb9edba14478386c0b86"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-09.png",
+      "bytes": 88162,
+      "sha256": "1c138f349a2fb0b7ffe660a2759998020b710609b9a1f4f82dfb9d5312cf6ea5"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-10.png",
+      "bytes": 102156,
+      "sha256": "9e6b3ac88c5e8c435aecb3ef5470a9a90cd30b47ffc1a00db296d3cf098115e9"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-11.png",
+      "bytes": 91082,
+      "sha256": "34c7204c7547a8f2f41de2e88926783e5b6937e6c738436aba2f6c20146154a2"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-12.png",
+      "bytes": 85643,
+      "sha256": "54771a1e1d3f2ec05d2dd1e0095896c0d841975351bb9e99347a59aabc680e9d"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-13.png",
+      "bytes": 90681,
+      "sha256": "43612a773e5693459df765722cda888ff252c03d42442b87e70e247f4f091017"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-14.png",
+      "bytes": 75781,
+      "sha256": "c110096291ee7da50965a9c4693c60c6801b8e55bd61067574f3424c2ac8765d"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-15.png",
+      "bytes": 108064,
+      "sha256": "bba19a74e2e6c603c74769f1b2e9febf46b1654bf2e0a4010caf0447f58e6411"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-16.png",
+      "bytes": 152862,
+      "sha256": "36fb083a25d4e807cea58578d7baf0471847108d64ca1be19ec709fd0259d61d"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-17.png",
+      "bytes": 56161,
+      "sha256": "328a1f5d068f31821ec2130f54be82e9ec001df459c5f56a19aa51bddcfb26b6"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-18.png",
+      "bytes": 98174,
+      "sha256": "5eb3de9c68efc0b31c3811899f4bb08af05d8386aa4ca574b3a2b362cd4ef239"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-19.png",
+      "bytes": 149770,
+      "sha256": "8489b992363b03e591c3091c9ac8d48fe1aa7d7bf12ab8a69fa1a6df647359e6"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-20.png",
+      "bytes": 86910,
+      "sha256": "3d49e5eb6fdfdb8499c3a9926b7d14bfb14a5bf97140cdadbc39d944285980bf"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-21.png",
+      "bytes": 117468,
+      "sha256": "6414c68604dae9ec7ba154ac595b04413b831ed37dfc9bedff964f0060f9b0fe"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-22.png",
+      "bytes": 94256,
+      "sha256": "0f297d3663d8e905907628928ded39d698acde72b75df27579a6d38e111fc473"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-ipad-SCR-23.png",
+      "bytes": 103965,
+      "sha256": "ced55e133000dfe9d5defce978d2311778cb888eea611c160c0a2677293c0ac7"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-01.png",
+      "bytes": 50963,
+      "sha256": "3bb4cdf0a2e203b0bd5f9b9d451d252443635d8ec3239542fa1378642dde0e84"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-02.png",
+      "bytes": 61333,
+      "sha256": "e4c3f4e16270e2a3417a02abb60c027c881a741f9d2d57e9dea76e8d4e6251ba"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-03.png",
+      "bytes": 125423,
+      "sha256": "f0e15379d608ea4b9b6cd536a4715c0fb85b5395c9950d609b682b3129604a3b"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-04.png",
+      "bytes": 161577,
+      "sha256": "ae3a37e37bf406f84f4b00b308ec00c8d808c945bcc4b1d4965c25386c834531"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-05.png",
+      "bytes": 206422,
+      "sha256": "a24763bb9e867e5adb06dc391b4030c51c574202c722b55b0c166d8ba5998cc9"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-06.png",
+      "bytes": 261442,
+      "sha256": "810da3673e2c8778bd1304efdfc561fb90e3b154538930060dbaf4492f48d730"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-07.png",
+      "bytes": 130027,
+      "sha256": "155f1db31c48596688fc204043b2a301426db845e460394466b2beb445acd275"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-08.png",
+      "bytes": 77529,
+      "sha256": "21aa1cc679a08ea2673d2e66aac55ee0d410487e5688bfeca86b2c0f204367a6"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-09.png",
+      "bytes": 104705,
+      "sha256": "a5a043a5c24dd551fded6a0e1fa30e2dabf6c7e26bad31f97dae0014a7891271"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-10.png",
+      "bytes": 118534,
+      "sha256": "5174bd6a11afb0f07065ed6124bd98e45dd9a0b1bd80e9adfca5418eb8916f66"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-11.png",
+      "bytes": 118366,
+      "sha256": "be54ef3140c8db8f1913c4787d298584902db9509ff231dd9013c1b36a8cea4c"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-12.png",
+      "bytes": 107558,
+      "sha256": "ccc2979462c3ca25dc48b2e427e58403f0061c04d15aded478f9962770bb8f09"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-13.png",
+      "bytes": 116701,
+      "sha256": "e30de610adc468329235c09d3c3b08dfafd93866927fc34b3bdb5ae33cf77db2"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-14.png",
+      "bytes": 98519,
+      "sha256": "773d8b7bc2566f5c5de90e4f335314253ef96cd14a241779cdf1bb15f9a343b0"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-15.png",
+      "bytes": 135325,
+      "sha256": "a365a71382e2386ed8b0a06682bff59fc089f6bba678d5215faf06902a284f7f"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-16.png",
+      "bytes": 175008,
+      "sha256": "ba0c5099a3afb5540a365d984723c16fd40a879bed6ddb4e5e084e270c4364dd"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-17.png",
+      "bytes": 74889,
+      "sha256": "d23f29a4eb92e5d15089aee563419f4061731165202b430fd621c9ef4cf85b02"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-18.png",
+      "bytes": 125970,
+      "sha256": "5ce6be906383b68c42f2e53cecb4e76a113a450fec3bc159dfa4fd10eee8255d"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-19.png",
+      "bytes": 188544,
+      "sha256": "444822e0b75ea0e97e242c82e85c30458d4acae585b14956fb6baf1a936f6496"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-20.png",
+      "bytes": 112585,
+      "sha256": "0d02af38ecaa8a7baeb8adb8598cb3f7b5a41e7d2456ee0c687b1f2441b775c8"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-21.png",
+      "bytes": 152687,
+      "sha256": "6644e1ddf562903018b20d1cc158c8acf667242d7450ad99dbba1bbb330ea9f2"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-22.png",
+      "bytes": 117249,
+      "sha256": "6ed039d1427d24c643f56fc39587d1ad1cb3306fa9f8e4f3f35cacbe05877e74"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-laptop-SCR-23.png",
+      "bytes": 129206,
+      "sha256": "044016a89d53624cc99ec8c30c5d60c0eeb58b7fcf6e9c7b0a7f306a9abbf8af"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-01.png",
+      "bytes": 30762,
+      "sha256": "8298d0044382a29508f51131043f94fabc416a1c8f6c66cd5db157dd385121a7"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-02.png",
+      "bytes": 39205,
+      "sha256": "d995cce24f2da786b79049d05fa7366758703f7920e7d15e2a5dbd395025e103"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-03.png",
+      "bytes": 80771,
+      "sha256": "c2a373f04d928bb4f53831417443dade896466cbe3aa185bfdb564b1c58bf6c2"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-04.png",
+      "bytes": 148316,
+      "sha256": "e7c55509c0abbbdc0e541441a8e6e95cda92a2fb783daae5b5ef16eef2ea66cd"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-05.png",
+      "bytes": 50445,
+      "sha256": "445ab098f10e48a9ae82a4d87dddf58f96f50e4b4c348f46076f84d0ccacc5fd"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-06.png",
+      "bytes": 81535,
+      "sha256": "5eb5d96093ce15b7214e825248f8763788ea174351a261de90faa4ea02892b49"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-07.png",
+      "bytes": 85720,
+      "sha256": "b9b64ea2e5ec6dba7910378e869c0925321083ddae47dbdf1465ea02555f55cb"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-08.png",
+      "bytes": 43392,
+      "sha256": "d32bdc652ba4154a18beeb83474d3c1b84dc5f08d6536144b4348c3bbd0ec07e"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-09.png",
+      "bytes": 65770,
+      "sha256": "3e0eefbd8304832347f0f5585ccc795b4f0091e8aa8c7477394af9eb7a2155ef"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-10.png",
+      "bytes": 78844,
+      "sha256": "baf809fd62107ba0b8086f8094613710688f07ac8ab095057db2436b9b522561"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-11.png",
+      "bytes": 74279,
+      "sha256": "b8ef5a1024fcfa40561d6877a3f6388f29a593ac817b5c9666f62435b619f42a"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-12.png",
+      "bytes": 70891,
+      "sha256": "f2080911fe2b93a278c84292bb0b9cee3a39534e6f09b0dd5fff4986c04eef40"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-13.png",
+      "bytes": 65105,
+      "sha256": "ebbe5f0fd34a698b800ee62990675000e368d0d5d35d290a915e63131798a89f"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-14.png",
+      "bytes": 56243,
+      "sha256": "cbc2bf6d9c5ed8b23b89731ce3306ccc3356fc71e7b007e5926e64ac2432c592"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-15.png",
+      "bytes": 88145,
+      "sha256": "df8452c01e8fe5862ea537bae9b40b89585d3295ccda9001f91cb4393b07234f"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-16.png",
+      "bytes": 131033,
+      "sha256": "fae914edbaa37b7b74f23314433b8bec96e949b5693872d4ec32d279d2847433"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-17.png",
+      "bytes": 39098,
+      "sha256": "844b84cdc480d5e05f4dc7bd82b69641fe0dc6917ad3e6720e9d9902f80a8349"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-18.png",
+      "bytes": 90405,
+      "sha256": "8682fc5186c80d7431a91a043d1ea00909270dd5c5335310ccac1893093c7c74"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-19.png",
+      "bytes": 124143,
+      "sha256": "7eab67efbd6b13642031bab2bfb4242488fe8da6842fe2677245e6876f7f25ac"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-20.png",
+      "bytes": 62331,
+      "sha256": "07a6f8e4de092daf1e1884bacefda0e00733ca065e5183e74180aae4cb33f46e"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-21.png",
+      "bytes": 107614,
+      "sha256": "df2f152085c71e4befb08048358fbf914fdded7eb5f74292e93fa6a7edca41ac"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-22.png",
+      "bytes": 78492,
+      "sha256": "abcc73409564e56abb51de9b880adc1fbb44f676858caf783966e6a0be4a0719"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/final-phone-SCR-23.png",
+      "bytes": 79600,
+      "sha256": "6ef2f1cf58ff978f2e69d394cc7d4bc83d85c68f883b61661f93085d7c0e83c8"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/interaction-results.json",
+      "bytes": 429,
+      "sha256": "1faf8be34f81c1fabfc56fb9c02287ed2cd46e69c90f066bcc985c68141dbb3a"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/ipad-source.png",
+      "bytes": 348504,
+      "sha256": "3fee003ed2c3de24e4b2db5c3f95fe42ed74d44e32514e333b5a1671007836a5"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/laptop-source.png",
+      "bytes": 593818,
+      "sha256": "24efccf7c40a96b10a85866504b602fd7c705d7e86d30a002ac078a1b7fc6769"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/phone-source.png",
+      "bytes": 210804,
+      "sha256": "7454f15324773c7a3477267cfa2862b85ced67bd36afb8c8aabebabe2ceb5685"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/responsive-edge-widths.json",
+      "bytes": 204,
+      "sha256": "87a8fbcd77daffc05dd504c836eeba0e35d78dbb8bb452f4fc8eb9d0f52b0917"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round1-phone.png",
+      "bytes": 42048,
+      "sha256": "8638137632614839c77f28d75fcaae79a951d79713225884367a1d4a28beb746"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-comparison-ipad.png",
+      "bytes": 1250843,
+      "sha256": "77b49a0f0759afa9fdd32cf4ac1a86641665040386e7df6b745fd7d77bb80425"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-comparison-laptop.png",
+      "bytes": 1178797,
+      "sha256": "b97e5dac302f98689419f24461d30396ac84a4bcaada52dfc5a61d0540873330"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-comparison-phone.png",
+      "bytes": 673304,
+      "sha256": "4baa8dda2632b8b34183bac25d4ca0fb759b72dfdcfdcfb904fc37cd0cc1907c"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-ipad.json",
+      "bytes": 212,
+      "sha256": "52db34d29e303ad754237800747c03e65f97b3f5ceb45a1fe5cad4a2b30379e8"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-ipad.png",
+      "bytes": 101489,
+      "sha256": "5750a1b63afd7e9999b6ca77334b3e473e5ab41a2d8ff979ba55578f9a307670"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-laptop.json",
+      "bytes": 196,
+      "sha256": "f458a074fb43b8363f63646363b6fea61db52011de7178baf170c4767be01e40"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-laptop.png",
+      "bytes": 181694,
+      "sha256": "359e99d712ad346576de6fd7d74285a980cef051472181fe2089cb88e91692b8"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-metrics.json",
+      "bytes": 2663,
+      "sha256": "c7022ba01c87ec9524aa0e2a31825f11c17f82d7b8eec33d163eee37f77010e0"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-phone.json",
+      "bytes": 195,
+      "sha256": "858e891bcf52c55835ac691e2d538d82e80d22f2b2ba15cd0601b2ce514412e2"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round2-phone.png",
+      "bytes": 54088,
+      "sha256": "5217ad6da2a2a6f63f04a942baba907848ceb78e60df35c5dd0dbe0aa6c88ebd"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-comparison-ipad.png",
+      "bytes": 1274985,
+      "sha256": "52e0362856eb22769dd98239cf96b302f8b80590d29588760447054d6702651f"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-comparison-laptop.png",
+      "bytes": 1191976,
+      "sha256": "4cfe500b10c8a3d7169a2746c198745a54a4975fb493d1d68999f17e74f30330"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-comparison-phone.png",
+      "bytes": 684798,
+      "sha256": "2c0a7cf459092431377368ef2079df29ffee26b533a56d6f162ac6c6ae2ad626"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-ipad.json",
+      "bytes": 75,
+      "sha256": "822b5b4d61775df7476c7500380108d8eb2172d3dc7f84c077bd7122459532d7"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-ipad.png",
+      "bytes": 83126,
+      "sha256": "a014114d2c5d7fba67dea4968b7f7c705dbe0ef0e8f99b3ba306eef3f0cda17f"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-laptop.json",
+      "bytes": 77,
+      "sha256": "0414bfc53c4ce07292dee26b02783a1d83c8f8a34791996c66274d379bb403a8"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-laptop.png",
+      "bytes": 141140,
+      "sha256": "c33fbef707f7523059f601221b0b0c539f6510b9f6a87f89da621702f206fbd2"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-metrics.json",
+      "bytes": 567,
+      "sha256": "72cba3c14964c3438fcc5483c62a102e8520e397d33bb935b60659bb2c82f267"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-phone-full.png",
+      "bytes": 55691,
+      "sha256": "3113a8c7fad6089de2675f5f7644728c1fefc23fcfb0f48d3446555804b888e2"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round3-phone.png",
+      "bytes": 44758,
+      "sha256": "fa3a12e3467087741cc0fbff3ccd4eb1bc09c4a20a9f49e9e0911e664e1b6eb1"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round4-comparison-ipad.png",
+      "bytes": 1358872,
+      "sha256": "3e5070d442f752e8f92e53d4da76af0ad1d25a6712b41a6adcf7e7078ebe8f90"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round4-comparison-laptop.png",
+      "bytes": 1252396,
+      "sha256": "c1dba261975eaa443a5e01591a52f4385fb9a4a1d63a824928ade9099d6aa10a"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round4-comparison-phone.png",
+      "bytes": 685071,
+      "sha256": "78e632d6f8e1d1ceb4870c49d70dd15e6d2c70442734cad36576ef5a988037d6"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round4-ipad.png",
+      "bytes": 95050,
+      "sha256": "af3929bbda378d7468cd441066d65d6bd3bf3e96a99cb53ec6b29b0ab3ff1415"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round4-laptop.png",
+      "bytes": 152631,
+      "sha256": "1f8ec4d9dac4baab0f7e9f27c833f9082165f32669946fe76c7d944084ecd68a"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round4-metrics.json",
+      "bytes": 804,
+      "sha256": "8a1fd909e760c0a1ab0c1078245aa6a8753dd6d89a22fd35ae1002ef29264cfb"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/round4-phone.png",
+      "bytes": 44770,
+      "sha256": "690244def8b04468b6b6a7d839c39ed8eeacafc8d97bc57b8d8abe590b0adc06"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/routes-ipad-a.json",
+      "bytes": 924,
+      "sha256": "2a5ce51381e4f3f5e8fb150ec8b3d41b39ddffd4591d72274b491b39d8d90297"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/routes-ipad-b.json",
+      "bytes": 923,
+      "sha256": "bbb53639358cd6d7db54f76f1c6cefb720e35d4c8f61496638d7ba95ed06bff0"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/routes-ipad-c.json",
+      "bytes": 808,
+      "sha256": "1ca8a3d163d41dde915251c103bc6b52f81051389afd33457fd92b5cdc08372d"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/routes-laptop-a.json",
+      "bytes": 957,
+      "sha256": "06d91b51c31c6a0bb389ff87cf3474bbd8e2f697ec90f9cbe518ef536c3773cd"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/routes-laptop-b.json",
+      "bytes": 955,
+      "sha256": "a0a7c616a33c8000372d3e4c79b0f1bf99a8b85216d734de04e73fdcb52cf2fe"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/routes-laptop-c.json",
+      "bytes": 836,
+      "sha256": "81bb39c9fb8c7b45552eb56d0bf74d46f80cb936f0411f8ce97705d7fa81f6b5"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/routes-phone-a.json",
+      "bytes": 931,
+      "sha256": "4788af202ef89d60fc9457c59e8d6a11ce38c7ae1391f06aae2e420ff129ec25"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/routes-phone-b.json",
+      "bytes": 931,
+      "sha256": "1e4746ef5fdaa95d4cab05f2e949e0b1d2bfffea12362c30db9e7a67e740d4bb"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/routes-phone-c.json",
+      "bytes": 815,
+      "sha256": "ee20f6897347a614b69ca1266e2a67de7cf66b0d835a65b4fd091d80304cd0b8"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-document-fixed.jpg",
+      "bytes": 87614,
+      "sha256": "9bd8e9f7da766c36cb6f47a18e2f2ac3e4dd52ade1ed80a98308e92c04964284"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-document-overflow.jpg",
+      "bytes": 87628,
+      "sha256": "51e02e124b3c36859bd85cb383a0e056ad4ccb219bc53ceabd79abd6a68e288a"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-final-ipad.jpg",
+      "bytes": 115693,
+      "sha256": "047844071adf05ac1fc723f212d5249ffbc44e14b4c5131965a08801082247e7"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-final-laptop.jpg",
+      "bytes": 206422,
+      "sha256": "a24763bb9e867e5adb06dc391b4030c51c574202c722b55b0c166d8ba5998cc9"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-final-phone.jpg",
+      "bytes": 50445,
+      "sha256": "445ab098f10e48a9ae82a4d87dddf58f96f50e4b4c348f46076f84d0ccacc5fd"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-final-runtime.json",
+      "bytes": 908,
+      "sha256": "cb4c9621e8ccd91382b66a73f242b0b9c3a08aaf68a460b366f18fff5df5ba77"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-manual-balance.jpg",
+      "bytes": 137935,
+      "sha256": "b1f5013ca2429c50a6daf76e84b20e632670212bcc88d099202541cffdbefdd5"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-nominal-reconcile.jpg",
+      "bytes": 78267,
+      "sha256": "7073eaaf371a4978492b4877c02cc0d01913724c916f0cddb74991741a227b9e"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-route-smoke.json",
+      "bytes": 240985,
+      "sha256": "5d7df6d9164bb2fc7b3197101a526de8c718fe8d8884b0e5c3715b4faeb9330b"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-01-laptop.jpg",
+      "bytes": 50963,
+      "sha256": "3bb4cdf0a2e203b0bd5f9b9d451d252443635d8ec3239542fa1378642dde0e84"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-02-laptop.jpg",
+      "bytes": 61333,
+      "sha256": "e4c3f4e16270e2a3417a02abb60c027c881a741f9d2d57e9dea76e8d4e6251ba"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-03-laptop.jpg",
+      "bytes": 125423,
+      "sha256": "f0e15379d608ea4b9b6cd536a4715c0fb85b5395c9950d609b682b3129604a3b"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-04-laptop.jpg",
+      "bytes": 161577,
+      "sha256": "ae3a37e37bf406f84f4b00b308ec00c8d808c945bcc4b1d4965c25386c834531"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-05-laptop.jpg",
+      "bytes": 206422,
+      "sha256": "a24763bb9e867e5adb06dc391b4030c51c574202c722b55b0c166d8ba5998cc9"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-06-laptop.jpg",
+      "bytes": 261442,
+      "sha256": "810da3673e2c8778bd1304efdfc561fb90e3b154538930060dbaf4492f48d730"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-07-laptop.jpg",
+      "bytes": 130027,
+      "sha256": "155f1db31c48596688fc204043b2a301426db845e460394466b2beb445acd275"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-08-laptop.jpg",
+      "bytes": 77529,
+      "sha256": "21aa1cc679a08ea2673d2e66aac55ee0d410487e5688bfeca86b2c0f204367a6"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-09-laptop.jpg",
+      "bytes": 104705,
+      "sha256": "a5a043a5c24dd551fded6a0e1fa30e2dabf6c7e26bad31f97dae0014a7891271"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-10-laptop.jpg",
+      "bytes": 118534,
+      "sha256": "5174bd6a11afb0f07065ed6124bd98e45dd9a0b1bd80e9adfca5418eb8916f66"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-11-laptop.jpg",
+      "bytes": 118366,
+      "sha256": "be54ef3140c8db8f1913c4787d298584902db9509ff231dd9013c1b36a8cea4c"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-12-laptop.jpg",
+      "bytes": 107558,
+      "sha256": "ccc2979462c3ca25dc48b2e427e58403f0061c04d15aded478f9962770bb8f09"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-13-laptop.jpg",
+      "bytes": 116701,
+      "sha256": "e30de610adc468329235c09d3c3b08dfafd93866927fc34b3bdb5ae33cf77db2"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-14-laptop.jpg",
+      "bytes": 98519,
+      "sha256": "773d8b7bc2566f5c5de90e4f335314253ef96cd14a241779cdf1bb15f9a343b0"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-15-laptop.jpg",
+      "bytes": 135325,
+      "sha256": "a365a71382e2386ed8b0a06682bff59fc089f6bba678d5215faf06902a284f7f"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-16-laptop.jpg",
+      "bytes": 175008,
+      "sha256": "ba0c5099a3afb5540a365d984723c16fd40a879bed6ddb4e5e084e270c4364dd"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-17-laptop.jpg",
+      "bytes": 74889,
+      "sha256": "d23f29a4eb92e5d15089aee563419f4061731165202b430fd621c9ef4cf85b02"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-18-laptop.jpg",
+      "bytes": 125970,
+      "sha256": "5ce6be906383b68c42f2e53cecb4e76a113a450fec3bc159dfa4fd10eee8255d"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-19-laptop.jpg",
+      "bytes": 188544,
+      "sha256": "444822e0b75ea0e97e242c82e85c30458d4acae585b14956fb6baf1a936f6496"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-20-laptop.jpg",
+      "bytes": 112585,
+      "sha256": "0d02af38ecaa8a7baeb8adb8598cb3f7b5a41e7d2456ee0c687b1f2441b775c8"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-21-laptop.jpg",
+      "bytes": 102926,
+      "sha256": "3affe5ad24f0e0efffbd7ee7e819ced43f15ce2abb0a419a5fa04eb8961f21f4"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-22-laptop.jpg",
+      "bytes": 117249,
+      "sha256": "6ed039d1427d24c643f56fc39587d1ad1cb3306fa9f8e4f3f35cacbe05877e74"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-SCR-23-laptop.jpg",
+      "bytes": 129206,
+      "sha256": "044016a89d53624cc99ec8c30c5d60c0eeb58b7fcf6e9c7b0a7f306a9abbf8af"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-silver-restored.jpg",
+      "bytes": 82602,
+      "sha256": "82e2261626a42c2cafcb9696dafc5607e8cee0b6cf993c3ca726522ea706661c"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-today-filter.jpg",
+      "bytes": 45920,
+      "sha256": "c22fce61df8b708a713f6c100af9e3860f829599877571aab030a1c7a9575f7d"
+    },
+    {
+      "path": "design/emerald-reference/public/evidence/tester-undo-overlay.jpg",
+      "bytes": 74688,
+      "sha256": "046a8519e9347c18d7ea2043338331580a8937d2f2535431b34b5b086ff908ba"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/accepted-reference.png",
+      "bytes": 1865231,
+      "sha256": "c2ad70d779b42b927db7039aba2d975a51c4e6bb8b1e1bdefb4e10233599634b"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/BBDM-Emerald-Design-Handoff.pdf",
+      "bytes": 417075,
+      "sha256": "839d4f196f641629669ad479c3696d3e8f00dc96cad337c69d078a0e0562c0ac"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/BBDM-Emerald-Responsive-Screen-Atlas.pdf",
+      "bytes": 41291567,
+      "sha256": "381b1c3d4e9d294e0d3cbc31df6ded902c11fcbb742a2ac489d86187fe1c5a96"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/CONTACTS-REVISION.md",
+      "bytes": 1986,
+      "sha256": "6136fbce62c1a6a70ea6a477629060e366bfd2be0938ba1187d801746f1ba501"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/css-rule-index.json",
+      "bytes": 342087,
+      "sha256": "acf5b0d8afb201ea4a250411109943e84dd87f16f18e88fd99ad0ea90f375eb8"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/design-tokens.json",
+      "bytes": 1608,
+      "sha256": "3bd325805a286086c4dcc00ae462f679e83c99a82da2b56473fb4f7067fb7ad1"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/field-action-index.csv",
+      "bytes": 53713,
+      "sha256": "0b88fe9bbb0a8c7bafc3534db46d81d145d91b20e5b0c53db4921e6df3225130"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/fonts/inter-latin-400-normal.woff2",
+      "bytes": 23664,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/fonts/inter-latin-600-normal.woff2",
+      "bytes": 24452,
+      "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/fonts/inter-latin-700-normal.woff2",
+      "bytes": 24356,
+      "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icon-catalog.json",
+      "bytes": 25219,
+      "sha256": "f81c8ec2e03e187feebe2d79a3bbdfa3ba18bf2c542e94cb281720615d1e45de"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/ArrowClockwise.svg",
+      "bytes": 344,
+      "sha256": "5aa28b1761a4a8cb34384b40d08ae4543783419e1bd5dbfa8731d6ba532346f5"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/ArrowDown.svg",
+      "bytes": 287,
+      "sha256": "0374f6ff6c9d2e4bf1a088d68f35a01cd03e8df2e6041416a5a7af41df9845cf"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/ArrowLeft.svg",
+      "bytes": 296,
+      "sha256": "ec7b740019865e2ab4931a601c4d7822aee086d4b329b39ca0a70250c7667d5a"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/ArrowRight.svg",
+      "bytes": 293,
+      "sha256": "9be070bc942996e22fb916803a13f47093c350e8722d4dc38930e7885aa3f7f0"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/ArrowUp.svg",
+      "bytes": 305,
+      "sha256": "a7916b1b40d440ddfa844ef8dfc8ea293a59a284830ceb0f6e9a5037db915caa"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Buildings.svg",
+      "bytes": 503,
+      "sha256": "26c40aabd2a0c572cd5cba19062bc3a46a92395a58f5c3c9a691ede985ca234f"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/CalendarBlank.svg",
+      "bytes": 375,
+      "sha256": "b7a872a5f979bb1472ff4a77987b011a746222e5e9f7ec21b6cd3a5f3f69c5e0"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/CaretDown.svg",
+      "bytes": 262,
+      "sha256": "faba51960319d6a7e86cb0e0602a536f8f069a6e2961ba56eabb846a93ce413e"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/CaretRight.svg",
+      "bytes": 267,
+      "sha256": "7860de67ac990669191e550f4771e50911633656918164072909c376ce9c2311"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Check.svg",
+      "bytes": 263,
+      "sha256": "ae5d6590938a4ce9f4ce628b3ea2308ca76461ac7bb7a028ca7ba85851b5068c"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/CheckCircle.svg",
+      "bytes": 387,
+      "sha256": "502229264cc720f1c95f9c20638413e1b27f34290852833a558507aec88087c1"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Clock.svg",
+      "bytes": 335,
+      "sha256": "1f01dfee5d92612d96fb94d27fda85c8f16e8cae2ad1cf39f50a3302e9b58ac2"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/CurrencyInr.svg",
+      "bytes": 471,
+      "sha256": "7f1489a4dfe8a33acf7b7f56dcb2bbba1f4e07b71f9527d5f9929cf7c65b7f9c"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/DotsThree.svg",
+      "bytes": 285,
+      "sha256": "9e97e87364d618ac09e2913a34823ff2896f16291e17abd48b1888747000ca19"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/DownloadSimple.svg",
+      "bytes": 365,
+      "sha256": "9a795d1e497441942266f6334d63dece280d342a0299cd3593ca568abce9db91"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Envelope.svg",
+      "bytes": 384,
+      "sha256": "7fbb42ea8f6ee6c3b6df8673c8cda7bc7495cca2573f571ff88d5cabfd9cb8c4"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Eye.svg",
+      "bytes": 749,
+      "sha256": "3570c0635f5a186eb2d6e42d5b248234fa7b2bc380cdddb3a7c5288e0869ef6f"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/FileText.svg",
+      "bytes": 464,
+      "sha256": "ee8c00b72dc71d11bf0e3903a0b35cfcc8f6c67134f124337e3142b3437a701a"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Funnel.svg",
+      "bytes": 433,
+      "sha256": "0ea59fc8c6b22a01f1b7a97e4b6a4c2c69ee2bbc3303cda28909f6a54faeb3e5"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Hourglass.svg",
+      "bytes": 469,
+      "sha256": "5db505963ac1e490d641048eeb833d16a3d6afc7dc36575cfa54e766ff4bc338"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/House.svg",
+      "bytes": 404,
+      "sha256": "6b36fbed73bdf997c884dbcadcb0362aa7f200c93574bcc8136bf50d2f869aae"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Info.svg",
+      "bytes": 396,
+      "sha256": "55be95673b079f6f9075dbd0c85ad05d953f5a8104eedc77afaa361d3d0cbf20"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Key.svg",
+      "bytes": 688,
+      "sha256": "671a8fcfc73dfbc63d1aaecef5c13212a3e48f36d05c25235aa633cb099fb6ad"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/List.svg",
+      "bytes": 301,
+      "sha256": "ccb3ee8d02ca1f49bb4ce3337c2a10f0a0928e9dc16145159a662cf074a9aac0"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/LockKey.svg",
+      "bytes": 441,
+      "sha256": "fa21ddd527841cc2931c06e06cdcc12f1a1939ee505593291c7871b80a2625a2"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/MagnifyingGlass.svg",
+      "bytes": 291,
+      "sha256": "d99065b2c6659587ab548e7ef2ffb491ee08a906a0f101d5cb84f84c57528682"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Package.svg",
+      "bytes": 534,
+      "sha256": "32bca222423c7b160977793b80576825a1992d0982dffe3eb2dc2e22c4dca221"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/PencilSimple.svg",
+      "bytes": 396,
+      "sha256": "2bb22c885ea86a3c6cc378fddd7fc0e6db90088c017c52d69b7c9ccaabab4629"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Plus.svg",
+      "bytes": 260,
+      "sha256": "c79ad13cc4e823a1bf7bd4b78fffa2447d1d34d8825b97c9b9425ab1eb8d41de"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Receipt.svg",
+      "bytes": 585,
+      "sha256": "8e338dabb7f332765a48c4d402d7aa8b8d31f461c3a29bc10d5eecf3d1e2c10b"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Scales.svg",
+      "bytes": 709,
+      "sha256": "edcb8cd202ef55e6b37137f31d825165596a46ef8502c65c5c21084008bbb965"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/SignOut.svg",
+      "bytes": 394,
+      "sha256": "bc76a2f8700b758a1c300adfedc4b1c7d9f7ff475237f8a214589971cee427c5"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Stack.svg",
+      "bytes": 531,
+      "sha256": "f8ef26011dfe02bfc0ee27a0c4175d3fc8f55bf0eda1c6347beb3f86eabdda59"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Trash.svg",
+      "bytes": 439,
+      "sha256": "75e1468fab7f1f4f2ffab763a34c88c9e0a353947eb5e71d465e2d0ffa45a2d0"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/TrendUp.svg",
+      "bytes": 340,
+      "sha256": "f214fb0ff771e19c24c57568022e3350e1e60b550a4d7042247b6d3a6d5acc01"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Truck.svg",
+      "bytes": 596,
+      "sha256": "772bef9066071f8afc6953100bcbca9efb3aa8b248657427402065feae14d7e6"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/UploadSimple.svg",
+      "bytes": 372,
+      "sha256": "072ad7a9cbc6d289b01e986067ded74ba8ac2f33c03620e5daf6fc9277a5ca17"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/Users.svg",
+      "bytes": 554,
+      "sha256": "3b82120020790b3c76b126e87283dd329d189d8619c639625c2ed90a180b55c8"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/WarningCircle.svg",
+      "bytes": 342,
+      "sha256": "0d1c939f83e6019cd8162f7f70f6f089cde3fa2d7b3cf8d5523109517cbbe2bd"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons/X.svg",
+      "bytes": 332,
+      "sha256": "38cf0634ee420d4e7559b45b9ef34ea1704e65891959c99f9b5c73d55c9f1dcd"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/icons.html",
+      "bytes": 24298,
+      "sha256": "8310c9838157b6890686842932edfbca04e35efec07a7fba843c4d0e623a95c5"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/index.html",
+      "bytes": 804818,
+      "sha256": "30ea6f1726f322c48c5f158fca2a6ce2e6b2dc8fe6113178c1fb867d07dc8e2d"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/inter-LICENSE.txt",
+      "bytes": 4477,
+      "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/LATEST-DECISIONS.md",
+      "bytes": 3093,
+      "sha256": "e4b35f8d9711cb81ebfb2de41e699ca7ac4282e064a24f3448457c54f1d9a84a"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/MANIFEST.json",
+      "bytes": 1945,
+      "sha256": "561f018dfee947d8c89868a23a2a97731b86928effb8aab00db82f8c9ec16f6b"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-cover-proof.png",
+      "bytes": 143305,
+      "sha256": "57a80675178fab040b97d57d048494f60a7aaa4f4b7a153a6c41e771d9b75675"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-proof-1.png",
+      "bytes": 140588,
+      "sha256": "f0384c5f11667119142ac9e8c0648941b06e2c0611a8bd5819c90e4e25ecd57b"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-proof-21.png",
+      "bytes": 101032,
+      "sha256": "378edd7083e87a86ceeed299a68aeab96fe608a4df2fb0ac83b26ca1c9325a7e"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-proof-3.png",
+      "bytes": 89692,
+      "sha256": "8f954a580278bee024dbb1918ec41c813fe919c5e33a4a8e671e6aaf7b0fd2a5"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-proof-76.png",
+      "bytes": 88815,
+      "sha256": "204bb92e95610a2c71a7b2154a746050156322068f9ebe970d1fde93cde220ea"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-1.jpg",
+      "bytes": 330083,
+      "sha256": "b2dd7a614c111b78be9b2cfca8b62da8bd5df5a7d3ddb29f3dd39eef8e4ba6c8"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-2.jpg",
+      "bytes": 347812,
+      "sha256": "111e6408ffc5f91d863cda35985a82c0e2ccd595201d423e09750b83621863d8"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-3.jpg",
+      "bytes": 343605,
+      "sha256": "ada1d1b039733090f497feb83f9ee8fb51f9a2db7d2fb527a8aee6bda578a81b"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-4.jpg",
+      "bytes": 339576,
+      "sha256": "d108ccac79bf746504792476c6b4ec9046b1e4db1e0e065428339cbf0da60bbc"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-5.jpg",
+      "bytes": 373016,
+      "sha256": "a27c2b582941380e9382ae57e2174e5e6462a4e5eaf3e67c8880fb23ac248634"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-6.jpg",
+      "bytes": 377734,
+      "sha256": "d33f3621248c0aa5374fe5ff25a75fb5553e4faa53ea35ea69a8ce941db2ab10"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-7.jpg",
+      "bytes": 374085,
+      "sha256": "6431fb4183503fd7f883d1a48dc90e1b4c84741c0e668884e53fdaf5a59a1cbe"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Design-Handoff-contact-8.jpg",
+      "bytes": 170805,
+      "sha256": "6aca2526ef772fa3bc0612c2f5ffba1d25863b558090f4915dcb6fde53e51ec8"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Responsive-Screen-Atlas-contact-1.jpg",
+      "bytes": 189046,
+      "sha256": "26073ad873553d59b40befc88a7ee55e952053921a59caeab605bf231404ccb6"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/BBDM-Emerald-Responsive-Screen-Atlas-contact-2.jpg",
+      "bytes": 50994,
+      "sha256": "f3aa9da7d720f338bdcaf6b8a5d3c9a2c532640950fd001a9fb6e8c32ff6455b"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/pdf-qa/render-report.json",
+      "bytes": 623,
+      "sha256": "244c5c85f3471733ca60a35440b17b276bbb9d2730282dc208555ebfd058a205"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/react-LICENSE.txt",
+      "bytes": 1071,
+      "sha256": "6918b72504641180600cbbd4a86b0dfa9dfccf788775694325b71b9a029f6eb4"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/screen-contracts.json",
+      "bytes": 710787,
+      "sha256": "0a9030a4a48be860a70bac88485444d689380a0cb6c9e6c129b3ab54771c0665"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/screen-qa/phone-contact-1.jpg",
+      "bytes": 202470,
+      "sha256": "bf87fb32d99e176bbd53fcdfe332f3af6303265e8df825062fd72b66c94bd5a6"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/screen-qa/phone-contact-17.jpg",
+      "bytes": 186418,
+      "sha256": "12a271fb1c57700de1765b7ddbd9658a0e6b6f5968b490544026f27fa52fd624"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/screen-qa/phone-contact-9.jpg",
+      "bytes": 208065,
+      "sha256": "c21b81bb6dc2db9a9961e4921b5c51521f0bb5c5df361b91747cf9e5d838aba1"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/App.jsx",
+      "bytes": 7056,
+      "sha256": "7edfa0d48543ee80ed7243835aa5e92c09b48049c8fa224c29631f8177b4474c"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/contact-phone.js",
+      "bytes": 165,
+      "sha256": "4bf83a1b078071582a9a1dbbf618b442d6c87c78972c3d442786b3358fc502ec"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/contacts.css",
+      "bytes": 2098,
+      "sha256": "26854103e2e6b1536312df44f064c3a9d564bb0c75ac852adf0ae9234d532eb0"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/Contacts.jsx",
+      "bytes": 6164,
+      "sha256": "dadf0355eb4381384a394176ccd0f40631f0c9fa49f4585ebf6a350801f8d6c0"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/FulfilmentScreens.jsx",
+      "bytes": 30806,
+      "sha256": "c38f4300319a56a1f8f37d4b37b23833436c23008fdfc24ac05f01b957ca1b91"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/ledger-data.js",
+      "bytes": 4679,
+      "sha256": "c99ddbecfb11f888f4a71a516d879fbb2134ef2d21a2a52c16a1be845f611d2e"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/ledger.css",
+      "bytes": 13726,
+      "sha256": "62bb62f91467cf6766cac4cf1c0d152671941a6049904d47dfb596e56a6cd396"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/Ledger.jsx",
+      "bytes": 10997,
+      "sha256": "6ca1bd498aa49944d11d06a7e75211e5e3f2362319e7fe20ae2a272d0836f758"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/main.jsx",
+      "bytes": 187,
+      "sha256": "0fa9fe59fe7a71c0ac8bea91d77924251ef2fe579e346e067b8a3c75d6d17261"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/primary.css",
+      "bytes": 11178,
+      "sha256": "fdf4b3984f391dcb9ecb44c81c59194d6777ff306210809c5b9c917f9f55b050"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/PrimaryScreens.jsx",
+      "bytes": 20139,
+      "sha256": "e8e2038272e43d4c6f3a77780b7a470b2c57dabf250bca65898f55948bb6d91c"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/styles.css",
+      "bytes": 20115,
+      "sha256": "eade38f0eb6e002af8c272434496bd53d9bb8467e1a70a8280cc51a4dc1c7212"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/SupportScreens.jsx",
+      "bytes": 11631,
+      "sha256": "4626cce692b659fa01a89d3b0f1c591083bf4859902de68882d425b037872f42"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/TradeForms.jsx",
+      "bytes": 24882,
+      "sha256": "aef239f9e4f9fe3679161f7a5c33ab67fe94e75d9510d5615050b5878e7cb4ab"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/source/ui.jsx",
+      "bytes": 5101,
+      "sha256": "43f66f1c1ca7ee7cb45f5e4693f091b238cd38d088c0f2d28d6a89ed0bb1aae9"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/START-HERE.md",
+      "bytes": 2173,
+      "sha256": "8186165f80b0958c8178c97365f0e8c9bbe5864a81fbe1897469062522367f6b"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/index.html",
+      "bytes": 1486,
+      "sha256": "159708f36ceddb9983d92b6c3e62810502728cbf6c835015bd3b993e780ae1d5"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-01.svg",
+      "bytes": 3739,
+      "sha256": "2ad8ac218ac22f94f946fcab44e50b19ff04d9e903f1e6504a6de4b4922b5c52"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-02.svg",
+      "bytes": 3775,
+      "sha256": "f2a7dc14452fa249541818abeabe73ba73a7e591a9307fb7f493ad49a7e95638"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-03.svg",
+      "bytes": 3743,
+      "sha256": "11fb3e43262290d32895f8c84865ac1cf28148160c01bce8ce147a948f56ac29"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-04.svg",
+      "bytes": 3731,
+      "sha256": "d58e3e40b6e057d24ab20ddc6faadef00bcbe842374342ec53dac5c1cd35abf6"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-05.svg",
+      "bytes": 4128,
+      "sha256": "7d39e836dd7fce0c5ee49ae8767ef66275a37e46ef99a803d7a80927db6fe7e1"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-06.svg",
+      "bytes": 4136,
+      "sha256": "c65932f7eabeaa8509b1cb5e5be276338e1434b97c896abdb1c9c6a3ef0b632f"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-07.svg",
+      "bytes": 3739,
+      "sha256": "5a140dd4f67da1615a71a61b4535b3fec7679d5077b31edf4e92f33b72693ad6"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-08.svg",
+      "bytes": 3783,
+      "sha256": "7f6377257da4e91ee510c56233f91fd8f2195bf8a1a71d2de93e0a7212df5168"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-09.svg",
+      "bytes": 3799,
+      "sha256": "93538b9581936397379b160ea2f6fa5713ccc4a5dd12b72f9643c521f2a7264b"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-10.svg",
+      "bytes": 3783,
+      "sha256": "29c16b3f7fb853bb26fc09caff2106a4e8a3e80e03d2aaebff41ebffc33842cf"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-11.svg",
+      "bytes": 3767,
+      "sha256": "f3eb3c55c853ebe7a98edb7c78d6042cc8e4b290dabf0b6c55e3d30d43e55984"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-12.svg",
+      "bytes": 3787,
+      "sha256": "0bca27e7e06c708d2199d76594935aa86af3a2a6bffae7f478b95ba45968ca4a"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-13.svg",
+      "bytes": 3823,
+      "sha256": "d67dacabf087264e58768c61affe1ef0ee5c3821af655f16343b2d3e5e434f1e"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-14.svg",
+      "bytes": 3779,
+      "sha256": "d5c49ca49af199779973695ef78d86303670782f75361d6aa7314bd8911e00ab"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-15.svg",
+      "bytes": 3799,
+      "sha256": "66c0854f6afd981ce3b7225903631f100a63a69a3e68e5b9358af1421f6e4da2"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-16.svg",
+      "bytes": 3783,
+      "sha256": "cb5fd5f61f0ba8d59fd922b0f2bff21f731d4c99f1c70cac7ab464cc2e989c8c"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-17.svg",
+      "bytes": 3799,
+      "sha256": "eb7101d696ce4d3073be7679ba6783b2cdc2a4e4dc1895cd07b2142804706b81"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-18.svg",
+      "bytes": 3771,
+      "sha256": "74316b1bc4552f56dce74532ad00eb3a28d1382c16e1b904603b23f069e79f67"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-19.svg",
+      "bytes": 3839,
+      "sha256": "88c407d719cf44c1df96cd30eeda5f578bfeabd92e0dcd330a15187e0b9c98cf"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-20.svg",
+      "bytes": 3791,
+      "sha256": "ec31f7ffa7ab55038689c2816a62a65fed72f1ef8b17fab52bcf7cac29db9d64"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-21.svg",
+      "bytes": 3743,
+      "sha256": "d312c17764e33da3d76d4f66dd027c824036102f93d07d335829ed930c6ff05f"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-22.svg",
+      "bytes": 3775,
+      "sha256": "c33fa58170430b412d9276f5381f8dd358d10ec72b3759fa2ea8627dd881ee67"
+    },
+    {
+      "path": "design/emerald-reference/public/handoff/wireframes/SCR-23.svg",
+      "bytes": 3743,
+      "sha256": "f2b77ba24a076a5b232eb7181c60c338c10e48def95608ee8421ee4e1100cd62"
+    },
+    {
+      "path": "design/emerald-reference/public/reference/accepted.png",
+      "bytes": 1865231,
+      "sha256": "c2ad70d779b42b927db7039aba2d975a51c4e6bb8b1e1bdefb4e10233599634b"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/company-phone-verification.md",
+      "bytes": 719,
+      "sha256": "06e026ecfda4a3347820a64302ca7a9c26cc48b1b22cabdf12bebecc1242c0d4"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/design-qa.md",
+      "bytes": 995,
+      "sha256": "25f3a9c0d9a6feb9ac0bfbbe4805a233d0678f49b268c04728bb8319bf575183"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/final-screenshot-manifest.json",
+      "bytes": 21536,
+      "sha256": "a9982476cfbe6a691bd9de998a0caa368ecad5bb60acab0c9ca3e10d4e4593b7"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/final-verification.txt",
+      "bytes": 464,
+      "sha256": "f3af9b1beeabeccce45d3115efb0dfb7a9c12e841ee677bcddd53727a0f2aaae"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/handoff-coverage.json",
+      "bytes": 969,
+      "sha256": "50327dbf3bed6e947657317b0e9f6291029d751091263baf92bfa6b383fd608a"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/implementer-ledger.md",
+      "bytes": 5624,
+      "sha256": "c87025094d12c4bb8b0917070b39e33d6a7f501930c7d724b893e3a57c24eb20"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/implementer-primary.md",
+      "bytes": 4502,
+      "sha256": "cff135b2fc55655d2e148b5f118d5cb676675ecef4f8a8af191a541c3fef32b5"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/independent-visual-review.md",
+      "bytes": 13419,
+      "sha256": "7932d2c44ad314fa038cf851eaa830f8601939c37e8ad79d1329aee27035a1de"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/index.html",
+      "bytes": 1705,
+      "sha256": "e97ebd665d7a05ab8345d8baf0bd10c79d49bec3d4836b61dbd5f0cbb6870d45"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/ledger-build.md",
+      "bytes": 3200,
+      "sha256": "53201b7915703ce98e6a6a99a365920cbcbc40027735302ba2c200434e18b649"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/progress.md",
+      "bytes": 1314,
+      "sha256": "00233dd7867d041a2ac6ef31f5af24209c585ed23c8e1deaa0220f95eb8e77b5"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/root-verification.md",
+      "bytes": 1425,
+      "sha256": "fffb7cb0a39dac8bed162700be5e48e34aa7627f97e613346ffbeb131ecd5d75"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/screens-build.md",
+      "bytes": 1721,
+      "sha256": "8bfd7551269033f9d9cc78c86db08effc9be982804e0501aa9da046401d1e546"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/ssr-screen-inventory.json",
+      "bytes": 433263,
+      "sha256": "9fdfca49dbffb856eb79e0a5a9b13a54a5dcd6dd9283a7a6fb29e4360a96da0c"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/tester-acceptance-checklist.md",
+      "bytes": 7958,
+      "sha256": "a7bf44b992d697f3473c0faa6c0c3a73b43b7b065ce0315c29507c8a10ab3fb7"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/tester-C02-C04-first-review.md",
+      "bytes": 5864,
+      "sha256": "7c4320fcaed7c9cb708d48ae810b8934a04690c3d5a3acb110e208ee34487a46"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/tester-C02-C04-round2-review.md",
+      "bytes": 3355,
+      "sha256": "ce2581a741d0855a002c8cd14fcfb44b9bddd0776d5ab1947309c571462f66d3"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/tester-C02-C05-round3-final.md",
+      "bytes": 3233,
+      "sha256": "5ffd08d8f796ece111eef53f73a2efba860e5003a70e5341e3b43167397be0b6"
+    },
+    {
+      "path": "design/emerald-reference/public/reports/tester-final.md",
+      "bytes": 6233,
+      "sha256": "12c9eea88b1470b4cdf004656502789611847a44fefa51c49d8e70c6f9f113b4"
+    },
+    {
+      "path": "design/emerald-reference/README.md",
+      "bytes": 1545,
+      "sha256": "0c3b383cac734849c69786c68204bf71f21fa3a53dac6e1fd018938d6b14470b"
+    },
+    {
+      "path": "design/emerald-reference/reports/company-phone-verification.md",
+      "bytes": 719,
+      "sha256": "06e026ecfda4a3347820a64302ca7a9c26cc48b1b22cabdf12bebecc1242c0d4"
+    },
+    {
+      "path": "design/emerald-reference/reports/design-qa.md",
+      "bytes": 995,
+      "sha256": "25f3a9c0d9a6feb9ac0bfbbe4805a233d0678f49b268c04728bb8319bf575183"
+    },
+    {
+      "path": "design/emerald-reference/reports/final-screenshot-manifest.json",
+      "bytes": 21536,
+      "sha256": "a9982476cfbe6a691bd9de998a0caa368ecad5bb60acab0c9ca3e10d4e4593b7"
+    },
+    {
+      "path": "design/emerald-reference/reports/final-verification.txt",
+      "bytes": 464,
+      "sha256": "f3af9b1beeabeccce45d3115efb0dfb7a9c12e841ee677bcddd53727a0f2aaae"
+    },
+    {
+      "path": "design/emerald-reference/reports/handoff-coverage.json",
+      "bytes": 969,
+      "sha256": "50327dbf3bed6e947657317b0e9f6291029d751091263baf92bfa6b383fd608a"
+    },
+    {
+      "path": "design/emerald-reference/reports/implementer-ledger.md",
+      "bytes": 5624,
+      "sha256": "c87025094d12c4bb8b0917070b39e33d6a7f501930c7d724b893e3a57c24eb20"
+    },
+    {
+      "path": "design/emerald-reference/reports/implementer-primary.md",
+      "bytes": 4502,
+      "sha256": "cff135b2fc55655d2e148b5f118d5cb676675ecef4f8a8af191a541c3fef32b5"
+    },
+    {
+      "path": "design/emerald-reference/reports/independent-visual-review.md",
+      "bytes": 13419,
+      "sha256": "7932d2c44ad314fa038cf851eaa830f8601939c37e8ad79d1329aee27035a1de"
+    },
+    {
+      "path": "design/emerald-reference/reports/index.html",
+      "bytes": 1705,
+      "sha256": "e97ebd665d7a05ab8345d8baf0bd10c79d49bec3d4836b61dbd5f0cbb6870d45"
+    },
+    {
+      "path": "design/emerald-reference/reports/ledger-build.md",
+      "bytes": 3200,
+      "sha256": "53201b7915703ce98e6a6a99a365920cbcbc40027735302ba2c200434e18b649"
+    },
+    {
+      "path": "design/emerald-reference/reports/PACKAGED-SCREENSHOT-MANIFEST.json",
+      "bytes": 17398,
+      "sha256": "55dd2a7132c04e5c0daf4f9390c68f2a916d3ed6e4fee8cfee3244ba339335dd"
+    },
+    {
+      "path": "design/emerald-reference/reports/progress.md",
+      "bytes": 1314,
+      "sha256": "00233dd7867d041a2ac6ef31f5af24209c585ed23c8e1deaa0220f95eb8e77b5"
+    },
+    {
+      "path": "design/emerald-reference/reports/root-verification.md",
+      "bytes": 1425,
+      "sha256": "fffb7cb0a39dac8bed162700be5e48e34aa7627f97e613346ffbeb131ecd5d75"
+    },
+    {
+      "path": "design/emerald-reference/reports/screens-build.md",
+      "bytes": 1721,
+      "sha256": "8bfd7551269033f9d9cc78c86db08effc9be982804e0501aa9da046401d1e546"
+    },
+    {
+      "path": "design/emerald-reference/reports/ssr-screen-inventory.json",
+      "bytes": 433263,
+      "sha256": "9fdfca49dbffb856eb79e0a5a9b13a54a5dcd6dd9283a7a6fb29e4360a96da0c"
+    },
+    {
+      "path": "design/emerald-reference/reports/tester-acceptance-checklist.md",
+      "bytes": 7958,
+      "sha256": "a7bf44b992d697f3473c0faa6c0c3a73b43b7b065ce0315c29507c8a10ab3fb7"
+    },
+    {
+      "path": "design/emerald-reference/reports/tester-C02-C04-first-review.md",
+      "bytes": 5864,
+      "sha256": "7c4320fcaed7c9cb708d48ae810b8934a04690c3d5a3acb110e208ee34487a46"
+    },
+    {
+      "path": "design/emerald-reference/reports/tester-C02-C04-round2-review.md",
+      "bytes": 3355,
+      "sha256": "ce2581a741d0855a002c8cd14fcfb44b9bddd0776d5ab1947309c571462f66d3"
+    },
+    {
+      "path": "design/emerald-reference/reports/tester-C02-C05-round3-final.md",
+      "bytes": 3233,
+      "sha256": "5ffd08d8f796ece111eef53f73a2efba860e5003a70e5341e3b43167397be0b6"
+    },
+    {
+      "path": "design/emerald-reference/reports/tester-final.md",
+      "bytes": 6233,
+      "sha256": "12c9eea88b1470b4cdf004656502789611847a44fefa51c49d8e70c6f9f113b4"
+    },
+    {
+      "path": "design/emerald-reference/scripts/build-css-contract.mjs",
+      "bytes": 909,
+      "sha256": "e5109712b9cc3455846ae5677a5a7d70ab31cbbd1ea33003e84f84d2ce0831cb"
+    },
+    {
+      "path": "design/emerald-reference/scripts/build-handoff-pdf.py",
+      "bytes": 4579,
+      "sha256": "d1e504b384ff68c7fed661aa91a4952b18a5bf2373566289f837378c4d5094bf"
+    },
+    {
+      "path": "design/emerald-reference/scripts/build-handoff.py",
+      "bytes": 18161,
+      "sha256": "0095e02ba8b41e70910abddb299f6871e78636fed6399bef58c41c10c976790d"
+    },
+    {
+      "path": "design/emerald-reference/scripts/build-icon-catalog.mjs",
+      "bytes": 1476,
+      "sha256": "75866d48791193a8f96a2f732c6f2e72c79aab5a7409093a1aa8c3f97aae2fd0"
+    },
+    {
+      "path": "design/emerald-reference/scripts/build-screen-atlas.py",
+      "bytes": 1800,
+      "sha256": "d53c89755de28320f45f5a5f23016fa9fc4cebf44ba8eee4b9eb64d94e0c9122"
+    },
+    {
+      "path": "design/emerald-reference/scripts/compare-reference.py",
+      "bytes": 747,
+      "sha256": "479cd8c132e6e5cb5fed0cad2af8a8fd47451d709fc2c0a84953a50d8de5e4bc"
+    },
+    {
+      "path": "design/emerald-reference/scripts/compare-round3.py",
+      "bytes": 749,
+      "sha256": "ad7131f0ede6d3be01499582de9b2c3148cefa829bebfe27927d937290179cf4"
+    },
+    {
+      "path": "design/emerald-reference/scripts/compare-round4.py",
+      "bytes": 749,
+      "sha256": "be9b21518740d63aeb9a015055fd41e29155b941d88c594ba01db02c38b1e1be"
+    },
+    {
+      "path": "design/emerald-reference/scripts/handoff-design-treatments.py",
+      "bytes": 16835,
+      "sha256": "2a61977c75748d276fb31071dfacd16dc1cd21c336c6414068249ef11fd4a63d"
+    },
+    {
+      "path": "design/emerald-reference/scripts/package-delivery.py",
+      "bytes": 603,
+      "sha256": "8a4edec4b23364c810b438a896ae6e9ac47efe96d9f57bd184a7c4091bfe5275"
+    },
+    {
+      "path": "design/emerald-reference/scripts/prepare-sites-build.mjs",
+      "bytes": 1102,
+      "sha256": "efd6073fdce419a3c8a0ba35da4a3a4cdb5b931b42aac3445edfe6cb0a3d5c9d"
+    },
+    {
+      "path": "design/emerald-reference/scripts/root-layout.py",
+      "bytes": 1835,
+      "sha256": "9dbbc51fa724e360278e74f61f06401566b5052ee80e3ad6ff3f6034e00bc1e1"
+    },
+    {
+      "path": "design/emerald-reference/scripts/root-refinements.py",
+      "bytes": 883,
+      "sha256": "41bef9e0e3dc1efc35c1acf27e364486e26b0bb8e2008c52a6988c77a0e2932e"
+    },
+    {
+      "path": "design/emerald-reference/scripts/update-contact-phone.py",
+      "bytes": 2138,
+      "sha256": "cbbc9ad32914f5ac867c5cf31582ebc5ab472fdb85248a645add318adb437e81"
+    },
+    {
+      "path": "design/emerald-reference/scripts/update-contacts.py",
+      "bytes": 379,
+      "sha256": "696896848bf76299531a4193bfc74d9a95dca98554df04bc96b921c88d34680b"
+    },
+    {
+      "path": "design/emerald-reference/scripts/verify-handoff-pdfs.py",
+      "bytes": 1295,
+      "sha256": "41a37ff5e62075fb02b0454ddde88067a4a07c0617a7818befd0ec6fb737d056"
+    },
+    {
+      "path": "design/emerald-reference/src/App.jsx",
+      "bytes": 7056,
+      "sha256": "7edfa0d48543ee80ed7243835aa5e92c09b48049c8fa224c29631f8177b4474c"
+    },
+    {
+      "path": "design/emerald-reference/src/contact-phone.js",
+      "bytes": 165,
+      "sha256": "4bf83a1b078071582a9a1dbbf618b442d6c87c78972c3d442786b3358fc502ec"
+    },
+    {
+      "path": "design/emerald-reference/src/contacts.css",
+      "bytes": 2098,
+      "sha256": "26854103e2e6b1536312df44f064c3a9d564bb0c75ac852adf0ae9234d532eb0"
+    },
+    {
+      "path": "design/emerald-reference/src/Contacts.jsx",
+      "bytes": 6164,
+      "sha256": "dadf0355eb4381384a394176ccd0f40631f0c9fa49f4585ebf6a350801f8d6c0"
+    },
+    {
+      "path": "design/emerald-reference/src/FulfilmentScreens.jsx",
+      "bytes": 30806,
+      "sha256": "c38f4300319a56a1f8f37d4b37b23833436c23008fdfc24ac05f01b957ca1b91"
+    },
+    {
+      "path": "design/emerald-reference/src/ledger-data.js",
+      "bytes": 4679,
+      "sha256": "c99ddbecfb11f888f4a71a516d879fbb2134ef2d21a2a52c16a1be845f611d2e"
+    },
+    {
+      "path": "design/emerald-reference/src/ledger.css",
+      "bytes": 13726,
+      "sha256": "62bb62f91467cf6766cac4cf1c0d152671941a6049904d47dfb596e56a6cd396"
+    },
+    {
+      "path": "design/emerald-reference/src/Ledger.jsx",
+      "bytes": 10997,
+      "sha256": "6ca1bd498aa49944d11d06a7e75211e5e3f2362319e7fe20ae2a272d0836f758"
+    },
+    {
+      "path": "design/emerald-reference/src/main.jsx",
+      "bytes": 187,
+      "sha256": "0fa9fe59fe7a71c0ac8bea91d77924251ef2fe579e346e067b8a3c75d6d17261"
+    },
+    {
+      "path": "design/emerald-reference/src/primary.css",
+      "bytes": 11178,
+      "sha256": "fdf4b3984f391dcb9ecb44c81c59194d6777ff306210809c5b9c917f9f55b050"
+    },
+    {
+      "path": "design/emerald-reference/src/PrimaryScreens.jsx",
+      "bytes": 20139,
+      "sha256": "e8e2038272e43d4c6f3a77780b7a470b2c57dabf250bca65898f55948bb6d91c"
+    },
+    {
+      "path": "design/emerald-reference/src/styles.css",
+      "bytes": 20115,
+      "sha256": "eade38f0eb6e002af8c272434496bd53d9bb8467e1a70a8280cc51a4dc1c7212"
+    },
+    {
+      "path": "design/emerald-reference/src/SupportScreens.jsx",
+      "bytes": 11631,
+      "sha256": "4626cce692b659fa01a89d3b0f1c591083bf4859902de68882d425b037872f42"
+    },
+    {
+      "path": "design/emerald-reference/src/TradeForms.jsx",
+      "bytes": 24882,
+      "sha256": "aef239f9e4f9fe3679161f7a5c33ab67fe94e75d9510d5615050b5878e7cb4ab"
+    },
+    {
+      "path": "design/emerald-reference/src/ui.jsx",
+      "bytes": 5101,
+      "sha256": "43f66f1c1ca7ee7cb45f5e4693f091b238cd38d088c0f2d28d6a89ed0bb1aae9"
+    },
+    {
+      "path": "design/emerald-reference/tests/contact-phone.test.mjs",
+      "bytes": 586,
+      "sha256": "79de565dce061d27e675898f08574ed9452b47a590728c41d2315dcc513dd856"
+    },
+    {
+      "path": "design/emerald-reference/tests/ledger.test.mjs",
+      "bytes": 1418,
+      "sha256": "879540a041e46a665a57e7b87bd6bf01999e0dd2932a65c1f389dc1c32e241af"
+    },
+    {
+      "path": "design/emerald-reference/tests/screen-contracts.test.mjs",
+      "bytes": 4327,
+      "sha256": "22daf90311a3c3a355bdabac2778b01d5c8adfb2f138621a90845416cd26ef61"
+    },
+    {
+      "path": "design/emerald-reference/tests/sites-worker.test.mjs",
+      "bytes": 2219,
+      "sha256": "96af7b48906c6460c793356d7b6952f7d5026dbf5a502bec0d9297ff04201c26"
+    },
+    {
+      "path": "design/emerald-reference/tests/source-integrity.test.mjs",
+      "bytes": 788,
+      "sha256": "3453e7ee87b995c3257f6b3f7da4fd27dd1e663a18ef720e298f5765e153670f"
+    },
+    {
+      "path": "design/emerald-reference/vite.config.mjs",
+      "bytes": 382,
+      "sha256": "5f20ad6ef5aa89956c8791d8caefa224bc80718ca38df213b5e0c9c883d4bfee"
+    },
+    {
+      "path": "design/emerald-reference/worker/index.js",
+      "bytes": 483,
+      "sha256": "2dd0615a445143933d88d4271f54f5d63ee951421fcd08c5a7617bb09c564389"
+    },
+    {
+      "path": "index.html",
+      "bytes": 226403,
+      "sha256": "fa98d214c31eb85cc8be1ecdbe237704740efc51d7b89d496e53ed773ed328b3"
+    },
+    {
+      "path": "quality/browser-layout-checks.json",
+      "bytes": 3833,
+      "sha256": "e492fc3581e0bc4e876a7013cd5deab843648f75241afc6e84c744c33b4462ef"
+    },
+    {
+      "path": "quality/BROWSER-VERIFICATION.md",
+      "bytes": 2002,
+      "sha256": "e81b78e328513f3403d4ff207d81893ec73a29df90627beaa348613a38ae9d3f"
+    },
+    {
+      "path": "quality/build_archive.py",
+      "bytes": 1903,
+      "sha256": "78b6ea6e9893c5ad0cf91ef3e27c06b0fe5a6ff33c27e7b09adeea078afebae2"
+    },
+    {
+      "path": "quality/build_reader.py",
+      "bytes": 5877,
+      "sha256": "4adca05dabefe1b3816d03555cd1a04aeacc3d6013c3b5efd136a72224da55fd"
+    },
+    {
+      "path": "quality/desktop-overview.png",
+      "bytes": 104189,
+      "sha256": "7b281a0865dd7c87150466581eaad1b41ba0b9d8eb84a65e5a4dd6634054e11b"
+    },
+    {
+      "path": "quality/documentation-review/business-findings.md",
+      "bytes": 18053,
+      "sha256": "5b0a3e39930cc486b183d2c9cf04fe97600cf2565e0797c13e154647ed2f2221"
+    },
+    {
+      "path": "quality/documentation-review/decision-governance-review.md",
+      "bytes": 5801,
+      "sha256": "31cd39424f9fe1fe4db871436489c4d6a92fbdb221b3eba72cec85bd19f3ce5a"
+    },
+    {
+      "path": "quality/documentation-review/final-consistency.md",
+      "bytes": 6062,
+      "sha256": "890d4c7e7e8096b19f1c395bee1c490af264f489b8c5f441f2bf4f980a480e8f"
+    },
+    {
+      "path": "quality/documentation-review/final-qa-business.md",
+      "bytes": 8541,
+      "sha256": "3d9cae94fc6ad1c354b3dc7a2dccaabdb4fb60b318c5cdd274486478d12433f3"
+    },
+    {
+      "path": "quality/documentation-review/final-qa-screens-tests.md",
+      "bytes": 11877,
+      "sha256": "b44e046f3835679e5322fb7b6176ba7bf40445e643e7787c6829839ab1488ac4"
+    },
+    {
+      "path": "quality/documentation-review/final-qa-technical.md",
+      "bytes": 5800,
+      "sha256": "09534c61528cff5becd7999bee5e4287d48228dffa88a7b14da3d85fd6b3e1ef"
+    },
+    {
+      "path": "quality/documentation-review/goldfish_review_report.md",
+      "bytes": 5841,
+      "sha256": "39ab49d2f039c5d50c967bf8e538f19441bbf46b22c83aa418cd46ca67e002a1"
+    },
+    {
+      "path": "quality/documentation-review/grammar-review.md",
+      "bytes": 7696,
+      "sha256": "568680dd53e893f590509a1bdb391f53e6e9efb21a1a3efade4aed7700153813"
+    },
+    {
+      "path": "quality/documentation-review/README.md",
+      "bytes": 1421,
+      "sha256": "3eac2844edd0e1c7b514c9506aa4f519c28dd8b746508927fe8397ca189d70cb"
+    },
+    {
+      "path": "quality/documentation-review/screen-test-findings.md",
+      "bytes": 12642,
+      "sha256": "6845d78910e86d69e49af1ffc19309a1878f4ed2604288592eec1822efddc625"
+    },
+    {
+      "path": "quality/documentation-review/technical-findings.md",
+      "bytes": 14596,
+      "sha256": "7fc0cf4b1cc7a9f4e11d9d8fb3533d81822419d47116d999fae9a2e4c6df7994"
+    },
+    {
+      "path": "quality/final-handoff-check.json",
+      "bytes": 348,
+      "sha256": "5107712dfe8a2ea9135d91b3c2102a732683e8f1530f163f1dec4893d2af68d1"
+    },
+    {
+      "path": "quality/FINAL-HANDOFF-VERIFICATION.md",
+      "bytes": 3924,
+      "sha256": "7f60577725ba6ad46165cfbf377ee24eb661766850509dbf9a9b7ecad2a1f488"
+    },
+    {
+      "path": "quality/INDEPENDENT-REVIEW.md",
+      "bytes": 3365,
+      "sha256": "9428d9ba9adfb1a928a23c4ccf78458eb482b54be780f93c9e47136245b67731"
+    },
+    {
+      "path": "quality/mobile-delivery.png",
+      "bytes": 83723,
+      "sha256": "5ba0f96f7cef632733e8cf6759905ecd666675b3fa58cbd3c83e411d82417b0c"
+    },
+    {
+      "path": "quality/mobile-ledger.png",
+      "bytes": 79389,
+      "sha256": "0e0b995e38c84aac67124bc41be7f5863b359ee73ff4bcb6dcb59a7b78b3bb33"
+    },
+    {
+      "path": "quality/package-structure-check.json",
+      "bytes": 416,
+      "sha256": "41fe0c642787a72e3eab44aa539b741e91520d9600c220b8cd6dcc73aa01bbcd"
+    },
+    {
+      "path": "quality/PACKAGE-VERIFICATION.md",
+      "bytes": 305,
+      "sha256": "5775fb2a6fd388c86fab76171a91993d6e862d771a89eebc1492c8f932dc34a4"
+    },
+    {
+      "path": "quality/validate_final_handoff.py",
+      "bytes": 5149,
+      "sha256": "85ac812af59fdd8501440a0b858deec93dc9259c38fe5f08b9a38a7a088ace40"
+    },
+    {
+      "path": "quality/validate_package.py",
+      "bytes": 2790,
+      "sha256": "7ed2feeec9fb5cccf8fe46867c02f7b726681d0749e2d4557e378c0f00c3c27d"
+    },
+    {
+      "path": "reading-copies/Bullion-Business-Requirements.docx",
+      "bytes": 48970,
+      "sha256": "6abff66f86b8400a63414253c2c7baddfae04e878717d368ae6a7cd1871eb2ca"
+    },
+    {
+      "path": "reading-copies/README.md",
+      "bytes": 451,
+      "sha256": "90f16617ca675fb439744cafcc73f2496a2b71dce52cee63811d0ae7a2fc7ef5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5558,
+      "sha256": "b18ae3405950295df52fcb13c314158aa73118b060e7fe982281aad60eb8159a"
+    },
+    {
+      "path": "references/handoff-qa-decisions.json",
+      "bytes": 11713,
+      "sha256": "d5e1a5333a4f1de943ce0d53427f49efb6af06c2b150a42b445008069f54c6fd"
+    },
+    {
+      "path": "references/historical-source/MANIFEST.json",
+      "bytes": 376,
+      "sha256": "a44ed7ffb290b87e814a147b7e0c86c68197319565224c3dbaa83e44b2e93afc"
+    },
+    {
+      "path": "references/historical-source/original-source-archive.zip",
+      "bytes": 46200,
+      "sha256": "b9fa8fd89fe879e75627af9bd288bccc589a46e6d5bd2e1d8c3ae5a7b97a0ebb"
+    },
+    {
+      "path": "references/historical-source/provided-source-review.json",
+      "bytes": 8623,
+      "sha256": "155a6d720495c2a9956dca465e31fd10b0d6780377910274f4d74ca76f038c54"
+    },
+    {
+      "path": "references/historical-source/README.md",
+      "bytes": 390,
+      "sha256": "d09de68cf81686ce4047aa4e25324ab5e40aa95dc613b288d2b182eb90fd4c6b"
+    },
+    {
+      "path": "references/historical-source/silver-workbook-flow-evidence.json",
+      "bytes": 59395,
+      "sha256": "f8e8bd99560c96fe421b9a364d5a59e833febd63b79b4c41905fc3bf498dc82e"
+    },
+    {
+      "path": "references/index.html",
+      "bytes": 2385,
+      "sha256": "c514365db939487d6cbc99617497ba44272233e3788d4ec838f3f38bf3359276"
+    },
+    {
+      "path": "references/original-mockups/asset-1.png",
+      "bytes": 2052722,
+      "sha256": "e4b3799df45b74230113b16b2793f1b3aec2a191d39df9edd499bd124112e4c6"
+    },
+    {
+      "path": "references/original-mockups/asset-10.png",
+      "bytes": 1627114,
+      "sha256": "363a969c3f4adfe2522c80b9ebbe4bf2c37748462ad23455167261630369cd6b"
+    },
+    {
+      "path": "references/original-mockups/asset-11.png",
+      "bytes": 1807654,
+      "sha256": "85f3864ae704665df6c7cf0a427021e542d119b4fabb45cafbe4f7ec1f7a39d7"
+    },
+    {
+      "path": "references/original-mockups/asset-2.png",
+      "bytes": 2162439,
+      "sha256": "3e446ee33241de5349cbcf1e14f9628f926d5a3c3569e23345ed4b51858be901"
+    },
+    {
+      "path": "references/original-mockups/asset-3.png",
+      "bytes": 131012,
+      "sha256": "7a7cb36ded8cd984557084caf9e7f7a42f3eba7f3bfa2f2d247d610e9aea6439"
+    },
+    {
+      "path": "references/original-mockups/asset-4.png",
+      "bytes": 57788,
+      "sha256": "0af058beaa033221c4a7294c52b8778aefcb0e1a17ea116692149c95eac43b81"
+    },
+    {
+      "path": "references/original-mockups/asset-5.png",
+      "bytes": 1568372,
+      "sha256": "c1e4bf6c37b498de4690b36be0dc043a875a39f6880784f0c18ee02c3dfc7ede"
+    },
+    {
+      "path": "references/original-mockups/asset-6.png",
+      "bytes": 1925439,
+      "sha256": "72f94ec25e8fbec7a8bb77a61d011899eb810def797fd05dc5bb32f2a88d5535"
+    },
+    {
+      "path": "references/original-mockups/asset-7.png",
+      "bytes": 1885507,
+      "sha256": "2ccda3b747018beb4725b4a6e8e8d0823b0d447b3adddc4a582bf2e5d36cbfb2"
+    },
+    {
+      "path": "references/original-mockups/asset-8.png",
+      "bytes": 1788814,
+      "sha256": "b85b767940ed42df78ec3b2f40364618ad982d89d9210eccaca438c563a76011"
+    },
+    {
+      "path": "references/original-mockups/asset-9.png",
+      "bytes": 1663238,
+      "sha256": "5e66582c7a46b6db95eb9650e30e409fdf105d782c35de84c2a28664c6ee3f0d"
+    },
+    {
+      "path": "references/pricing-golden-fixtures.json",
+      "bytes": 16979,
+      "sha256": "5888f597ec134ad9a56ea4f404afe8939b9e75611400cf44b060b50ad2ebea49"
+    },
+    {
+      "path": "references/README.md",
+      "bytes": 2077,
+      "sha256": "6b6eed4f154f890802e033abe2d98431fca673f35f01975fe9245ded6430fcc3"
+    },
+    {
+      "path": "references/source-provenance.json",
+      "bytes": 1571,
+      "sha256": "95bcbf2f985df823dec7d77317e499a3f04029fbd1e0c59fe7c99432256c2c66"
+    },
+    {
+      "path": "references/workbook-formula-snapshot.json",
+      "bytes": 10065,
+      "sha256": "6911a29e764b07cf2adc40170e5e8550f93c54a2dc080206535601f05a44eb43"
+    },
+    {
+      "path": "screens/index.html",
+      "bytes": 34926,
+      "sha256": "ab2a25fa3989530af48d997583985af0a8a92dfe6c3ad6edbcd4b7d767eb6ac6"
+    },
+    {
+      "path": "screens/README.md",
+      "bytes": 5078,
+      "sha256": "021975c8f8018478b192a1e1492fd528c975868ec65943a7f564cef2495bef73"
+    },
+    {
+      "path": "screens/smoke-check.cjs",
+      "bytes": 1813,
+      "sha256": "22fccb1272b1aa9482457e5157521354724ba9159b6b6640ec7a398f066aa3f9"
+    },
+    {
+      "path": "START-HERE.md",
+      "bytes": 723,
+      "sha256": "e67edd70bb82c438212ae0eb3bcec69e778019c0312ee34d8b64dd74cfbdaa14"
+    }
+  ]
+}

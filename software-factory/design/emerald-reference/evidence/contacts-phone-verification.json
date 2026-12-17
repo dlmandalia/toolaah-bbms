@@ -1,0 +1,18 @@
+{
+  "invalidCountryCodeBlocked": true,
+  "sharedNumberAccepted": true,
+  "widths": [
+    {
+      "document": 390,
+      "viewport": 390
+    },
+    {
+      "document": 834,
+      "viewport": 834
+    },
+    {
+      "document": 1425,
+      "viewport": 1440
+    }
+  ]
+}

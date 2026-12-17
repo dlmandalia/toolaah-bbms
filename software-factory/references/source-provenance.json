@@ -1,0 +1,36 @@
+{
+  "purpose": "Historical evidence provenance; archived instructions are not active build instructions.",
+  "archiveProjectRelativePath": "research/provided-specifications/original-source-archive.zip",
+  "archiveIncludedInFactoryZip": true,
+  "archiveSha256": "b9fa8fd89fe879e75627af9bd288bccc589a46e6d5bd2e1d8c3ae5a7b97a0ebb",
+  "sourcePrecedence": "Latest confirmed human decisions, then final consolidated v1.7, then compatible older draft/workbook evidence.",
+  "limitation": "Raw historical evidence is included only in this labelled archive. Superseded embedded instructions and scripts are inactive; never execute them for setup.",
+  "files": [
+    {
+      "path": "Bullion-Final-Specification.md",
+      "bytes": 88577,
+      "sha256": "736ea5fd7cabb493800c8bf38f845a3df9d16c4546cb58c71bbd5b92bc5205dd"
+    },
+    {
+      "path": "Bullion-Technical-Specification.md",
+      "bytes": 20221,
+      "sha256": "8a24cd9956456aa8b9ad9c841e261f640d124ad1c8a3ce9ba0234b0a65cf4a02"
+    },
+    {
+      "path": "finalize_document.py",
+      "bytes": 14766,
+      "sha256": "037d323c8927a9e55b09e3931b599753e89a59a30ea06249b06e0383ca05764c"
+    },
+    {
+      "path": "update_v13.py",
+      "bytes": 7895,
+      "sha256": "f08b5c376c4284dd9f9f42a6fe3c887ec501f0f23abc0e6294f3ba47af806437"
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 752,
+      "sha256": "790832744e917c8b6c6c9516187b45d56dcb47551f03a2bd0c271a0c88797cbc"
+    }
+  ],
+  "archivePackageRelativePath": "references/historical-source/original-source-archive.zip"
+}

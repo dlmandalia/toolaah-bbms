@@ -1,0 +1,4 @@
+from pathlib import Path
+p=Path('emerald-reference/src/ui.jsx');s=p.read_text();s=s.replace('Hourglass,Buildings,ArrowDown,ArrowUp}', 'Hourglass,Buildings,ArrowDown,ArrowUp,List}');s=s.replace('const icons={','const icons={menu:List,');s=s.replace('id={id} type={type} value={value} onChange={e=>onChange?.(e.target.value)}','id={id} type={type} {...(type===\'file\'?{}:{value})} onChange={e=>onChange?.(e.target.value)}');p.write_text(s)
+p=Path('emerald-reference/src/App.jsx');s=p.read_text().replace('<Icon name="more" size={25}/>','<Icon name="menu" size={25}/>');s=s.replace('href="/reports/index.html">Design &amp; test reports','href="/handoff/index.html">Designer handoff');s=s.replace('<small>{id}</small>','');p.write_text(s)
+p=Path('emerald-reference/index.html');s=p.read_text().replace('<title>Prototype</title>','<title>BBDM Emerald Treasury</title>');p.write_text(s)

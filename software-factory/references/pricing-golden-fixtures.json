@@ -1,0 +1,506 @@
+{
+  "version": "1.4",
+  "status": "Developer-verification examples from confirmed Q1\u201360; not live prices or tax/legal certification",
+  "source": "06-PRICING-AND-FORMULA-RULES.md",
+  "arithmetic": {
+    "exactRational": "Authoritative numerator/denominator strings; use exact equality against these or compare decimal approximations at the stated absolute tolerance.",
+    "decimalPrecisionSignificantDigits": 90,
+    "decimalApproxAbsTolerance": "1e-70",
+    "rounding": "Nearest whole INR, exact half toward zero (Decimal ROUND_HALF_DOWN only at final quantize); retain full intermediates.",
+    "roundOff": "finalPayableInr minus rawPayableInr; final amount exact integer, never tolerant",
+    "tradeTax": "GST 0.03; applicable TDS 0.001 of duty-inclusive pre-GST base; initial outright TDS zero",
+    "adjustmentTax": "External; not a trade-tax fixture"
+  },
+  "cases": [
+    {
+      "id": "SPOT-GOLD-SALE",
+      "inputs": {
+        "metal": "GOLD",
+        "direction": "SALE",
+        "pricingMethod": "SPOT",
+        "nominalKg": "1",
+        "priceBasis": "INR_PER_10G",
+        "gstFraction": "0.03",
+        "tdsApplicable": true,
+        "tdsFraction": "0.001",
+        "spotUsdPerTroyOz": "4500",
+        "premiumUsdPerTroyOz": "10",
+        "usdInr": "84",
+        "dutyInrPerPricingUnit": "500",
+        "workbookFactor": "32.12",
+        "workbookDivisor": "100"
+      },
+      "expected": {
+        "netSpotUsdPerTroyOz": "4510",
+        "convertedBaseRateInrPerPricingUnit": "121683.408",
+        "rateUnits": "100",
+        "baseRateInrPerPricingUnit": "122183.408",
+        "baseValueInr": "12218340.8",
+        "gstInr": "366550.224",
+        "tdsInr": "12218.3408",
+        "rawPayableInr": "12572672.6832",
+        "finalPayableInr": "12572673",
+        "roundOffInr": "0.3168"
+      },
+      "exactRational": {
+        "netSpotUsdPerTroyOz": "4510/1",
+        "convertedBaseRateInrPerPricingUnit": "15210426/125",
+        "rateUnits": "100/1",
+        "baseRateInrPerPricingUnit": "15272926/125",
+        "baseValueInr": "61091704/5",
+        "gstInr": "45818778/125",
+        "tdsInr": "7636463/625",
+        "rawPayableInr": "7857920427/625",
+        "finalPayableInr": "12572673/1",
+        "roundOffInr": "198/625"
+      }
+    },
+    {
+      "id": "SPOT-SILVER-SALE",
+      "inputs": {
+        "metal": "SILVER",
+        "direction": "SALE",
+        "pricingMethod": "SPOT",
+        "nominalKg": "30",
+        "priceBasis": "INR_PER_KG",
+        "gstFraction": "0.03",
+        "tdsApplicable": true,
+        "tdsFraction": "0.001",
+        "spotUsdPerTroyOz": "35",
+        "premiumUsdPerTroyOz": "-0.5",
+        "usdInr": "84",
+        "dutyInrPerPricingUnit": "1000",
+        "workbookFactor": "5000",
+        "workbookDivisor": "155.5174"
+      },
+      "expected": {
+        "netSpotUsdPerTroyOz": "34.5",
+        "convertedBaseRateInrPerPricingUnit": "93172.8539700380793403181894759043039556988478459645030073805246229682337796285174520664569",
+        "rateUnits": "30",
+        "baseRateInrPerPricingUnit": "94172.8539700380793403181894759043039556988478459645030073805246229682337796285174520664569",
+        "baseValueInr": "2825185.61910114238020954568427712911867096543537893509022141573868904701338885552356199371",
+        "gstInr": "84755.5685730342714062863705283138735601289630613680527066424721606714104016656657068598112",
+        "tdsInr": "2825.18561910114238020954568427712911867096543537893509022141573868904701338885552356199371",
+        "rawPayableInr": "2907116.00205507550923562250912116586311242343300492420783783679511102937677713233374529152",
+        "finalPayableInr": "2907116",
+        "roundOffInr": "-0.00205507550923562250912116586311242343300492420783783679511102937677713233374529152364944373"
+      },
+      "exactRational": {
+        "netSpotUsdPerTroyOz": "69/2",
+        "convertedBaseRateInrPerPricingUnit": "72450000000/777587",
+        "rateUnits": "30/1",
+        "baseRateInrPerPricingUnit": "73227587000/777587",
+        "baseValueInr": "2196827610000/777587",
+        "gstInr": "65904828300/777587",
+        "tdsInr": "2196827610/777587",
+        "rawPayableInr": "2260535610690/777587",
+        "finalPayableInr": "2907116/1",
+        "roundOffInr": "-1598/777587"
+      }
+    },
+    {
+      "id": "REFERENCE-GOLD-SALE",
+      "inputs": {
+        "metal": "GOLD",
+        "direction": "SALE",
+        "pricingMethod": "REFERENCE",
+        "nominalKg": "1",
+        "priceBasis": "INR_PER_10G",
+        "gstFraction": "0.03",
+        "tdsApplicable": true,
+        "tdsFraction": "0.001",
+        "referenceRateInrPerPricingUnit": "143960",
+        "premiumInrPerPricingUnit": "-1200"
+      },
+      "expected": {
+        "rateUnits": "100",
+        "baseRateInrPerPricingUnit": "142760",
+        "baseValueInr": "14276000",
+        "gstInr": "428280",
+        "tdsInr": "14276",
+        "rawPayableInr": "14690004",
+        "finalPayableInr": "14690004",
+        "roundOffInr": "0"
+      },
+      "exactRational": {
+        "rateUnits": "100/1",
+        "baseRateInrPerPricingUnit": "142760/1",
+        "baseValueInr": "14276000/1",
+        "gstInr": "428280/1",
+        "tdsInr": "14276/1",
+        "rawPayableInr": "14690004/1",
+        "finalPayableInr": "14690004/1",
+        "roundOffInr": "0/1"
+      }
+    },
+    {
+      "id": "REFERENCE-SILVER-SALE",
+      "inputs": {
+        "metal": "SILVER",
+        "direction": "SALE",
+        "pricingMethod": "REFERENCE",
+        "nominalKg": "90",
+        "priceBasis": "INR_PER_KG",
+        "gstFraction": "0.03",
+        "tdsApplicable": true,
+        "tdsFraction": "0.001",
+        "referenceRateInrPerPricingUnit": "184591",
+        "premiumInrPerPricingUnit": "-2900"
+      },
+      "expected": {
+        "rateUnits": "90",
+        "baseRateInrPerPricingUnit": "181691",
+        "baseValueInr": "16352190",
+        "gstInr": "490565.7",
+        "tdsInr": "16352.19",
+        "rawPayableInr": "16826403.51",
+        "finalPayableInr": "16826404",
+        "roundOffInr": "0.49"
+      },
+      "exactRational": {
+        "rateUnits": "90/1",
+        "baseRateInrPerPricingUnit": "181691/1",
+        "baseValueInr": "16352190/1",
+        "gstInr": "4905657/10",
+        "tdsInr": "1635219/100",
+        "rawPayableInr": "1682640351/100",
+        "finalPayableInr": "16826404/1",
+        "roundOffInr": "49/100"
+      }
+    },
+    {
+      "id": "OUTRIGHT-GOLD-SALE",
+      "inputs": {
+        "metal": "GOLD",
+        "direction": "SALE",
+        "pricingMethod": "OUTRIGHT",
+        "nominalKg": "1",
+        "priceBasis": "INR_PER_10G",
+        "gstFraction": "0.03",
+        "tdsApplicable": false,
+        "tdsFraction": "0",
+        "inclusiveRateInrPerPricingUnit": "103"
+      },
+      "expected": {
+        "rateUnits": "100",
+        "baseRateInrPerPricingUnit": "100",
+        "baseValueInr": "10000",
+        "gstInr": "300",
+        "tdsInr": "0",
+        "rawPayableInr": "10300",
+        "finalPayableInr": "10300",
+        "roundOffInr": "0"
+      },
+      "exactRational": {
+        "rateUnits": "100/1",
+        "baseRateInrPerPricingUnit": "100/1",
+        "baseValueInr": "10000/1",
+        "gstInr": "300/1",
+        "tdsInr": "0/1",
+        "rawPayableInr": "10300/1",
+        "finalPayableInr": "10300/1",
+        "roundOffInr": "0/1"
+      }
+    },
+    {
+      "id": "OUTRIGHT-SILVER-SALE",
+      "inputs": {
+        "metal": "SILVER",
+        "direction": "SALE",
+        "pricingMethod": "OUTRIGHT",
+        "nominalKg": "1",
+        "priceBasis": "INR_PER_KG",
+        "gstFraction": "0.03",
+        "tdsApplicable": false,
+        "tdsFraction": "0",
+        "inclusiveRateInrPerPricingUnit": "103"
+      },
+      "expected": {
+        "rateUnits": "1",
+        "baseRateInrPerPricingUnit": "100",
+        "baseValueInr": "100",
+        "gstInr": "3",
+        "tdsInr": "0",
+        "rawPayableInr": "103",
+        "finalPayableInr": "103",
+        "roundOffInr": "0"
+      },
+      "exactRational": {
+        "rateUnits": "1/1",
+        "baseRateInrPerPricingUnit": "100/1",
+        "baseValueInr": "100/1",
+        "gstInr": "3/1",
+        "tdsInr": "0/1",
+        "rawPayableInr": "103/1",
+        "finalPayableInr": "103/1",
+        "roundOffInr": "0/1"
+      }
+    },
+    {
+      "id": "SPOT-GOLD-PURCHASE",
+      "inputs": {
+        "metal": "GOLD",
+        "direction": "PURCHASE",
+        "pricingMethod": "SPOT",
+        "nominalKg": "1",
+        "priceBasis": "INR_PER_10G",
+        "gstFraction": "0.03",
+        "tdsApplicable": true,
+        "tdsFraction": "0.001",
+        "spotUsdPerTroyOz": "4500",
+        "premiumUsdPerTroyOz": "10",
+        "usdInr": "84",
+        "dutyInrPerPricingUnit": "500",
+        "workbookFactor": "32.12",
+        "workbookDivisor": "100"
+      },
+      "expected": {
+        "netSpotUsdPerTroyOz": "4510",
+        "convertedBaseRateInrPerPricingUnit": "121683.408",
+        "rateUnits": "100",
+        "baseRateInrPerPricingUnit": "122183.408",
+        "baseValueInr": "12218340.8",
+        "gstInr": "366550.224",
+        "tdsInr": "12218.3408",
+        "rawPayableInr": "12572672.6832",
+        "finalPayableInr": "12572673",
+        "roundOffInr": "0.3168"
+      },
+      "exactRational": {
+        "netSpotUsdPerTroyOz": "4510/1",
+        "convertedBaseRateInrPerPricingUnit": "15210426/125",
+        "rateUnits": "100/1",
+        "baseRateInrPerPricingUnit": "15272926/125",
+        "baseValueInr": "61091704/5",
+        "gstInr": "45818778/125",
+        "tdsInr": "7636463/625",
+        "rawPayableInr": "7857920427/625",
+        "finalPayableInr": "12572673/1",
+        "roundOffInr": "198/625"
+      }
+    },
+    {
+      "id": "SPOT-SILVER-PURCHASE",
+      "inputs": {
+        "metal": "SILVER",
+        "direction": "PURCHASE",
+        "pricingMethod": "SPOT",
+        "nominalKg": "30",
+        "priceBasis": "INR_PER_KG",
+        "gstFraction": "0.03",
+        "tdsApplicable": true,
+        "tdsFraction": "0.001",
+        "spotUsdPerTroyOz": "35",
+        "premiumUsdPerTroyOz": "-0.5",
+        "usdInr": "84",
+        "dutyInrPerPricingUnit": "1000",
+        "workbookFactor": "5000",
+        "workbookDivisor": "155.5174"
+      },
+      "expected": {
+        "netSpotUsdPerTroyOz": "34.5",
+        "convertedBaseRateInrPerPricingUnit": "93172.8539700380793403181894759043039556988478459645030073805246229682337796285174520664569",
+        "rateUnits": "30",
+        "baseRateInrPerPricingUnit": "94172.8539700380793403181894759043039556988478459645030073805246229682337796285174520664569",
+        "baseValueInr": "2825185.61910114238020954568427712911867096543537893509022141573868904701338885552356199371",
+        "gstInr": "84755.5685730342714062863705283138735601289630613680527066424721606714104016656657068598112",
+        "tdsInr": "2825.18561910114238020954568427712911867096543537893509022141573868904701338885552356199371",
+        "rawPayableInr": "2907116.00205507550923562250912116586311242343300492420783783679511102937677713233374529152",
+        "finalPayableInr": "2907116",
+        "roundOffInr": "-0.00205507550923562250912116586311242343300492420783783679511102937677713233374529152364944373"
+      },
+      "exactRational": {
+        "netSpotUsdPerTroyOz": "69/2",
+        "convertedBaseRateInrPerPricingUnit": "72450000000/777587",
+        "rateUnits": "30/1",
+        "baseRateInrPerPricingUnit": "73227587000/777587",
+        "baseValueInr": "2196827610000/777587",
+        "gstInr": "65904828300/777587",
+        "tdsInr": "2196827610/777587",
+        "rawPayableInr": "2260535610690/777587",
+        "finalPayableInr": "2907116/1",
+        "roundOffInr": "-1598/777587"
+      }
+    },
+    {
+      "id": "REFERENCE-GOLD-PURCHASE",
+      "inputs": {
+        "metal": "GOLD",
+        "direction": "PURCHASE",
+        "pricingMethod": "REFERENCE",
+        "nominalKg": "1",
+        "priceBasis": "INR_PER_10G",
+        "gstFraction": "0.03",
+        "tdsApplicable": true,
+        "tdsFraction": "0.001",
+        "referenceRateInrPerPricingUnit": "143960",
+        "premiumInrPerPricingUnit": "-1200"
+      },
+      "expected": {
+        "rateUnits": "100",
+        "baseRateInrPerPricingUnit": "142760",
+        "baseValueInr": "14276000",
+        "gstInr": "428280",
+        "tdsInr": "14276",
+        "rawPayableInr": "14690004",
+        "finalPayableInr": "14690004",
+        "roundOffInr": "0"
+      },
+      "exactRational": {
+        "rateUnits": "100/1",
+        "baseRateInrPerPricingUnit": "142760/1",
+        "baseValueInr": "14276000/1",
+        "gstInr": "428280/1",
+        "tdsInr": "14276/1",
+        "rawPayableInr": "14690004/1",
+        "finalPayableInr": "14690004/1",
+        "roundOffInr": "0/1"
+      }
+    },
+    {
+      "id": "REFERENCE-SILVER-PURCHASE",
+      "inputs": {
+        "metal": "SILVER",
+        "direction": "PURCHASE",
+        "pricingMethod": "REFERENCE",
+        "nominalKg": "90",
+        "priceBasis": "INR_PER_KG",
+        "gstFraction": "0.03",
+        "tdsApplicable": true,
+        "tdsFraction": "0.001",
+        "referenceRateInrPerPricingUnit": "184591",
+        "premiumInrPerPricingUnit": "-2900"
+      },
+      "expected": {
+        "rateUnits": "90",
+        "baseRateInrPerPricingUnit": "181691",
+        "baseValueInr": "16352190",
+        "gstInr": "490565.7",
+        "tdsInr": "16352.19",
+        "rawPayableInr": "16826403.51",
+        "finalPayableInr": "16826404",
+        "roundOffInr": "0.49"
+      },
+      "exactRational": {
+        "rateUnits": "90/1",
+        "baseRateInrPerPricingUnit": "181691/1",
+        "baseValueInr": "16352190/1",
+        "gstInr": "4905657/10",
+        "tdsInr": "1635219/100",
+        "rawPayableInr": "1682640351/100",
+        "finalPayableInr": "16826404/1",
+        "roundOffInr": "49/100"
+      }
+    },
+    {
+      "id": "OUTRIGHT-GOLD-PURCHASE",
+      "inputs": {
+        "metal": "GOLD",
+        "direction": "PURCHASE",
+        "pricingMethod": "OUTRIGHT",
+        "nominalKg": "1",
+        "priceBasis": "INR_PER_10G",
+        "gstFraction": "0.03",
+        "tdsApplicable": false,
+        "tdsFraction": "0",
+        "inclusiveRateInrPerPricingUnit": "103"
+      },
+      "expected": {
+        "rateUnits": "100",
+        "baseRateInrPerPricingUnit": "100",
+        "baseValueInr": "10000",
+        "gstInr": "300",
+        "tdsInr": "0",
+        "rawPayableInr": "10300",
+        "finalPayableInr": "10300",
+        "roundOffInr": "0"
+      },
+      "exactRational": {
+        "rateUnits": "100/1",
+        "baseRateInrPerPricingUnit": "100/1",
+        "baseValueInr": "10000/1",
+        "gstInr": "300/1",
+        "tdsInr": "0/1",
+        "rawPayableInr": "10300/1",
+        "finalPayableInr": "10300/1",
+        "roundOffInr": "0/1"
+      }
+    },
+    {
+      "id": "OUTRIGHT-SILVER-PURCHASE",
+      "inputs": {
+        "metal": "SILVER",
+        "direction": "PURCHASE",
+        "pricingMethod": "OUTRIGHT",
+        "nominalKg": "1",
+        "priceBasis": "INR_PER_KG",
+        "gstFraction": "0.03",
+        "tdsApplicable": false,
+        "tdsFraction": "0",
+        "inclusiveRateInrPerPricingUnit": "103"
+      },
+      "expected": {
+        "rateUnits": "1",
+        "baseRateInrPerPricingUnit": "100",
+        "baseValueInr": "100",
+        "gstInr": "3",
+        "tdsInr": "0",
+        "rawPayableInr": "103",
+        "finalPayableInr": "103",
+        "roundOffInr": "0"
+      },
+      "exactRational": {
+        "rateUnits": "1/1",
+        "baseRateInrPerPricingUnit": "100/1",
+        "baseValueInr": "100/1",
+        "gstInr": "3/1",
+        "tdsInr": "0/1",
+        "rawPayableInr": "103/1",
+        "finalPayableInr": "103/1",
+        "roundOffInr": "0/1"
+      }
+    }
+  ],
+  "roundingBoundaryCases": [
+    {
+      "rawInr": "1000.49",
+      "finalInr": "1000",
+      "roundOffInr": "-0.49"
+    },
+    {
+      "rawInr": "1000.50",
+      "finalInr": "1000",
+      "roundOffInr": "-0.5"
+    },
+    {
+      "rawInr": "1000.51",
+      "finalInr": "1001",
+      "roundOffInr": "0.49"
+    },
+    {
+      "rawInr": "-1000.49",
+      "finalInr": "-1000",
+      "roundOffInr": "0.49"
+    },
+    {
+      "rawInr": "-1000.50",
+      "finalInr": "-1000",
+      "roundOffInr": "0.5"
+    },
+    {
+      "rawInr": "-1000.51",
+      "finalInr": "-1001",
+      "roundOffInr": "-0.49"
+    },
+    {
+      "rawInr": "1000.50000000001",
+      "finalInr": "1001",
+      "roundOffInr": "0.49999999999"
+    },
+    {
+      "rawInr": "1000.49999999999",
+      "finalInr": "1000",
+      "roundOffInr": "-0.49999999999"
+    }
+  ]
+}

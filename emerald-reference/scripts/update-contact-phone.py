@@ -1,0 +1,13 @@
+from pathlib import Path
+p=Path('src/Contacts.jsx');s=p.read_text(encoding='utf-8-sig')
+s=s.replace("import './contacts.css';","import './contacts.css';\nimport {normalizeCompanyPhone} from './contact-phone';")
+s=s.replace("reference:'DEMO-PRITAM-01',","reference:'DEMO-PRITAM-01',phone:'<INTERNATIONAL_PHONE>',").replace("reference:'DEMO-PRITAM-02',","reference:'DEMO-PRITAM-02',phone:'<INTERNATIONAL_PHONE>',").replace("reference:'DEMO-NAKODA-01',","reference:'DEMO-NAKODA-01',phone:'<INTERNATIONAL_PHONE>',")
+s=s.replace("reference:'',note:''","reference:'',phone:'',note:''")
+s=s.replace("const company={legal,reference,relationship", "const phone=normalizeCompanyPhone(form.phone);if(!phone)return setError('Enter a valid phone number with country code, for example +91 98765 43210.');const company={legal,reference,phone,relationship")
+s=s.replace("c.legal+' '+c.reference","c.legal+' '+c.reference+' '+c.phone")
+s=s.replace("view its companies and contacts.","view its companies and contacts. Each company has a WhatsApp number for trade confirmations; a number can be shared by several companies.")
+s=s.replace("<div><dt>Contacts / purpose notes</dt>","<div><dt>WhatsApp / trade confirmation phone</dt><dd><a href={'tel:'+c.phone}>{c.phone}</a><small className=\"contact-phone-help\">Illustrative number · trade confirmations and operational messages</small></dd></div><div><dt>Contacts / purpose notes</dt>")
+s=s.replace('<Field label="Contacts / purpose notes"', '<Field label="WhatsApp / trade confirmation phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" value={form.phone} onChange={put(\'phone\')} required help="Include country code. The same number may be used for multiple companies."/><Field label="Contacts / purpose notes"')
+s=s.replace('placeholder="Search nickname or company…"','placeholder="Search nickname, company or phone…"')
+s=s.replace('contacts and customer or supplier accounts.', 'contacts, a required WhatsApp phone number and customer or supplier accounts. The phone is not a unique company identifier. Saving a number does not send a WhatsApp message.')
+p.write_text(s,encoding='utf-8')

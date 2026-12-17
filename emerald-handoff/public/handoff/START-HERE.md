@@ -1,0 +1,9 @@
+# BBDM Emerald Treasury implementation design handoff
+
+Start with index.html, then the detailed design specification. The high fidelity and wireframe atlases each contain 69 default screen views: 23 screens across phone, iPad and laptop. Individual full-height PNGs are supplied. Atlas export places bottom navigation after the document so it cannot obscure fields; the interactive touch application keeps navigation fixed at the viewport bottom. The interactive Vite website is a separate sibling project source; start it with npm install and npm run dev -- --port 4174.
+
+Exact styling: styles.css. Fonts: local WOFF2 and SIL OFL licenses under fonts/. Tokens: design-tokens.json. Complete field/action/state contracts: screen-contracts.json. Actual rendered positions, dimensions and computed styles: measurements.json. Browser evidence is not backend acceptance.
+
+Authority: selected Emerald/sage appearance and latest user responsive decisions override earlier palette proposals. The v1.3 source requirements copied in source-references preserve production business rules, gates and API contract. Reference Rate replaces MCX. Manual remaining money is independently entered. Current selected design does not authorize hard deletion of protected business history. Latest confirmed cancellation and offset decisions take precedence over earlier G09 text; phase-one advisory payment takes precedence over earlier G10 approval language.
+
+Production gates are explicit: do not guess tax/rounding, physical application of prior carry, final document identity/numbering, key access/hosting/cutover policies or irreversible commercial hard Delete/Undo. Implement the defined blocked/draft state until owners decide. The mockup is local illustrative behavior only, with no authentication, durable backend, real uploads or external integration.

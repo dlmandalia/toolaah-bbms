@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "date": "2026-11-07",
+  "selectedReference": "source-references/selected-emerald.png",
+  "units": "CSS px unless stated",
+  "colors": {
+    "emerald": "#123C32",
+    "forest": "#092A24",
+    "parchment": "#F5F1E7",
+    "surface": "#FFFCF5",
+    "sage": "#E4EFCF",
+    "sage-outline": "#8EA85C",
+    "gold": "#C8A45E",
+    "gold-light": "#F4DC9F",
+    "ink": "#172B25",
+    "muted": "#536259",
+    "danger": "#A72938",
+    "danger-bg": "#FCECEF",
+    "line": "#D8DBCC",
+    "success": "#216544",
+    "success-bg": "#E3F1E7",
+    "warning": "#78521C",
+    "warning-bg": "#FAEBCB"
+  },
+  "font": {
+    "body": "Inter",
+    "brand": "Cormorant Garamond",
+    "weights": [
+      400,
+      600,
+      700
+    ],
+    "delivery": "self hosted WOFF2 with SIL OFL license",
+    "brandUsage": "BBDM wordmark only; no serif data values"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "breakpoints": {
+    "phone": "320–599",
+    "ipad": "600–1199",
+    "laptop": "1200+",
+    "captureSizes": {
+      "phone": [
+        390,
+        844
+      ],
+      "ipad": [
+        834,
+        1194
+      ],
+      "laptop": [
+        1440,
+        1024
+      ]
+    }
+  },
+  "sourceOfExactGeometry": "styles.css and measurements.json; content-dependent heights grow naturally",
+  "interaction": {
+    "touchTarget": 48,
+    "desktopButton": 44,
+    "actionGap": 8,
+    "fieldHeight": 48,
+    "fieldLabelGap": 8,
+    "focusOutline": 3,
+    "focusOffset": 3,
+    "radiusControl": 8,
+    "toastDurationMs": 5000,
+    "headerScroll": "header scrolls with document",
+    "touchNav": "fixed bottom; reserve content padding and safe area",
+    "dateTimezone": "Asia/Kolkata"
+  }
+}

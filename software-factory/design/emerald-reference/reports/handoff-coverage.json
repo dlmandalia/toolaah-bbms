@@ -1,0 +1,17 @@
+{
+  "screens": 23,
+  "designedFields": 119,
+  "designedActions": 76,
+  "ssrDefaultControls": 109,
+  "ssrDefaultButtons": 361,
+  "explicitOpenBusinessDecisions": [
+    "G01/G02 formulas and rounding",
+    "G04 approved document templates",
+    "G05 bar identity convention",
+    "G06 production credential policy",
+    "G07 backup/restore evidence",
+    "Screen-specific accountant/settlement treatment where flagged"
+  ],
+  "verificationBoundary": "Prescribed design treatments are deterministic specifications, not a claim every conditional state is runtime verified. Default controls are SSR evidence. Browser interactions and screenshot checks are separately reported.",
+  "contactsRevision": "Nickname hierarchy; required non-unique normalized international company phone; no verification or WhatsApp sending; future message context scoped to company and trade reference. Earlier Contacts requirements preserved separately as legacy traceability."
+}

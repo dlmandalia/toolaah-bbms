@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "owner": {
+      "type": "string",
+      "enum": [
+        "Sugriva",
+        "Guha",
+        "Shabari",
+        "Sumantra",
+        "Nala",
+        "Hanuman"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "review_only"
+      ]
+    }
+  },
+  "required": [
+    "owner",
+    "reason",
+    "question",
+    "action"
+  ]
+}

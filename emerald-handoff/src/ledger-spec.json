@@ -1,0 +1,1120 @@
+[
+  {
+    "id": "SCR-03",
+    "title": "Overview",
+    "purpose": "Daily operational entry point preserving the approved dashboard grouping and seven primary areas.",
+    "fields": [
+      {
+        "name": "Business date",
+        "type": "date",
+        "required": true,
+        "default": "Current Asia/Kolkata business date",
+        "validation": "Valid calendar date; historical view uses observations known as of that date.",
+        "help": "Date changes the view only; it never schedules or confirms a delivery."
+      },
+      {
+        "name": "Company search",
+        "type": "search",
+        "required": false,
+        "default": "Empty",
+        "validation": "Match legal company name or nickname; do not silently select ambiguous company.",
+        "help": "Result opens the exact company ledger or contact record."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Create booking",
+        "trigger": "Global primary action",
+        "result": "Open SCR-07 with no inferred legal company.",
+        "validation": "Authentication required in production."
+      },
+      {
+        "label": "Allocate bars",
+        "trigger": "Selected delivery row",
+        "result": "Open SCR-11 with delivery identity.",
+        "validation": "Selection remains unconfirmed."
+      },
+      {
+        "label": "Pending rates",
+        "trigger": "Attention item",
+        "result": "Open SCR-09 filtered to pending quantity.",
+        "validation": "Unfixed totals excluded from finalized monetary amounts."
+      }
+    ],
+    "states": [
+      {
+        "name": "Populated",
+        "behavior": "Show nominal booked, selected and explicitly confirmed quantities separately."
+      },
+      {
+        "name": "No trades",
+        "behavior": "Zero metrics, guidance and Create booking action; unknown money never becomes zero."
+      },
+      {
+        "name": "Partial failure",
+        "behavior": "Retain available sections and show affected section retry."
+      }
+    ],
+    "responsive": {
+      "phone": "One column at 320–599px; metric pairs may become one at narrow widths; selected-delivery records become labelled cards; 16px gutters.",
+      "tablet": "600–1199px: compact navigation rail, two-column metric grouping; operational records stay inline cards, not detached details.",
+      "desktop": "1200px+: seven horizontal primary tabs, three metric columns, comparison table for selected deliveries."
+    },
+    "rules": [
+      "Counts identify whether bookings, companies or quantities.",
+      "Keep metal quantity and money metrics separate.",
+      "No automatic completion by date passage.",
+      "Manual remaining money is independently observed and dated; do not compute billed minus received."
+    ],
+    "variants": [
+      {
+        "steps": [
+          "Open SCR-03 in the populated scenario. Locate Global primary action. Activate Create booking by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Open SCR-07 with no inferred legal company.",
+          "Authentication required in production.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Create booking"
+      },
+      {
+        "steps": [
+          "Open SCR-03 in the populated scenario. Locate Selected delivery row. Activate Allocate bars by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Open SCR-11 with delivery identity.",
+          "Selection remains unconfirmed.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Allocate bars"
+      },
+      {
+        "steps": [
+          "Open SCR-03 in the populated scenario. Locate Attention item. Activate Pending rates by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Open SCR-09 filtered to pending quantity.",
+          "Unfixed totals excluded from finalized monetary amounts.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Pending rates"
+      },
+      {
+        "steps": [
+          "Enter invalid or missing required inputs.",
+          "Activate the primary action.",
+          "Correct the values and retry."
+        ],
+        "expected": [
+          "Show specific inline errors and retain all other entered values.",
+          "Do not change quantities, money, allocation or confirmed status after failure.",
+          "On production network retry reuse the same idempotency key; stale-version responses preserve comparison inputs."
+        ],
+        "name": "Validation / recoverable failure"
+      },
+      {
+        "steps": [
+          "Review at 390, 834 and 1440 CSS pixels.",
+          "Expand a legal company and one original booking where present."
+        ],
+        "expected": [
+          "Pale sage booking headers and green outlines remain consistent.",
+          "Sub-bookings appear inline beneath their parent on phone and iPad; no detached detail pane.",
+          "Labels and essential actions remain readable without horizontal page overflow."
+        ],
+        "name": "Responsive tree parity"
+      }
+    ],
+    "geometry": {
+      "layout": "Mobile-first main content; 16px phone / 24px tablet / 32px desktop gutters. Single column below 600px. Two-column form grid at 600px; desktop comparisons at 1200px.",
+      "primaryAction": "Gold primary button, minimum 48px touch / 44px desktop high, 16px inline padding; explicit text, rightmost in desktop action row and first/full-width as required on phone. Secondary actions retain 8px gaps.",
+      "spacing": "4px token unit; 8px control/action gap; 12px compact fact gap; 16px card padding; 24px section gap; 32px major section separation. 48px touch / 44px desktop minimum button height; fields remain 48px.",
+      "columns": "Phone facts 1–2 columns by available width; tablet facts 2–3 columns; desktop 3–4. No fixed-width fields. Label 14px/20px; input/body 16px/24px; numeric values use tabular figures."
+    },
+    "coverage": {
+      "notImplemented": [
+        "Representative daily fixture dataset; production API-driven historical queries and audit snapshots remain implementation requirements."
+      ],
+      "kind": "Interactive design demonstration plus normative production interaction contract",
+      "implemented": [
+        "Responsive Emerald surfaces, visible labelled controls, navigation, local validation and representative states",
+        "Business-date and company relationship controls update representative metrics and legal-company list.",
+        "Lower delivery workflow examples are explicitly labelled independent previews; selected date/relationship filters apply to top metrics and company list."
+      ]
+    }
+  },
+  {
+    "id": "SCR-04",
+    "title": "Today",
+    "purpose": "Compare booking-date sales/purchases with entry-date operational money movement.",
+    "fields": [
+      {
+        "name": "Business date",
+        "type": "date",
+        "required": true,
+        "default": "Current Asia/Kolkata date",
+        "validation": "Calendar date; no appointment/time scheduling.",
+        "help": "Trade totals use booking date; money movement uses entry date."
+      },
+      {
+        "name": "Direction filter",
+        "type": "segmented select",
+        "required": true,
+        "default": "All",
+        "validation": "All, Sales, Purchases; money direction remains explicit Receipt or Payment.",
+        "help": "Filter never changes source records."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Open booking",
+        "trigger": "Trade row action",
+        "result": "Open exact booking under SCR-05/06 legal company tree.",
+        "validation": "Preserve original booking reference."
+      },
+      {
+        "label": "Open receipt / payment",
+        "trigger": "Money activity row",
+        "result": "SCR-16 selected dated entry.",
+        "validation": "Do not infer remaining balance from entry."
+      }
+    ],
+    "states": [
+      {
+        "name": "No activity",
+        "behavior": "State selected date and show Create booking / Record money action."
+      },
+      {
+        "name": "Historical",
+        "behavior": "Display historical entries and as-of observation, never current money substituted silently."
+      }
+    ],
+    "responsive": {
+      "phone": "Date and direction controls stack; four metal summary tiles become a single/two-column grid; trade and movement rows use labelled cards.",
+      "tablet": "Two summary columns; purchase and sale content can stack without truncation; every action stays visible.",
+      "desktop": "Four summary metrics; purchase and sale comparison followed by money movement table."
+    },
+    "rules": [
+      "Net cash movement means receipts less payments for date, not a legal accounting balance.",
+      "Show INR Indian grouping and explicit metal units.",
+      "Chronological activity uses Asia/Kolkata display time."
+    ],
+    "variants": [
+      {
+        "steps": [
+          "Open SCR-04 in the populated scenario. Locate Trade row action. Activate Open booking by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Open exact booking under SCR-05/06 legal company tree.",
+          "Preserve original booking reference.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Open booking"
+      },
+      {
+        "steps": [
+          "Open SCR-04 in the populated scenario. Locate Money activity row. Activate Open receipt / payment by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "SCR-16 selected dated entry.",
+          "Do not infer remaining balance from entry.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Open receipt / payment"
+      },
+      {
+        "steps": [
+          "Enter invalid or missing required inputs.",
+          "Activate the primary action.",
+          "Correct the values and retry."
+        ],
+        "expected": [
+          "Show specific inline errors and retain all other entered values.",
+          "Do not change quantities, money, allocation or confirmed status after failure.",
+          "On production network retry reuse the same idempotency key; stale-version responses preserve comparison inputs."
+        ],
+        "name": "Validation / recoverable failure"
+      },
+      {
+        "steps": [
+          "Review at 390, 834 and 1440 CSS pixels.",
+          "Expand a legal company and one original booking where present."
+        ],
+        "expected": [
+          "Pale sage booking headers and green outlines remain consistent.",
+          "Sub-bookings appear inline beneath their parent on phone and iPad; no detached detail pane.",
+          "Labels and essential actions remain readable without horizontal page overflow."
+        ],
+        "name": "Responsive tree parity"
+      }
+    ],
+    "geometry": {
+      "layout": "Mobile-first main content; 16px phone / 24px tablet / 32px desktop gutters. Single column below 600px. Two-column form grid at 600px; desktop comparisons at 1200px.",
+      "primaryAction": "Gold primary button, minimum 48px touch / 44px desktop high, 16px inline padding; explicit text, rightmost in desktop action row and first/full-width as required on phone. Secondary actions retain 8px gaps.",
+      "spacing": "4px token unit; 8px control/action gap; 12px compact fact gap; 16px card padding; 24px section gap; 32px major section separation. 48px touch / 44px desktop minimum button height; fields remain 48px.",
+      "columns": "Phone facts 1–2 columns by available width; tablet facts 2–3 columns; desktop 3–4. No fixed-width fields. Label 14px/20px; input/body 16px/24px; numeric values use tabular figures."
+    },
+    "coverage": {
+      "notImplemented": [
+        "Production daily query, actual timezone timestamps and ledger persistence are required."
+      ],
+      "kind": "Interactive design demonstration plus normative production interaction contract",
+      "implemented": [
+        "Responsive Emerald surfaces, visible labelled controls, navigation, local validation and representative states",
+        "Changing away from 07 Nov 2026 shows empty trade/money records and zero activity metrics."
+      ]
+    }
+  },
+  {
+    "id": "SCR-05",
+    "title": "Gold Ledger",
+    "purpose": "Gold customer sales and supplier purchases organized as legal-company to original-booking trees.",
+    "fields": [
+      {
+        "name": "Relationship",
+        "type": "segmented tabs",
+        "required": true,
+        "default": "Customers / Sales",
+        "validation": "SALE and PURCHASE sections are distinct.",
+        "help": "Supplier view labels confirmed receipts, not client deliveries."
+      },
+      {
+        "name": "Search",
+        "type": "search",
+        "required": false,
+        "default": "Empty",
+        "validation": "Case-insensitive company, nickname, booking reference match.",
+        "help": "No matches produces a clearable empty state."
+      },
+      {
+        "name": "Original quantity",
+        "type": "read-only kg",
+        "required": true,
+        "default": "Stored booking quantity",
+        "validation": "Three displayed decimals; never replaced by a portion quantity.",
+        "help": "Selected, confirmed and available-to-select are separate values."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Expand legal company",
+        "trigger": "Company summary button",
+        "result": "Reveal original bookings directly beneath summary.",
+        "validation": "Expose aria-expanded; Enter and Space supported."
+      },
+      {
+        "label": "Select delivery / receipt",
+        "trigger": "Booking row action",
+        "result": "Reveal SCR-08 immediately beneath that booking.",
+        "validation": "Disable if available-to-select is zero."
+      },
+      {
+        "label": "Edit",
+        "trigger": "Booking action",
+        "result": "SCR-07 with original inputs and protected issued fields.",
+        "validation": "Cannot reduce below confirmed quantity or overwrite issued representation."
+      },
+      {
+        "label": "Delete",
+        "trigger": "Explicit red outlined action beside Edit",
+        "result": "Hide row locally and offer Undo demo; no server deletion.",
+        "validation": "Session-only recoverable specimen. Production uses outstanding-only cancellation per latest Q&A; issued and confirmed history is preserved."
+      },
+      {
+        "label": "Undo delete",
+        "trigger": "Contextual notice",
+        "result": "Restore exact local demo record.",
+        "validation": "No production cancellation or restoration semantics implied."
+      }
+    ],
+    "states": [
+      {
+        "name": "Expanded",
+        "behavior": "Light sage header #E4EFCF and green outline #8EA85C are identical across phone, iPad and laptop."
+      },
+      {
+        "name": "Unfixed",
+        "behavior": "Text badge Rate pending; no invented net rate or finalized value."
+      },
+      {
+        "name": "Partial fulfilment",
+        "behavior": "Original booking stays visible above dated portions and derived remaining nominal."
+      },
+      {
+        "name": "Fully selected",
+        "behavior": "Disable new selection; existing selected and confirmed totals still visible."
+      }
+    ],
+    "responsive": {
+      "phone": "Single company accordion. Sub-booking cards inline immediately under party; booking reference/status header, labelled facts, Select/Edit/Delete actions wrap with 8px gaps.",
+      "tablet": "Same inline parent/child tree and sage surface as phone/desktop. No separate master/detail panel. Facts use two/three columns as space permits.",
+      "desktop": "Dense tree comparison with explicit labels; preserve hierarchy and shared sage booking header. Actions always visible; no hover dependency."
+    },
+    "rules": [
+      "Gold net rate displayed ₹/10g, quantities kg.",
+      "Remaining unconfirmed = original minus confirmed; available-to-select also subtracts existing selections.",
+      "Selecting does not complete delivery.",
+      "Financial amounts and receipt amounts never imply manual remaining money."
+    ],
+    "variants": [
+      {
+        "steps": [
+          "Open SCR-05 in the populated scenario. Locate Company summary button. Activate Expand legal company by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Reveal original bookings directly beneath summary.",
+          "Expose aria-expanded; Enter and Space supported.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Expand legal company"
+      },
+      {
+        "steps": [
+          "Open SCR-05 in the populated scenario. Locate Booking row action. Activate Select delivery / receipt by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Reveal SCR-08 immediately beneath that booking.",
+          "Disable if available-to-select is zero.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Select delivery / receipt"
+      },
+      {
+        "steps": [
+          "Open SCR-05 in the populated scenario. Locate Booking action. Activate Edit by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "SCR-07 with original inputs and protected issued fields.",
+          "Cannot reduce below confirmed quantity or overwrite issued representation.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Edit"
+      },
+      {
+        "steps": [
+          "Open SCR-05 in the populated scenario. Locate Explicit red outlined action beside Edit. Activate Delete by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Hide row locally and offer Undo demo; no server deletion.",
+          "Session-only recoverable specimen. Production uses outstanding-only cancellation per latest Q&A; issued and confirmed history is preserved.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Delete"
+      },
+      {
+        "steps": [
+          "Open SCR-05 in the populated scenario. Locate Contextual notice. Activate Undo delete by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Restore exact local demo record.",
+          "No production cancellation or restoration semantics implied.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Undo delete"
+      },
+      {
+        "steps": [
+          "Enter invalid or missing required inputs.",
+          "Activate the primary action.",
+          "Correct the values and retry."
+        ],
+        "expected": [
+          "Show specific inline errors and retain all other entered values.",
+          "Do not change quantities, money, allocation or confirmed status after failure.",
+          "On production network retry reuse the same idempotency key; stale-version responses preserve comparison inputs."
+        ],
+        "name": "Validation / recoverable failure"
+      },
+      {
+        "steps": [
+          "Review at 390, 834 and 1440 CSS pixels.",
+          "Expand a legal company and one original booking where present."
+        ],
+        "expected": [
+          "Pale sage booking headers and green outlines remain consistent.",
+          "Sub-bookings appear inline beneath their parent on phone and iPad; no detached detail pane.",
+          "Labels and essential actions remain readable without horizontal page overflow."
+        ],
+        "name": "Responsive tree parity"
+      }
+    ],
+    "geometry": {
+      "layout": "Legal-company accordion spans content width. Party summary 16px padding with wrapped facts. Expanded booking list inset 16px on tablet/desktop, 8px phone; 12px between booking cards. Every child stays beneath its parent.",
+      "primaryAction": "Gold primary button, minimum 48px touch / 44px desktop high, 16px inline padding; explicit text, rightmost in desktop action row and first/full-width as required on phone. Secondary actions retain 8px gaps.",
+      "spacing": "4px token unit; 8px control/action gap; 12px compact fact gap; 16px card padding; 24px section gap; 32px major section separation. 48px touch / 44px desktop minimum button height; fields remain 48px.",
+      "columns": "Party summary uses wrapping grid; booking facts 2 columns phone when each reaches 136px, 3 tablet, 4 desktop. Booking header 48px minimum, reference left/status right; action row wraps at 8px gaps."
+    },
+    "coverage": {
+      "notImplemented": [
+        "Authenticated API requests, persistence, concurrency/version enforcement and financial/stock transactions are production requirements, not implemented by this local mockup.",
+        "Portion history is representative; issued-field freeze and commercial cancellation remain production policy."
+      ],
+      "kind": "Interactive design demonstration plus normative production interaction contract",
+      "implemented": [
+        "Responsive Emerald surfaces, visible labelled controls, navigation, local validation and representative states",
+        "Local search, parent expansion, edit save, selection, demo delete and undo",
+        "Desktop dated-portions disclosure remains directly within original-booking tree, matching touch history."
+      ]
+    }
+  },
+  {
+    "id": "SCR-06",
+    "title": "Silver Ledger",
+    "purpose": "Silver sale/purchase trees with nominal peti/kg, actual physical weight and separate customer/supplier weight accounts.",
+    "fields": [
+      {
+        "name": "Relationship",
+        "type": "segmented tabs",
+        "required": true,
+        "default": "Customers / Sales",
+        "validation": "Customer and supplier accounts never netted.",
+        "help": "Each balance belongs to one exact legal company and relationship."
+      },
+      {
+        "name": "Booked peti / kg",
+        "type": "read-only nominal quantity",
+        "required": true,
+        "default": "Booking source",
+        "validation": "1 peti = 30 kg nominal; actual weight separate.",
+        "help": "Show both units, explicit nominal labels."
+      },
+      {
+        "name": "Actual physical weight",
+        "type": "read-only kg or Unknown",
+        "required": false,
+        "default": "Unknown until intake/reconciliation",
+        "validation": "Unknown is not 0.000 kg.",
+        "help": "Nominal receipt may precede physical detail; keep reconciliation warning."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Select / Edit / Delete",
+        "trigger": "Inline booking actions",
+        "result": "Same behavior as SCR-05; supplier action routes incoming receipt.",
+        "validation": "Original booking and dated portions retained; hard deletion of protected history prohibited; outstanding-only cancellation follows latest Q&A."
+      },
+      {
+        "label": "Carried-weight account",
+        "trigger": "Customer/supplier weight account action",
+        "result": "SCR-15 scoped to legal company and relationship.",
+        "validation": "Never silently net customer and supplier directions."
+      },
+      {
+        "label": "Settle weight difference",
+        "trigger": "Receipt weight summary",
+        "result": "SCR-14 linked to known receipt and actual physical scope.",
+        "validation": "Chosen treatment posts only once; unknown actual stays warning."
+      }
+    ],
+    "states": [
+      {
+        "name": "Projected balance",
+        "behavior": "Label preview separately from posted balance."
+      },
+      {
+        "name": "Known nominal / unknown actual",
+        "behavior": "Keep actual Unknown and show reconciliation action, no implied weight posting."
+      },
+      {
+        "name": "Pending pricing",
+        "behavior": "Rate pending badge; preserve premium and original quantity."
+      }
+    ],
+    "responsive": {
+      "phone": "Inline company→booking cards, separate relationship selection, peti and nominal kg alongside actual kg labels.",
+      "tablet": "Exact same inline tree and sage headers; no detached booking detail pane.",
+      "desktop": "Tree comparison table/cards with nominal, confirmed, selected and actual distinct; relationship links stay visible."
+    },
+    "rules": [
+      "Silver prices ₹/kg.",
+      "Carry all, price all, price part/carry rest and NOT_CHOSEN supported by linked settlement screen.",
+      "Previous carry can be priced later; future physical application is separately gated G03.",
+      "Late reconciliation never increments nominal confirmation again."
+    ],
+    "variants": [
+      {
+        "steps": [
+          "Open SCR-06 in the populated scenario. Locate Inline booking actions. Activate Select / Edit / Delete by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Same behavior as SCR-05; supplier action routes incoming receipt.",
+          "Original booking and dated portions retained; hard deletion of protected history prohibited; outstanding-only cancellation follows latest Q&A.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Select / Edit / Delete"
+      },
+      {
+        "steps": [
+          "Open SCR-06 in the populated scenario. Locate Customer/supplier weight account action. Activate Carried-weight account by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "SCR-15 scoped to legal company and relationship.",
+          "Never silently net customer and supplier directions.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Carried-weight account"
+      },
+      {
+        "steps": [
+          "Open SCR-06 in the populated scenario. Locate Receipt weight summary. Activate Settle weight difference by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "SCR-14 linked to known receipt and actual physical scope.",
+          "Chosen treatment posts only once; unknown actual stays warning.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Settle weight difference"
+      },
+      {
+        "steps": [
+          "Enter invalid or missing required inputs.",
+          "Activate the primary action.",
+          "Correct the values and retry."
+        ],
+        "expected": [
+          "Show specific inline errors and retain all other entered values.",
+          "Do not change quantities, money, allocation or confirmed status after failure.",
+          "On production network retry reuse the same idempotency key; stale-version responses preserve comparison inputs."
+        ],
+        "name": "Validation / recoverable failure"
+      },
+      {
+        "steps": [
+          "Review at 390, 834 and 1440 CSS pixels.",
+          "Expand a legal company and one original booking where present."
+        ],
+        "expected": [
+          "Pale sage booking headers and green outlines remain consistent.",
+          "Sub-bookings appear inline beneath their parent on phone and iPad; no detached detail pane.",
+          "Labels and essential actions remain readable without horizontal page overflow."
+        ],
+        "name": "Responsive tree parity"
+      }
+    ],
+    "geometry": {
+      "layout": "Legal-company accordion spans content width. Party summary 16px padding with wrapped facts. Expanded booking list inset 16px on tablet/desktop, 8px phone; 12px between booking cards. Every child stays beneath its parent.",
+      "primaryAction": "Gold primary button, minimum 48px touch / 44px desktop high, 16px inline padding; explicit text, rightmost in desktop action row and first/full-width as required on phone. Secondary actions retain 8px gaps.",
+      "spacing": "4px token unit; 8px control/action gap; 12px compact fact gap; 16px card padding; 24px section gap; 32px major section separation. 48px touch / 44px desktop minimum button height; fields remain 48px.",
+      "columns": "Party summary uses wrapping grid; booking facts 2 columns phone when each reaches 136px, 3 tablet, 4 desktop. Booking header 48px minimum, reference left/status right; action row wraps at 8px gaps."
+    },
+    "coverage": {
+      "notImplemented": [
+        "Authenticated API requests, persistence, concurrency/version enforcement and financial/stock transactions are production requirements, not implemented by this local mockup.",
+        "Physical histories and weight-account company context are representative fixtures."
+      ],
+      "kind": "Interactive design demonstration plus normative production interaction contract",
+      "implemented": [
+        "Responsive Emerald surfaces, visible labelled controls, navigation, local validation and representative states",
+        "Local search, inline original bookings, selection, demo delete/undo, separate relationship routes",
+        "Desktop dated-portions disclosure remains directly within original-booking tree, matching touch history."
+      ]
+    }
+  },
+  {
+    "id": "SCR-07",
+    "title": "Booking create / edit",
+    "purpose": "Unambiguous legal-company booking input with explicit units and pricing method.",
+    "fields": [
+      {
+        "name": "Nickname",
+        "type": "lookup",
+        "required": true,
+        "default": "Empty or edit source",
+        "validation": "Resolve nickname to exact legal company before save; ambiguity blocks.",
+        "help": "Nickname is a grouping, not the contracting entity."
+      },
+      {
+        "name": "Legal company",
+        "type": "select",
+        "required": true,
+        "default": "No inferred company for new booking",
+        "validation": "Must exist in contacts and match selected relationship.",
+        "help": "Add/correct company through SCR-21."
+      },
+      {
+        "name": "Direction",
+        "type": "select",
+        "required": true,
+        "default": "SALE unless launched from Purchases",
+        "validation": "SALE or PURCHASE.",
+        "help": "Affects downstream delivery versus incoming supplier workflow."
+      },
+      {
+        "name": "Metal",
+        "type": "select",
+        "required": true,
+        "default": "Launch context",
+        "validation": "Gold or Silver; changes rate basis and nominal peti helper.",
+        "help": "Gold ₹/10g; Silver ₹/kg."
+      },
+      {
+        "name": "Product / planned bar size",
+        "type": "text/select",
+        "required": true,
+        "default": "Deployment product catalogue",
+        "validation": "Valid configured size; actual bars separate.",
+        "help": "Planned units do not constitute physical allocation."
+      },
+      {
+        "name": "Booking date",
+        "type": "date",
+        "required": true,
+        "default": "Current Asia/Kolkata date",
+        "validation": "Valid effective business date.",
+        "help": "Audit recorded-at time remains separate."
+      },
+      {
+        "name": "Nominal quantity (kg)",
+        "type": "decimal",
+        "required": true,
+        "default": "Empty",
+        "validation": ">0; edit cannot reduce below confirmed; retain precise decimal source.",
+        "help": "Silver helper shows quantity / 30 peti."
+      },
+      {
+        "name": "Pricing method",
+        "type": "select",
+        "required": true,
+        "default": "Reference Rate + premium",
+        "validation": "Reference Rate + premium, Premium only, Outright.",
+        "help": "No live trading or limit orders."
+      },
+      {
+        "name": "Signed premium / discount",
+        "type": "decimal INR per basis",
+        "required": true,
+        "default": "0",
+        "validation": "Finite signed decimal; minus is discount.",
+        "help": "Applied to confirmed Reference Rate."
+      },
+      {
+        "name": "Confirmed Reference Rate",
+        "type": "decimal INR per basis",
+        "required": false,
+        "default": "Empty",
+        "validation": "Required positive for fixed Reference Rate method; final net rate positive.",
+        "help": "Premium-only bookings remain unfixed."
+      },
+      {
+        "name": "Outright quote",
+        "type": "decimal INR per basis",
+        "required": false,
+        "default": "Empty",
+        "validation": "Required positive for Outright; approved tax profile controls calculation.",
+        "help": "GST-inclusive quote handling follows approved formula; no TDS in initial outright profile."
+      },
+      {
+        "name": "Notes",
+        "type": "multiline text",
+        "required": false,
+        "default": "Empty",
+        "validation": "Preserve input on failed save; encode output safely.",
+        "help": "Record commercial context without implying payment evidence."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Save booking",
+        "trigger": "Primary submit",
+        "result": "Validate; save draft demo or authenticated production command; return to relevant ledger.",
+        "validation": "Missing company/date/product or invalid quantity/pricing blocks; focus first error and linked summary."
+      },
+      {
+        "label": "Cancel",
+        "trigger": "Secondary button",
+        "result": "Return to launch context; dirty production form asks to discard or stay.",
+        "validation": "Only unsaved form is discarded; no booking cancellation."
+      }
+    ],
+    "states": [
+      {
+        "name": "New",
+        "behavior": "Defaults from launch metal/direction only; explicit legal company required."
+      },
+      {
+        "name": "Edit protected",
+        "behavior": "Issued fields read-only with reason; correction follows proper history flow."
+      },
+      {
+        "name": "Pending save",
+        "behavior": "Disable repeated submit and show progress; preserve idempotency key on retry."
+      },
+      {
+        "name": "Stale version",
+        "behavior": "Show comparison/reload; preserve editable user inputs, never silently overwrite."
+      }
+    ],
+    "responsive": {
+      "phone": "One-column labelled fields, rate summary below inputs, full-width primary with accessible bottom clearance.",
+      "tablet": "Two-column input grid where labels fit; rate summary remains in reading order.",
+      "desktop": "Grouped commercial/pricing sections and adjacent summary allowed; 720–960px form reading width."
+    },
+    "rules": [
+      "Unapproved formula/rounding profiles block affected live issue, not unrelated bookkeeping.",
+      "Original booking lineage retained on edits.",
+      "Use decimal strings in production APIs; rounding only at approved display/issue stage."
+    ],
+    "variants": [
+      {
+        "steps": [
+          "Open SCR-07 in the populated scenario. Locate Primary submit. Activate Save booking by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Validate; save draft demo or authenticated production command; return to relevant ledger.",
+          "Missing company/date/product or invalid quantity/pricing blocks; focus first error and linked summary.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Save booking"
+      },
+      {
+        "steps": [
+          "Open SCR-07 in the populated scenario. Locate Secondary button. Activate Cancel by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Return to launch context; dirty production form asks to discard or stay.",
+          "Only unsaved form is discarded; no booking cancellation.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Cancel"
+      },
+      {
+        "steps": [
+          "Enter invalid or missing required inputs.",
+          "Activate the primary action.",
+          "Correct the values and retry."
+        ],
+        "expected": [
+          "Show specific inline errors and retain all other entered values.",
+          "Do not change quantities, money, allocation or confirmed status after failure.",
+          "On production network retry reuse the same idempotency key; stale-version responses preserve comparison inputs."
+        ],
+        "name": "Validation / recoverable failure"
+      },
+      {
+        "steps": [
+          "Review at 390, 834 and 1440 CSS pixels.",
+          "Expand a legal company and one original booking where present."
+        ],
+        "expected": [
+          "Pale sage booking headers and green outlines remain consistent.",
+          "Sub-bookings appear inline beneath their parent on phone and iPad; no detached detail pane.",
+          "Labels and essential actions remain readable without horizontal page overflow."
+        ],
+        "name": "Responsive tree parity"
+      }
+    ],
+    "geometry": {
+      "layout": "Mobile-first main content; 16px phone / 24px tablet / 32px desktop gutters. Single column below 600px. Two-column form grid at 600px; desktop comparisons at 1200px.",
+      "primaryAction": "Gold primary button, minimum 48px touch / 44px desktop high, 16px inline padding; explicit text, rightmost in desktop action row and first/full-width as required on phone. Secondary actions retain 8px gaps.",
+      "spacing": "4px token unit; 8px control/action gap; 12px compact fact gap; 16px card padding; 24px section gap; 32px major section separation. 48px touch / 44px desktop minimum button height; fields remain 48px.",
+      "columns": "One column below 600px; two equal columns above 600px with 24px gap. Notes and pricing review span full width. Form readable width maximum 960px; per-field label-to-input 8px, input-to-help 4px."
+    },
+    "coverage": {
+      "notImplemented": [
+        "True issued document snapshots and backend enforcement remain production requirements."
+      ],
+      "kind": "Interactive design demonstration plus normative production interaction contract",
+      "implemented": [
+        "Responsive Emerald surfaces, visible labelled controls, navigation, local validation and representative states",
+        "Local create/edit save; positive pricing/quantity and confirmed/selected floor validation",
+        "Nickname selection maps exact legal company. Issued/confirmed state preview locks quantity/pricing and Save; Spot profile preview shows G01/G02 and disables Save."
+      ]
+    }
+  },
+  {
+    "id": "SCR-08",
+    "title": "Inline delivery selection",
+    "purpose": "Prepare a dated nominal portion directly under the source booking without completing delivery.",
+    "fields": [
+      {
+        "name": "Business date",
+        "type": "date",
+        "required": true,
+        "default": "Current Asia/Kolkata date",
+        "validation": "Valid date; never automatic receipt.",
+        "help": "Date describes preparation."
+      },
+      {
+        "name": "Selected nominal quantity (kg)",
+        "type": "decimal",
+        "required": true,
+        "default": "Available planned unit or empty",
+        "validation": ">0 and ≤original − confirmed − existing selected; concurrency revalidation on server.",
+        "help": "Show original, confirmed, already selected, available and projected remainder."
+      },
+      {
+        "name": "Planned units",
+        "type": "derived preview",
+        "required": true,
+        "default": "Gold planned size rows / silver peti rows",
+        "validation": "Must conserve chosen nominal quantity; not physical bar evidence.",
+        "help": "Actual stock allocation follows SCR-11."
+      },
+      {
+        "name": "Note",
+        "type": "text",
+        "required": false,
+        "default": "Empty",
+        "validation": "Retain on error.",
+        "help": "Preparation context only."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Save preparation",
+        "trigger": "Inline primary",
+        "result": "Create selected portion; keep confirmed unchanged; show complete contextual status.",
+        "validation": "Positive quantity/date and version check; pending prevents duplicates."
+      },
+      {
+        "label": "Cancel selection",
+        "trigger": "Inline secondary",
+        "result": "Close form, restore booking card and return focus to originating selection button.",
+        "validation": "Unsaved draft only; existing selections unchanged."
+      }
+    ],
+    "states": [
+      {
+        "name": "Zero available",
+        "behavior": "Disable new selection and explain existing selected/confirmed quantities."
+      },
+      {
+        "name": "Exceeded quantity",
+        "behavior": "Inline error states exact available maximum; preserve entered amount."
+      },
+      {
+        "name": "Saved",
+        "behavior": "Update selected and available values only; provide route to Delivery dashboard."
+      }
+    ],
+    "responsive": {
+      "phone": "Form expands immediately beneath booking card; stacked inputs and explicit action text.",
+      "tablet": "Same inline tree; inputs can span two columns, never detached detail pane.",
+      "desktop": "Inline full-width subrow beneath exact source booking; no modal required."
+    },
+    "rules": [
+      "Commercial root booking and pricing split are different from fulfilment portions.",
+      "No stock availability inferred from requested incoming documents.",
+      "Preparation does not authorize payment release or document issue."
+    ],
+    "variants": [
+      {
+        "steps": [
+          "Open SCR-08 in the populated scenario. Locate Inline primary. Activate Save preparation by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Create selected portion; keep confirmed unchanged; show complete contextual status.",
+          "Positive quantity/date and version check; pending prevents duplicates.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Save preparation"
+      },
+      {
+        "steps": [
+          "Open SCR-08 in the populated scenario. Locate Inline secondary. Activate Cancel selection by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Close form, restore booking card and return focus to originating selection button.",
+          "Unsaved draft only; existing selections unchanged.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Cancel selection"
+      },
+      {
+        "steps": [
+          "Enter invalid or missing required inputs.",
+          "Activate the primary action.",
+          "Correct the values and retry."
+        ],
+        "expected": [
+          "Show specific inline errors and retain all other entered values.",
+          "Do not change quantities, money, allocation or confirmed status after failure.",
+          "On production network retry reuse the same idempotency key; stale-version responses preserve comparison inputs."
+        ],
+        "name": "Validation / recoverable failure"
+      },
+      {
+        "steps": [
+          "Review at 390, 834 and 1440 CSS pixels.",
+          "Expand a legal company and one original booking where present."
+        ],
+        "expected": [
+          "Pale sage booking headers and green outlines remain consistent.",
+          "Sub-bookings appear inline beneath their parent on phone and iPad; no detached detail pane.",
+          "Labels and essential actions remain readable without horizontal page overflow."
+        ],
+        "name": "Responsive tree parity"
+      }
+    ],
+    "geometry": {
+      "layout": "Inline panel directly after source booking; 16px padding, 16px internal vertical gaps. Date/quantity/note fields stack below 600px and use equal columns when width permits.",
+      "primaryAction": "Gold primary button, minimum 48px touch / 44px desktop high, 16px inline padding; explicit text, rightmost in desktop action row and first/full-width as required on phone. Secondary actions retain 8px gaps.",
+      "spacing": "4px token unit; 8px control/action gap; 12px compact fact gap; 16px card padding; 24px section gap; 32px major section separation. 48px touch / 44px desktop minimum button height; fields remain 48px.",
+      "columns": "Phone facts 1–2 columns by available width; tablet facts 2–3 columns; desktop 3–4. No fixed-width fields. Label 14px/20px; input/body 16px/24px; numeric values use tabular figures."
+    },
+    "coverage": {
+      "notImplemented": [
+        "Authenticated API requests, persistence, concurrency/version enforcement and financial/stock transactions are production requirements, not implemented by this local mockup."
+      ],
+      "kind": "Interactive design demonstration plus normative production interaction contract",
+      "implemented": [
+        "Responsive Emerald surfaces, visible labelled controls, navigation, local validation and representative states",
+        "Available-quantity validation, projected remainder, date/note draft, save updates selected only",
+        "Save explicitly rejects missing business date, independently of browser form submission."
+      ]
+    }
+  },
+  {
+    "id": "SCR-09",
+    "title": "Reference Rate Pending / fixing",
+    "purpose": "Fix all or part of unfixed nominal quantity while retaining original quantity and rate lineage.",
+    "fields": [
+      {
+        "name": "Company / original booking",
+        "type": "read-only identity",
+        "required": true,
+        "default": "Pending item context",
+        "validation": "Exact company, metal, original reference and unfixed quantity.",
+        "help": "Never silently fix another legal company or portion."
+      },
+      {
+        "name": "Agreed premium",
+        "type": "read-only signed decimal",
+        "required": true,
+        "default": "Booking agreement",
+        "validation": "Basis matches metal.",
+        "help": "Net rate = Reference Rate + premium."
+      },
+      {
+        "name": "Confirmed Reference Rate",
+        "type": "decimal INR per basis",
+        "required": true,
+        "default": "Empty",
+        "validation": ">0 and resulting net rate >0.",
+        "help": "Manually agreed rate, not a live quote or order."
+      },
+      {
+        "name": "Quantity to fix (kg)",
+        "type": "decimal",
+        "required": true,
+        "default": "Remaining unfixed quantity",
+        "validation": ">0 and ≤unfixed; fixed + pending conserves original nominal.",
+        "help": "Partial fixing creates linked fixed and pending pricing portions."
+      },
+      {
+        "name": "Fixing date",
+        "type": "date",
+        "required": true,
+        "default": "Current Asia/Kolkata date",
+        "validation": "Valid business date.",
+        "help": "Recorded-at audit timestamp separate."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Save fixing",
+        "trigger": "Inline primary",
+        "result": "Review linked split preview; save fixed portion and retain pending remainder.",
+        "validation": "Version check; disable duplicate pending submit; no quantity creation."
+      },
+      {
+        "label": "View original booking",
+        "trigger": "Context link",
+        "result": "SCR-05/06 expanded root booking and portions.",
+        "validation": "Preserve reference identity."
+      }
+    ],
+    "states": [
+      {
+        "name": "All fixed",
+        "behavior": "Remove from pending queue and expose fixed history; show success with original reference."
+      },
+      {
+        "name": "Partially fixed",
+        "behavior": "Show linked fixed quantity/rate and remaining unfixed quantity."
+      },
+      {
+        "name": "No pending rates",
+        "behavior": "Positive empty guidance with ledger link, zero pending counts."
+      }
+    ],
+    "responsive": {
+      "phone": "Company cards; fixing inputs inline under pending booking with labelled split preview.",
+      "tablet": "Same hierarchy; two-column form only if labels remain complete.",
+      "desktop": "Pending comparison rows with inline fixing subrow; unit basis in every rate heading."
+    },
+    "rules": [
+      "Reference Rate replaces legacy MCX naming throughout current product.",
+      "Unfixed quantities excluded from finalized receivable/payable totals.",
+      "Fixing pricing does not select, issue or confirm physical delivery."
+    ],
+    "variants": [
+      {
+        "steps": [
+          "Open SCR-09 in the populated scenario. Locate Inline primary. Activate Save fixing by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "Review linked split preview; save fixed portion and retain pending remainder.",
+          "Version check; disable duplicate pending submit; no quantity creation.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "Save fixing"
+      },
+      {
+        "steps": [
+          "Open SCR-09 in the populated scenario. Locate Context link. Activate View original booking by touch, pointer, and keyboard."
+        ],
+        "expected": [
+          "SCR-05/06 expanded root booking and portions.",
+          "Preserve reference identity.",
+          "Focus remains visible; change is announced contextually without an unexpected focus jump."
+        ],
+        "name": "View original booking"
+      },
+      {
+        "steps": [
+          "Enter invalid or missing required inputs.",
+          "Activate the primary action.",
+          "Correct the values and retry."
+        ],
+        "expected": [
+          "Show specific inline errors and retain all other entered values.",
+          "Do not change quantities, money, allocation or confirmed status after failure.",
+          "On production network retry reuse the same idempotency key; stale-version responses preserve comparison inputs."
+        ],
+        "name": "Validation / recoverable failure"
+      },
+      {
+        "steps": [
+          "Review at 390, 834 and 1440 CSS pixels.",
+          "Expand a legal company and one original booking where present."
+        ],
+        "expected": [
+          "Pale sage booking headers and green outlines remain consistent.",
+          "Sub-bookings appear inline beneath their parent on phone and iPad; no detached detail pane.",
+          "Labels and essential actions remain readable without horizontal page overflow."
+        ],
+        "name": "Responsive tree parity"
+      }
+    ],
+    "geometry": {
+      "layout": "Inline panel directly after source booking; 16px padding, 16px internal vertical gaps. Date/quantity/note fields stack below 600px and use equal columns when width permits.",
+      "primaryAction": "Gold primary button, minimum 48px touch / 44px desktop high, 16px inline padding; explicit text, rightmost in desktop action row and first/full-width as required on phone. Secondary actions retain 8px gaps.",
+      "spacing": "4px token unit; 8px control/action gap; 12px compact fact gap; 16px card padding; 24px section gap; 32px major section separation. 48px touch / 44px desktop minimum button height; fields remain 48px.",
+      "columns": "Phone facts 1–2 columns by available width; tablet facts 2–3 columns; desktop 3–4. No fixed-width fields. Label 14px/20px; input/body 16px/24px; numeric values use tabular figures."
+    },
+    "coverage": {
+      "notImplemented": [
+        "Authenticated fixing transactions, audit lineage and concurrent version checks remain production requirements."
+      ],
+      "kind": "Interactive design demonstration plus normative production interaction contract",
+      "implemented": [
+        "Responsive Emerald surfaces, visible labelled controls, navigation, local validation and representative states",
+        "S-2106 partial/full fixing preview conserves original quantity and updates pending metric",
+        "Select S-2106 or S-2107; fix/reset either independently; total pending conserves original quantities."
+      ]
+    }
+  }
+]

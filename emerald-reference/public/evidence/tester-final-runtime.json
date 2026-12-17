@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "goldUndo": "pass immediate",
+    "silverUndo": "pass immediate",
+    "goldEdit": "142125 to142126 saved",
+    "preparation": "1kg prepared; delivered2 unchanged",
+    "silver": "360booked/0delivered/360pending; /kg;30kg nominal peti",
+    "primaryRates": "2/60 to1/30 to0/0",
+    "manualReceipt": "100received;73987.50 manual unchanged",
+    "nominal": "confirmed once;late reconciliation preservesnominal",
+    "shortfall": "documents reached withoutreviewnote",
+    "today": "06Nov label andempty fixtures afterfix",
+    "document320": {
+      "w": 320,
+      "sw": 320
+    },
+    "footer": false
+  },
+  "consoleWarningsErrors": [],
+  "limitations": [
+    "No durable backend/auth/live transaction tested",
+    "69route smoke covers default render/width/control inventory,not exhaustive action combinations",
+    "Supporting16 routes are extensions,not literal screenshot clones"
+  ]
+}

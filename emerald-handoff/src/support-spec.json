@@ -1,0 +1,1012 @@
+[
+  {
+    "id": "SCR-01",
+    "title": "Operator sign in",
+    "purpose": "Authenticate the single operating user; no registration or account-management scope.",
+    "fields": [
+      {
+        "name": "Operator identifier",
+        "type": "text",
+        "required": true,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Password",
+        "type": "password",
+        "required": true,
+        "default": "",
+        "validation": "Required; exact credential evaluated only by authentication service; allow paste and password managers.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Show/hide password",
+        "trigger": "Activate explicit text control",
+        "result": "Toggle input type without changing value or focus.",
+        "validation": "No authentication request."
+      },
+      {
+        "label": "Sign in",
+        "trigger": "Submit form or Enter",
+        "result": "Pending indicator then restore safe destination on success. Demo accepts nonempty illustrative fields only.",
+        "validation": "Generic invalid credentials response; throttle retry; do not enumerate accounts."
+      },
+      {
+        "label": "Recovery help",
+        "trigger": "Activate link",
+        "result": "Open SCR-02.",
+        "validation": "Preserve safe return location."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Retain page heading; skeleton occupied regions; announce loading once. Disable repeat submit."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Explain absence and show a relevant create or reset-filter action."
+      },
+      {
+        "name": "Error",
+        "behavior": "Persistent inline error, retry with same request identity; preserve form data."
+      },
+      {
+        "name": "Offline",
+        "behavior": "Show stale/unavailable status and disable server mutations; never claim success."
+      },
+      {
+        "name": "Stale version",
+        "behavior": "Show server/local comparison; reload explicitly; never overwrite silently."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599px: single column; 16px inset; full-width fields and primary action; 48px touch targets with 8px gaps; cards replace comparison tables; no permanent detail pane.",
+      "tablet": "600–1199px: centered auth workspace maximum600px;24px workspace inset and24px auth panel inset;one-column form,48px controls;no navigation shell.",
+      "desktop": "1200px+: centered auth workspace maximum600px;32px workspace inset and24px auth panel inset;one-column form;44px buttons and48px fields;no navigation shell."
+    },
+    "rules": [
+      "48px minimum submit target; auth workspace max-width 600px; actual form width is viewport minus workspace and panel insets; no navigation shell before authentication.",
+      "Production uses secure session; demo is not authentication evidence.",
+      "Expired session preserves safe destination and unsaved drafts without retaining plaintext passwords."
+    ],
+    "geometry": {
+      "contentInset": {
+        "phone": "16px",
+        "tablet": "24px",
+        "desktop": "32px"
+      },
+      "sectionGap": "24px",
+      "panelPadding": {
+        "all": "24px auth override"
+      },
+      "panelRadius": "12px",
+      "fieldHeight": "48px",
+      "buttonHeight": {
+        "touch": "48px minimum",
+        "desktop": "44px minimum"
+      },
+      "formColumns": {
+        "phone": 1,
+        "tabletDesktop": 1
+      },
+      "formGap": "16px",
+      "touchGap": "8px",
+      "heading": "Inter 700 26px/32.5px below1200;30px/37.5px desktop",
+      "body": "Inter 400 16px/24px phone/tablet;14px/21px desktop",
+      "brand": "Cormorant Garamond700:28px/28px phone;32px/32px tablet/desktop;BBDM wordmark only;small brand caption Inter600",
+      "authWorkspaceMaxWidth": "SCR-01/02 only:600px max workspace;16px phone insets,24px tablet,32px desktop;24px panel padding;input fills remaining width",
+      "workflowDialogRadius": "16px",
+      "workflowDialogWidth": "min(900px, viewport width minus32px)"
+    },
+    "variants": {
+      "default": "Selected Emerald Treasury tokens; sage headers and outline consistent on all device sizes.",
+      "wireframe": "Identical geometry with grayscale semantic tokens; no missing content.",
+      "focus": "3px emerald outline +3px offset; pale gold outer contrast ring.",
+      "disabled": "Gray surface and text, no elevation; programmatic disabled with reason nearby.",
+      "error": "Danger border + inline explanatory text; no color-only signal."
+    },
+    "reviewVariants": [
+      {
+        "name": "Demo sign in",
+        "steps": "Enter demo identifier and any demo password; activate Sign in to demo.",
+        "expected": "Navigate SCR-03 with demo notice; no live authentication claim."
+      },
+      {
+        "name": "Missing credential",
+        "steps": "Leave identifier empty and activate Sign in to demo.",
+        "expected": "Stay on access screen; required-input error shown; no session created."
+      },
+      {
+        "name": "Password visibility",
+        "steps": "Enter a demo password, activate Show password, then Hide password.",
+        "expected": "Same value retained and visibility changes without submission."
+      }
+    ]
+  },
+  {
+    "id": "SCR-02",
+    "title": "Account recovery",
+    "purpose": "Redeem deployment-admin issued one-time recovery token without in-app email.",
+    "fields": [
+      {
+        "name": "One-time token",
+        "type": "text",
+        "required": true,
+        "default": "",
+        "validation": "Server validates unexpired and unused token; demo accepts DEMO-RECOVER only.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "New password",
+        "type": "password",
+        "required": true,
+        "default": "",
+        "validation": "Authentication-configured policy in production. Demo preview uses minimum 12 characters.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Confirm password",
+        "type": "password",
+        "required": true,
+        "default": "",
+        "validation": "Exact match with new password.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Preview recovery",
+        "trigger": "Submit valid demo form",
+        "result": "Clear password/token values and return to SCR-01; explicitly state no credential changed.",
+        "validation": "Demo token and matching minimum-length values."
+      },
+      {
+        "label": "Back to sign in",
+        "trigger": "Activate secondary action",
+        "result": "Return SCR-01.",
+        "validation": "Clear secret inputs on completion/unmount."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Retain page heading; skeleton occupied regions; announce loading once. Disable repeat submit."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Explain absence and show a relevant create or reset-filter action."
+      },
+      {
+        "name": "Error",
+        "behavior": "Persistent inline error, retry with same request identity; preserve form data."
+      },
+      {
+        "name": "Offline",
+        "behavior": "Show stale/unavailable status and disable server mutations; never claim success."
+      },
+      {
+        "name": "Stale version",
+        "behavior": "Show server/local comparison; reload explicitly; never overwrite silently."
+      },
+      {
+        "name": "Expired / used token",
+        "behavior": "Generic failure with external administrator recovery instructions; never echo token into audit."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599px: single column; 16px inset; full-width fields and primary action; 48px touch targets with 8px gaps; cards replace comparison tables; no permanent detail pane.",
+      "tablet": "600–1199px: centered auth workspace maximum600px;24px workspace inset and24px auth panel inset;one-column form,48px controls;no navigation shell.",
+      "desktop": "1200px+: centered auth workspace maximum600px;32px workspace inset and24px auth panel inset;one-column form;44px buttons and48px fields;no navigation shell."
+    },
+    "rules": [
+      "No email send, unauthenticated reset, or guessed recovery administrator.",
+      "G07 blocks production recovery readiness until deployment owner/channel is recorded.",
+      "Use generic token failure; do not distinguish unknown identity publicly."
+    ],
+    "geometry": {
+      "contentInset": {
+        "phone": "16px",
+        "tablet": "24px",
+        "desktop": "32px"
+      },
+      "sectionGap": "24px",
+      "panelPadding": {
+        "all": "24px auth override"
+      },
+      "panelRadius": "12px",
+      "fieldHeight": "48px",
+      "buttonHeight": {
+        "touch": "48px minimum",
+        "desktop": "44px minimum"
+      },
+      "formColumns": {
+        "phone": 1,
+        "tabletDesktop": 1
+      },
+      "formGap": "16px",
+      "touchGap": "8px",
+      "heading": "Inter 700 26px/32.5px below1200;30px/37.5px desktop",
+      "body": "Inter 400 16px/24px phone/tablet;14px/21px desktop",
+      "brand": "Cormorant Garamond700:28px/28px phone;32px/32px tablet/desktop;BBDM wordmark only;small brand caption Inter600",
+      "authWorkspaceMaxWidth": "SCR-01/02 only:600px max workspace;16px phone insets,24px tablet,32px desktop;24px panel padding;input fills remaining width",
+      "workflowDialogRadius": "16px",
+      "workflowDialogWidth": "min(900px, viewport width minus32px)"
+    },
+    "variants": {
+      "default": "Selected Emerald Treasury tokens; sage headers and outline consistent on all device sizes.",
+      "wireframe": "Identical geometry with grayscale semantic tokens; no missing content.",
+      "focus": "3px emerald outline +3px offset; pale gold outer contrast ring.",
+      "disabled": "Gray surface and text, no elevation; programmatic disabled with reason nearby.",
+      "error": "Danger border + inline explanatory text; no color-only signal."
+    },
+    "reviewVariants": [
+      {
+        "name": "Recovery preview",
+        "steps": "Enter DEMO-RECOVER and matching demo passwords of at least 12 characters; Preview recovery.",
+        "expected": "Clear secret fields and return SCR-01; no credential actually changed."
+      },
+      {
+        "name": "Invalid token or mismatch",
+        "steps": "Use another token or mismatching password; Preview recovery.",
+        "expected": "Remain on form with generic validation; no email is sent."
+      }
+    ]
+  },
+  {
+    "id": "SCR-16",
+    "title": "Received & Due / manual money",
+    "purpose": "Record operational receipts and payments independently of dated remaining balance observations.",
+    "fields": [
+      {
+        "name": "Legal company",
+        "type": "select",
+        "required": true,
+        "default": "Pritam Bullion Pvt Ltd",
+        "validation": "Must identify exact legal company, not ambiguous nickname.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Direction / relationship",
+        "type": "select",
+        "required": true,
+        "default": "Receipt · customer",
+        "validation": "Receipt/customer or payment/supplier; never net relationships.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Business date",
+        "type": "date",
+        "required": true,
+        "default": "2026-11-07",
+        "validation": "Valid date interpreted Asia/Kolkata.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Operational amount (INR)",
+        "type": "decimal",
+        "required": true,
+        "default": "",
+        "validation": "Strictly >0; decimal string in API; Indian grouping on display.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Source / reference",
+        "type": "text",
+        "required": true,
+        "default": "",
+        "validation": "Required trimmed evidence reference.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Notes / booking references",
+        "type": "text",
+        "required": false,
+        "default": "",
+        "validation": "Optional; linking does not imply payment allocation.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Observed remaining amount (INR)",
+        "type": "optional decimal",
+        "required": false,
+        "default": "",
+        "validation": "Blank = UNKNOWN; explicit 0 = known zero; nonnegative if supplied.",
+        "help": "Separate observation save; never derive from billed minus receipts."
+      },
+      {
+        "name": "Observation source",
+        "type": "text",
+        "required": true,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Observation business date",
+        "type": "date",
+        "required": true,
+        "default": "2026-11-07",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Record entry",
+        "trigger": "Submit operational form",
+        "result": "Append dated receipt/payment event; independent remaining observation unchanged.",
+        "validation": "Company/date/source required; amount >0; duplicate request returns same event."
+      },
+      {
+        "label": "Save observation separately",
+        "trigger": "Submit observation form",
+        "result": "Append independently sourced/as-of observation including explicit UNKNOWN when blank.",
+        "validation": "Company/date/source required; blank or nonnegative amount; audited before/after."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Retain page heading; skeleton occupied regions; announce loading once. Disable repeat submit."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Explain absence and show a relevant create or reset-filter action."
+      },
+      {
+        "name": "Error",
+        "behavior": "Persistent inline error, retry with same request identity; preserve form data."
+      },
+      {
+        "name": "Offline",
+        "behavior": "Show stale/unavailable status and disable server mutations; never claim success."
+      },
+      {
+        "name": "Stale version",
+        "behavior": "Show server/local comparison; reload explicitly; never overwrite silently."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599px: single column; 16px inset; full-width fields and primary action; 48px touch targets with 8px gaps; cards replace comparison tables; no permanent detail pane.",
+      "tablet": "600–1199px: 24px inset; two-column forms where labels fit; inline expanded groups retain parent and child context; no split party/detail pane.",
+      "desktop": "1200px+: 32px inset; max content 1440px; 2-column form grid; audit before/after panels side by side; no information available only on hover."
+    },
+    "rules": [
+      "Never automatically subtract receipt from manual remaining.",
+      "Historical view uses observation known at that time, not current overwritten value.",
+      "Phase-one payment status is advisory in SCR-17; unknown or outstanding above ₹1 lakh never system-blocks continuation.",
+      "Production persistence is server-confirmed with idempotency/version protection; demo rows are session-only."
+    ],
+    "geometry": {
+      "contentInset": {
+        "phone": "16px",
+        "tablet": "24px",
+        "desktop": "32px"
+      },
+      "sectionGap": "24px",
+      "panelPadding": {
+        "phone": "16px",
+        "tabletDesktop": "24px"
+      },
+      "panelRadius": "12px",
+      "fieldHeight": "48px",
+      "buttonHeight": {
+        "touch": "48px minimum",
+        "desktop": "44px minimum"
+      },
+      "formColumns": {
+        "phone": 1,
+        "tabletDesktop": 2
+      },
+      "formGap": "16px",
+      "touchGap": "8px",
+      "heading": "Inter 700 26px/32.5px below1200;30px/37.5px desktop",
+      "body": "Inter 400 16px/24px phone/tablet;14px/21px desktop",
+      "brand": "Cormorant Garamond700:28px/28px phone;32px/32px tablet/desktop;BBDM wordmark only;small brand caption Inter600",
+      "authWorkspaceMaxWidth": "SCR-01/02 only:600px max workspace;16px phone insets,24px tablet,32px desktop;24px panel padding;input fills remaining width",
+      "workflowDialogRadius": "16px",
+      "workflowDialogWidth": "min(900px, viewport width minus32px)"
+    },
+    "variants": {
+      "default": "Selected Emerald Treasury tokens; sage headers and outline consistent on all device sizes.",
+      "wireframe": "Identical geometry with grayscale semantic tokens; no missing content.",
+      "focus": "3px emerald outline +3px offset; pale gold outer contrast ring.",
+      "disabled": "Gray surface and text, no elevation; programmatic disabled with reason nearby.",
+      "error": "Danger border + inline explanatory text; no color-only signal."
+    },
+    "reviewVariants": [
+      {
+        "name": "Operational receipt",
+        "steps": "Enter positive amount and source; Record entry.",
+        "expected": "Append operational history; displayed manual remaining observation is unchanged."
+      },
+      {
+        "name": "Known zero observation",
+        "steps": "Enter 0, observation source and date; Save observation separately.",
+        "expected": "Display ₹0.00 as known zero, with independent source/date."
+      },
+      {
+        "name": "Unknown observation",
+        "steps": "Leave observed amount blank, enter source/date; Save observation separately.",
+        "expected": "Display Unknown; no implicit paid or shortfall state."
+      },
+      {
+        "name": "Invalid operational amount",
+        "steps": "Enter zero or negative amount; Record entry.",
+        "expected": "Reject with inline error and preserve inputs."
+      }
+    ]
+  },
+  {
+    "id": "SCR-21",
+    "title": "Contacts & logistics",
+    "purpose": "Maintain nickname → legal company → contact hierarchy and separate relationship accounts.",
+    "fields": [
+      {
+        "name": "Trading nickname",
+        "type": "text",
+        "required": true,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Legal company name",
+        "type": "text",
+        "required": true,
+        "default": "",
+        "validation": "Exact legal identity; duplicate or ambiguous match requires review.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Legal identity reference",
+        "type": "text",
+        "required": true,
+        "default": "",
+        "validation": "Agreed identifier; format/policy configured, not invented from demo.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Relationship",
+        "type": "select",
+        "required": true,
+        "default": "Customer",
+        "validation": "CUSTOMER, SUPPLIER, or both with independent accounts.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Contact / purpose notes",
+        "type": "text",
+        "required": false,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Multiple contacts",
+        "type": "repeatable object",
+        "required": false,
+        "default": "",
+        "validation": "Name/channel/purpose optional; do not invent recipient addresses.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Communication preference by purpose",
+        "type": "mapping",
+        "required": false,
+        "default": "",
+        "validation": "Preference selects existing company contacts; product does not send messages.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Logistics master",
+        "type": "reference",
+        "required": false,
+        "default": "",
+        "validation": "Historical issued snapshots retain original identity.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Expand companies",
+        "trigger": "Activate party header",
+        "result": "Reveal legal companies and their contacts inline.",
+        "validation": "Accessible expanded state; preserve child context."
+      },
+      {
+        "label": "Save company draft",
+        "trigger": "Submit form",
+        "result": "Add illustrative company draft locally; production validates uniqueness and versions.",
+        "validation": "Nickname/legal identity/reference required; warn on duplicate."
+      },
+      {
+        "label": "Review logistics configuration",
+        "trigger": "Activate action",
+        "result": "Explain immutable historical identifiers and proposed configuration.",
+        "validation": "Production modification uses version and audit controls."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Retain page heading; skeleton occupied regions; announce loading once. Disable repeat submit."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Explain absence and show a relevant create or reset-filter action."
+      },
+      {
+        "name": "Error",
+        "behavior": "Persistent inline error, retry with same request identity; preserve form data."
+      },
+      {
+        "name": "Offline",
+        "behavior": "Show stale/unavailable status and disable server mutations; never claim success."
+      },
+      {
+        "name": "Stale version",
+        "behavior": "Show server/local comparison; reload explicitly; never overwrite silently."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599px: single column; 16px inset; full-width fields and primary action; 48px touch targets with 8px gaps; cards replace comparison tables; no permanent detail pane.",
+      "tablet": "600–1199px: 24px inset; two-column forms where labels fit; inline expanded groups retain parent and child context; no split party/detail pane.",
+      "desktop": "1200px+: 32px inset; max content 1440px; 2-column form grid; audit before/after panels side by side; no information available only on hover."
+    },
+    "rules": [
+      "Company required before booking; nickname alone cannot save commercial record.",
+      "Customer/supplier money and weight accounts isolated per legal company.",
+      "No user/role/team management added."
+    ],
+    "geometry": {
+      "contentInset": {
+        "phone": "16px",
+        "tablet": "24px",
+        "desktop": "32px"
+      },
+      "sectionGap": "24px",
+      "panelPadding": {
+        "phone": "16px",
+        "tabletDesktop": "24px"
+      },
+      "panelRadius": "12px",
+      "fieldHeight": "48px",
+      "buttonHeight": {
+        "touch": "48px minimum",
+        "desktop": "44px minimum"
+      },
+      "formColumns": {
+        "phone": 1,
+        "tabletDesktop": 2
+      },
+      "formGap": "16px",
+      "touchGap": "8px",
+      "heading": "Inter 700 26px/32.5px below1200;30px/37.5px desktop",
+      "body": "Inter 400 16px/24px phone/tablet;14px/21px desktop",
+      "brand": "Cormorant Garamond700:28px/28px phone;32px/32px tablet/desktop;BBDM wordmark only;small brand caption Inter600",
+      "authWorkspaceMaxWidth": "SCR-01/02 only:600px max workspace;16px phone insets,24px tablet,32px desktop;24px panel padding;input fills remaining width",
+      "workflowDialogRadius": "16px",
+      "workflowDialogWidth": "min(900px, viewport width minus32px)"
+    },
+    "variants": {
+      "default": "Selected Emerald Treasury tokens; sage headers and outline consistent on all device sizes.",
+      "wireframe": "Identical geometry with grayscale semantic tokens; no missing content.",
+      "focus": "3px emerald outline +3px offset; pale gold outer contrast ring.",
+      "disabled": "Gray surface and text, no elevation; programmatic disabled with reason nearby.",
+      "error": "Danger border + inline explanatory text; no color-only signal."
+    },
+    "reviewVariants": [
+      {
+        "name": "Inline company hierarchy",
+        "steps": "Activate Expand companies on PRITAM BULLION.",
+        "expected": "Legal company and contacts appear directly beneath nickname at all widths."
+      },
+      {
+        "name": "Duplicate identity",
+        "steps": "Enter existing exact legal company name and required other fields; Save company draft.",
+        "expected": "Possible duplicate warning; no second identity silently saved."
+      },
+      {
+        "name": "Valid draft",
+        "steps": "Enter new nickname, legal name and identity source; Save company draft.",
+        "expected": "Session-only company draft added; no durable-save claim."
+      }
+    ]
+  },
+  {
+    "id": "SCR-22",
+    "title": "Activity history",
+    "purpose": "Inspect immutable committed business changes with complete source lineage.",
+    "fields": [
+      {
+        "name": "Company",
+        "type": "select",
+        "required": false,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Action",
+        "type": "select",
+        "required": false,
+        "default": "All business actions",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Record / request reference",
+        "type": "text",
+        "required": false,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Business date",
+        "type": "date",
+        "required": false,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Actor / masked API key identifier",
+        "type": "filter",
+        "required": false,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Before / after",
+        "type": "read-only object",
+        "required": false,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Correlation / request ID",
+        "type": "read-only text",
+        "required": false,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Source reference / linked versions",
+        "type": "read-only text",
+        "required": false,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Apply filters",
+        "trigger": "Submit filters",
+        "result": "Show matching business events; empty guidance if none.",
+        "validation": "Stable cursor pagination in production; preserve filters."
+      },
+      {
+        "label": "Open linked booking",
+        "trigger": "Activate record link",
+        "result": "Navigate to exact immutable domain identity.",
+        "validation": "Respect current accessible company scope."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Retain page heading; skeleton occupied regions; announce loading once. Disable repeat submit."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Explain absence and show a relevant create or reset-filter action."
+      },
+      {
+        "name": "Error",
+        "behavior": "Persistent inline error, retry with same request identity; preserve form data."
+      },
+      {
+        "name": "Offline",
+        "behavior": "Show stale/unavailable status and disable server mutations; never claim success."
+      },
+      {
+        "name": "Stale version",
+        "behavior": "Show server/local comparison; reload explicitly; never overwrite silently."
+      },
+      {
+        "name": "Expanded audit event",
+        "behavior": "Phone stacks before then after; tablet/desktop show paired panels; unchanged context remains visible."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599px: single column; 16px inset; full-width fields and primary action; 48px touch targets with 8px gaps; cards replace comparison tables; no permanent detail pane.",
+      "tablet": "600–1199px: 24px inset; two-column forms where labels fit; inline expanded groups retain parent and child context; no split party/detail pane.",
+      "desktop": "1200px+: 32px inset; max content 1440px; 2-column form grid; audit before/after panels side by side; no information available only on hover."
+    },
+    "rules": [
+      "Audit rows append-only, never editable or deletable.",
+      "Show actor, timestamp, source, domain record, old/new values, correlation/request ID and versions.",
+      "Mask key identifiers; never store plaintext key/password/token in audit UI.",
+      "Failed request does not imply committed business action; receipt and stock events are distinct."
+    ],
+    "geometry": {
+      "contentInset": {
+        "phone": "16px",
+        "tablet": "24px",
+        "desktop": "32px"
+      },
+      "sectionGap": "24px",
+      "panelPadding": {
+        "phone": "16px",
+        "tabletDesktop": "24px"
+      },
+      "panelRadius": "12px",
+      "fieldHeight": "48px",
+      "buttonHeight": {
+        "touch": "48px minimum",
+        "desktop": "44px minimum"
+      },
+      "formColumns": {
+        "phone": 1,
+        "tabletDesktop": 2
+      },
+      "formGap": "16px",
+      "touchGap": "8px",
+      "heading": "Inter 700 26px/32.5px below1200;30px/37.5px desktop",
+      "body": "Inter 400 16px/24px phone/tablet;14px/21px desktop",
+      "brand": "Cormorant Garamond700:28px/28px phone;32px/32px tablet/desktop;BBDM wordmark only;small brand caption Inter600",
+      "authWorkspaceMaxWidth": "SCR-01/02 only:600px max workspace;16px phone insets,24px tablet,32px desktop;24px panel padding;input fills remaining width",
+      "workflowDialogRadius": "16px",
+      "workflowDialogWidth": "min(900px, viewport width minus32px)"
+    },
+    "variants": {
+      "default": "Selected Emerald Treasury tokens; sage headers and outline consistent on all device sizes.",
+      "wireframe": "Identical geometry with grayscale semantic tokens; no missing content.",
+      "focus": "3px emerald outline +3px offset; pale gold outer contrast ring.",
+      "disabled": "Gray surface and text, no elevation; programmatic disabled with reason nearby.",
+      "error": "Danger border + inline explanatory text; no color-only signal."
+    },
+    "reviewVariants": [
+      {
+        "name": "Immutable before after",
+        "steps": "Open Activity history and inspect AUD-1042.",
+        "expected": "Before/after values, actor, version and source IDs visible; no edit/delete control."
+      },
+      {
+        "name": "Linked record",
+        "steps": "Activate Open linked booking.",
+        "expected": "Navigate SCR-05; audit event remains unchanged."
+      },
+      {
+        "name": "Filter preview",
+        "steps": "Change company/action/date and Apply filters.",
+        "expected": "Demo filter notice; production query/cursor behavior remains required rather than claimed."
+      }
+    ]
+  },
+  {
+    "id": "SCR-23",
+    "title": "Settings / API credentials",
+    "purpose": "Configure operator and deployment settings; inspect controlled API credentials and readiness.",
+    "fields": [
+      {
+        "name": "Operator profile",
+        "type": "read-only",
+        "required": false,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Demo key name",
+        "type": "text",
+        "required": true,
+        "default": "",
+        "validation": "Trim surrounding whitespace; retain entered value on error.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Proposed demo scope",
+        "type": "select",
+        "required": true,
+        "default": "Read business records",
+        "validation": "Production matrix pending G06; server grants only allowed operator/company scopes.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Demo expiry",
+        "type": "date",
+        "required": true,
+        "default": "2026-12-07",
+        "validation": "Future date relative to displayed business date; production policy pending G06.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Masked key metadata",
+        "type": "read-only",
+        "required": false,
+        "default": "…7F2A",
+        "validation": "Only name/identifier/scope/expiry/status/last-used after dismissal.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Tax formula / effective dates",
+        "type": "versioned configuration",
+        "required": false,
+        "default": "",
+        "validation": "Unapproved G01/G02 profiles cannot activate for affected live issue.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Document templates / numbering",
+        "type": "versioned configuration",
+        "required": false,
+        "default": "",
+        "validation": "Approved G04 template required before actual release.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      },
+      {
+        "name": "Backup status",
+        "type": "read-only",
+        "required": false,
+        "default": "Not connected",
+        "validation": "Do not claim success without observed backup/restore evidence.",
+        "help": "Visible label and persistent helper text; errors below the field."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Create fake demo key",
+        "trigger": "Submit demo fields",
+        "result": "Show strictly fake secret once; dismissing leaves masked metadata.",
+        "validation": "Name and future expiry. Production issuance disabled until G06 policy, reauthentication and server authorization."
+      },
+      {
+        "label": "I have finished viewing · close",
+        "trigger": "Activate dismissal",
+        "result": "Immediately remove fake secret; never redisplay.",
+        "validation": "No secret in URL, storage, analytics or audit."
+      },
+      {
+        "label": "Revoke demo key",
+        "trigger": "Activate action",
+        "result": "Fake key status becomes Revoked; secret cleared.",
+        "validation": "Production requires reauthentication, explicit review, authorization, audit; revoked requests rejected."
+      },
+      {
+        "label": "Change password",
+        "trigger": "Activate action",
+        "result": "Explain server reauthentication; no real credential collected in demo.",
+        "validation": "Configured authentication policy; retain no password in logs."
+      },
+      {
+        "label": "Inspect document readiness",
+        "trigger": "Activate action",
+        "result": "Open SCR-18 blockers and versioned templates.",
+        "validation": "Never bypass G04."
+      },
+      {
+        "label": "View business activity",
+        "trigger": "Activate action",
+        "result": "Open SCR-22.",
+        "validation": "Read-only committed events."
+      },
+      {
+        "label": "Sign out of demo",
+        "trigger": "Activate action",
+        "result": "Clear exposed secret and return SCR-01.",
+        "validation": "Production invalidates secure session."
+      }
+    ],
+    "states": [
+      {
+        "name": "Loading",
+        "behavior": "Retain page heading; skeleton occupied regions; announce loading once. Disable repeat submit."
+      },
+      {
+        "name": "Empty",
+        "behavior": "Explain absence and show a relevant create or reset-filter action."
+      },
+      {
+        "name": "Error",
+        "behavior": "Persistent inline error, retry with same request identity; preserve form data."
+      },
+      {
+        "name": "Offline",
+        "behavior": "Show stale/unavailable status and disable server mutations; never claim success."
+      },
+      {
+        "name": "Stale version",
+        "behavior": "Show server/local comparison; reload explicitly; never overwrite silently."
+      },
+      {
+        "name": "Secret visible once",
+        "behavior": "Clearly label fake demo; wrap long strings without horizontal scroll; no silent copy to clipboard."
+      },
+      {
+        "name": "Revoked / expired",
+        "behavior": "Text badge plus disabled revoke; no secret recovery control."
+      }
+    ],
+    "responsive": {
+      "phone": "320–599px: single column; 16px inset; full-width fields and primary action; 48px touch targets with 8px gaps; cards replace comparison tables; no permanent detail pane.",
+      "tablet": "600–1199px: 24px inset; two-column forms where labels fit; inline expanded groups retain parent and child context; no split party/detail pane.",
+      "desktop": "1200px+: 32px inset; max content 1440px; 2-column form grid; audit before/after panels side by side; no information available only on hover."
+    },
+    "rules": [
+      "One operator; no user/permission editor.",
+      "API-first parity does not authorize arbitrary scopes; G06 production credential issuance remains gated.",
+      "Creation/revocation audited; production hashes secret at rest and returns secret once.",
+      "G07 hosting/recovery/backup decisions remain explicit; do not invent policy."
+    ],
+    "geometry": {
+      "contentInset": {
+        "phone": "16px",
+        "tablet": "24px",
+        "desktop": "32px"
+      },
+      "sectionGap": "24px",
+      "panelPadding": {
+        "phone": "16px",
+        "tabletDesktop": "24px"
+      },
+      "panelRadius": "12px",
+      "fieldHeight": "48px",
+      "buttonHeight": {
+        "touch": "48px minimum",
+        "desktop": "44px minimum"
+      },
+      "formColumns": {
+        "phone": 1,
+        "tabletDesktop": 2
+      },
+      "formGap": "16px",
+      "touchGap": "8px",
+      "heading": "Inter 700 26px/32.5px below1200;30px/37.5px desktop",
+      "body": "Inter 400 16px/24px phone/tablet;14px/21px desktop",
+      "brand": "Cormorant Garamond700:28px/28px phone;32px/32px tablet/desktop;BBDM wordmark only;small brand caption Inter600",
+      "authWorkspaceMaxWidth": "SCR-01/02 only:600px max workspace;16px phone insets,24px tablet,32px desktop;24px panel padding;input fills remaining width",
+      "workflowDialogRadius": "16px",
+      "workflowDialogWidth": "min(900px, viewport width minus32px)"
+    },
+    "variants": {
+      "default": "Selected Emerald Treasury tokens; sage headers and outline consistent on all device sizes.",
+      "wireframe": "Identical geometry with grayscale semantic tokens; no missing content.",
+      "focus": "3px emerald outline +3px offset; pale gold outer contrast ring.",
+      "disabled": "Gray surface and text, no elevation; programmatic disabled with reason nearby.",
+      "error": "Danger border + inline explanatory text; no color-only signal."
+    },
+    "reviewVariants": [
+      {
+        "name": "Shown once fake secret",
+        "steps": "Enter demo key name/future expiry; Create fake demo key; close secret view.",
+        "expected": "Clearly fake secret disappears permanently; only masked metadata remains."
+      },
+      {
+        "name": "Revoke fake credential",
+        "steps": "Create fake key; activate Revoke demo key.",
+        "expected": "Status becomes Revoked demo; secret cleared; repeat revoke disabled."
+      },
+      {
+        "name": "G06 production gate",
+        "steps": "Inspect API credential warning.",
+        "expected": "Production issuance, scopes and reauthentication remain deployment-owned requirements."
+      },
+      {
+        "name": "Session exit",
+        "steps": "Activate Sign out of demo.",
+        "expected": "Visible secret cleared and SCR-01 opened; no real-session claim."
+      }
+    ]
+  }
+]

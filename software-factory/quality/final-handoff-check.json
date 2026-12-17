@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "pricingFixtures": 12,
+  "roundingCases": 8,
+  "plannedAcceptanceCases": 61,
+  "screens": 23,
+  "historicalDeviceCaptures": 69,
+  "qaRecords": 60,
+  "errors": [],
+  "limitations": "Specification/formula evidence/file completeness only; no SQL, production API, new visual audit, live deployment or restore drill."
+}

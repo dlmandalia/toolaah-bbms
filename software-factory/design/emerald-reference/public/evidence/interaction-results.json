@@ -1,0 +1,26 @@
+{
+  "goldSearch": true,
+  "goldDeleteUndo": true,
+  "goldEditCancel": true,
+  "phoneBookingDisclosure": true,
+  "silverDeleteUndo": true,
+  "hiddenPanelsDisplayNone": true,
+  "edgeWidths": [
+    {
+      "document": 320,
+      "viewport": 320
+    },
+    {
+      "document": 320,
+      "viewport": 320
+    },
+    {
+      "document": 768,
+      "viewport": 768
+    },
+    {
+      "document": 1202,
+      "viewport": 1194
+    }
+  ]
+}

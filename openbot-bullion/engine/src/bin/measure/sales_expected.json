@@ -1,0 +1,13 @@
+[
+    ["ask"], ["book","ANANT",2,-3121,161101,2,null], ["hold"], ["balance","ANANT",0,2], ["hold"],
+    ["book","PAREKH",1,-3011,null,0,null], ["book","MOON",1,-3027,null,0,null], ["ask"], ["fix","MOON",7,1,161137], ["balance","PAREKH",1,6],
+    ["book","CHINTAMANI",3,-2809,161209,1,null], ["balance","CHINTAMANI",2,11], ["hold"], ["fix","CHINTAMANI",11,2,161225], ["balance","CHINTAMANI",0,11],
+    ["hold"], ["ask"], ["book","SHYAM",2,null,null,0,156031], ["hold"], ["balance","SHYAM",0,18],
+    ["ask"], ["book","SUVIDHI",2,-2851,161312,2,null], ["hold"], ["balance","SUVIDHI",0,22], ["hold"],
+    ["book","USHA",2,-3127,null,0,null], ["book","JJPL",1,-2991,null,0,null], ["ask"], ["fix","USHA",26,1,161405], ["balance","USHA",1,26],
+    ["book","RAJU",3,-2941,161507,2,null], ["hold"], ["balance","RAJU",1,31], ["fix","RAJU",31,1,161559], ["balance","RAJU",0,31],
+    ["hold"], ["ask"], ["book","VIRAJ",2,null,null,0,155823], ["hold"], ["balance","VIRAJ",0,38],
+    ["ask"], ["spot","ANANT",1,48.25,0.15,84.20,4200], ["hold"], ["balance","ANANT",0,42], ["hold"],
+    ["hold"], ["ask"], ["spot","VIRAJ",2,49.15,-0.22,83.85,4100], ["balance","VIRAJ",0,48], ["hold"]
+]
+

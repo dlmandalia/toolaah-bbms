@@ -1,0 +1,58 @@
+[
+  {
+    "device": "ipad",
+    "id": "SCR-01",
+    "documentWidth": 834,
+    "mainText": 248,
+    "width": 834
+  },
+  {
+    "device": "ipad",
+    "id": "SCR-02",
+    "documentWidth": 834,
+    "mainText": 381,
+    "width": 834
+  },
+  {
+    "device": "ipad",
+    "id": "SCR-03",
+    "documentWidth": 834,
+    "mainText": 655,
+    "width": 834
+  },
+  {
+    "device": "ipad",
+    "id": "SCR-04",
+    "documentWidth": 834,
+    "mainText": 1034,
+    "width": 834
+  },
+  {
+    "device": "ipad",
+    "id": "SCR-05",
+    "documentWidth": 834,
+    "mainText": 594,
+    "width": 834
+  },
+  {
+    "device": "ipad",
+    "id": "SCR-06",
+    "documentWidth": 834,
+    "mainText": 1262,
+    "width": 834
+  },
+  {
+    "device": "ipad",
+    "id": "SCR-07",
+    "documentWidth": 834,
+    "mainText": 847,
+    "width": 834
+  },
+  {
+    "device": "ipad",
+    "id": "SCR-08",
+    "documentWidth": 834,
+    "mainText": 310,
+    "width": 834
+  }
+]
